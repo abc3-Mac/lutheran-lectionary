@@ -328,3 +328,11 @@ def test_ten_more_feasts_fall_on_their_dates():
     assert cal.lookup(date(2027, 7, 2), "three_year")["minor_feast"] is None
     assert cal.lookup(date(2027, 7, 2), "one_year")["minor_feast"]["name"] == "The Visitation"
     assert cal.lookup(date(2027, 5, 31), "one_year")["minor_feast"] is None
+
+
+def test_last_sunday_of_church_year_is_green():
+    """LSB p. x (also Altar Book and Propers): "Last Sunday of the Church Year G"."""
+    from liturgical_calendar.data.one_year import ONE_YEAR_SLOTS
+    from liturgical_calendar.data.three_year import THREE_YEAR_SLOTS
+    assert THREE_YEAR_SLOTS["last_sunday"]["color"] == "Green"
+    assert ONE_YEAR_SLOTS["last_sunday"]["color"] == "Green"
