@@ -105,6 +105,16 @@ document.addEventListener('DOMContentLoaded', () => {
       a.href = a.href.replace(/version=[A-Za-z]+/, 'version=' + trans);
     });
   }
+  // Keep lcms_commemorations cookie synced with localStorage so server-rendered
+  // pages reflect the Settings preference without changing markup when off.
+  const commPref = localStorage.getItem('lcms_commemorations');
+  const hasCommCookie = /(?:^|;\s*)lcms_commemorations=1(?:;|$)/.test(document.cookie);
+  if (commPref === '1' && !hasCommCookie) {
+    document.cookie = 'lcms_commemorations=1; path=/; max-age=31536000; SameSite=Lax';
+    if (!location.pathname.startsWith('/settings')) location.reload();
+  } else if (commPref !== '1' && hasCommCookie) {
+    document.cookie = 'lcms_commemorations=0; path=/; max-age=31536000; SameSite=Lax';
+  }
 });
 
 // Close on Escape key

@@ -13,6 +13,13 @@
 
 <div class="toolbar">
   <form action="/wheel" method="get" class="toolbar-form">
+    {% if style == 'weeks' %}<input type="hidden" name="style" value="weeks">{% endif %}
+    <div class="wheel-style-toggle" role="group" aria-label="Wheel style">
+      <a href="/wheel?year={{ advent_year }}&lectionary={{ lectionary }}&minor={{ '1' if include_minor else '0' }}&dates={{ dates }}"
+         class="btn btn-sm {% if style != 'weeks' %}wheel-style-active{% else %}btn-outline{% endif %}">Seasons</a>
+      <a href="/wheel?year={{ advent_year }}&lectionary={{ lectionary }}&minor={{ '1' if include_minor else '0' }}&style=weeks"
+         class="btn btn-sm {% if style == 'weeks' %}wheel-style-active{% else %}btn-outline{% endif %}">Weeks</a>
+    </div>
     <label>Year
       <input type="number" name="year" value="{{ advent_year }}"
              min="{{ min_year }}" max="{{ max_year }}" style="width:5rem;">
@@ -26,7 +33,12 @@
     </label>
     <label class="checkbox-label">
       <input type="checkbox" name="minor" value="1" {% if include_minor %}checked{% endif %}> Minor feasts
-    </label>
+    </label>{% if style == 'weeks' %}
+    <label class="checkbox-label">
+      <input type="hidden" name="commemorations" value="0">
+      <input type="checkbox" name="commemorations" value="1" {% if include_commemorations %}checked{% endif %}> Commemorations
+    </label>{% endif %}
+    {% if style != 'weeks' %}
     <label>Dates
       <select name="dates" id="wheel-dates">
         {% for val, label in date_style_choices %}
@@ -34,19 +46,25 @@
         {% endfor %}
       </select>
     </label>
+    {% endif %}
     <button type="submit" class="btn btn-sm">Refresh</button>
-    <a href="/wheel.png?year={{ advent_year }}&lectionary={{ lectionary }}&minor={{ '1' if include_minor else '0' }}&dates={{ dates }}"
+    <a href="/wheel.png?year={{ advent_year }}&lectionary={{ lectionary }}&minor={{ '1' if include_minor else '0' }}&dates={{ dates }}{% if style == 'weeks' %}&style=weeks{% if include_commemorations %}&commemorations=1{% endif %}{% endif %}"
        class="btn btn-sm btn-pdf">⬇ PNG (high-res)</a>
-    <a href="/wheel.svg?year={{ advent_year }}&lectionary={{ lectionary }}&minor={{ '1' if include_minor else '0' }}&dates={{ dates }}&download=1"
+    <a href="/wheel.svg?year={{ advent_year }}&lectionary={{ lectionary }}&minor={{ '1' if include_minor else '0' }}&dates={{ dates }}{% if style == 'weeks' %}&style=weeks{% if include_commemorations %}&commemorations=1{% endif %}{% endif %}&download=1"
        class="btn btn-sm btn-outline">⬇ SVG (vector)</a>
     <a href="/calendar?year={{ advent_year }}&lectionary={{ lectionary }}" class="btn btn-sm btn-outline">List View</a>
   </form>
 </div>
 
-<figure class="wheel-figure">
+<figure class="wheel-figure {% if style == 'weeks' %}wheel-figure--weeks{% endif %}">
   {{ svg|safe }}
   <figcaption class="wheel-caption">
+    {% if style == 'weeks' %}
+    Each spoke is one week (Sunday outermost to Saturday innermost), filled with each day's liturgical color.
+    Click any day to view its readings and propers.
+    {% else %}
     Each wedge is one Sunday or festival, filled with its liturgical color and grouped into seasons.
+    {% endif %}
     Use <strong>PNG (high-res)</strong> for a print-quality image of this church year, or
     <strong>SVG</strong> for a scalable vector poster (opens in Affinity Designer).
   </figcaption>
@@ -59,6 +77,9 @@
 (function honorWheelDates() {
   const KEY = 'lcms_wheel_dates';
   const params = new URLSearchParams(location.search);
+  if (params.get('style') === 'weeks') {
+    return;
+  }
   if (params.has('dates')) {
     localStorage.setItem(KEY, params.get('dates'));
     return;
@@ -72,9 +93,13 @@
 </script>
 
 <style>
+  .wheel-style-toggle { display: inline-flex; gap: .25rem; align-items: center; }
+  .wheel-style-active { font-weight: 600; }
   .wheel-figure { margin: 1.25rem auto 2rem; max-width: 860px; }
+  .wheel-figure--weeks { max-width: 1080px; }
   .wheel-figure svg { width: 100%; height: auto; display: block;
                       border: 1px solid rgba(0,0,0,.08); border-radius: 8px; }
+  .wheel-figure a.day-cell:hover path { filter: brightness(0.92); }
   .wheel-caption { margin-top: .75rem; text-align: center; font-size: .9rem; opacity: .75; }
 </style>
 {% endblock %}

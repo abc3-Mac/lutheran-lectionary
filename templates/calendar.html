@@ -68,7 +68,7 @@
     {% for section in sections %}
     {% for ev in section.events %}
     {% set has_propers = lectionary == 'one_year' and ev.is_sunday and (ev.get('introit') or ev.get('collect')) %}
-    <tr class="ev-row {{ ev.color_class }} {% if ev.is_feast %}row-feast{% endif %} {% if ev.get('minor') %}row-minor{% endif %}{% if has_propers %} has-propers{% endif %}"
+    <tr class="ev-row {{ ev.color_class }} {% if ev.is_feast %}row-feast{% endif %} {% if ev.get('minor') %}row-minor{% endif %}{% if ev.get('is_commemoration') %} row-commemoration{% endif %}{% if has_propers %} has-propers{% endif %}"
         {% if has_propers %}onclick="togglePropers(this)" style="cursor:pointer;" title="Click to show collect &amp; introit"{% endif %}>
       <td class="col-season season-tag {{ ev.color_class }}">
         {% if loop.first %}{{ section.season }}{% endif %}
@@ -78,18 +78,21 @@
         <span class="date-year">{{ ev.date.strftime('%Y') }}</span>
         <span class="date-dow">{{ ev.date.strftime('%a') }}</span>
       </td>
-      <td class="col-name">
+      <td class="col-name">{% if ev.get('is_commemoration') %}
+        <a href="/day/{{ ev.date.isoformat() }}?lectionary={{ lectionary }}" class="comm-row-name">{{ ev.name }}</a>{% if ev.commemoration.title %} <span class="comm-row-title">{{ ev.commemoration.title }}</span>{% endif %}
+        <span class="comm-badge">Commemoration</span>{% else %}
         <span class="ev-name {% if ev.is_feast %}feast-name{% endif %}">{{ ev.name }}</span>
         {% if ev.get('proper') %}
           <span class="proper-tag">Proper {{ ev.proper }}</span>
         {% endif %}
         {% if ev.get('alt_name') %}
           <span class="alt-tag">or {{ ev.alt_name }}</span>
-        {% endif %}
+        {% endif %}{% if show_commemorations and ev.get('commemoration') %}
+          <span class="comm-tag">Commemoration: {{ ev.commemoration.name }}</span>{% endif %}
         {% if has_propers and ev.get('introit') %}
           <span class="introit-subtitle"><em>{{ ev.introit.name }}</em></span>
         {% endif %}
-        {% if has_propers %}<span class="propers-toggle-hint">▸</span>{% endif %}
+        {% if has_propers %}<span class="propers-toggle-hint">▸</span>{% endif %}{% endif %}
       </td>
       {# Assign the correct column class to each reading td so CSS can target them individually #}
       {% set _col_classes = ['col-reading', 'col-psalm', 'col-epistle', 'col-gospel'] %}

@@ -1,0 +1,45 @@
+Follow-up to Job 1 (docs/weeks-wheel/BRIEF.md), same worktree, same rules (no commit/push/deploy).
+
+Albert wants the commemorations as an OPTION on the Weeks wheel. Claude has transcribed the list from
+Lutheran Service Book (2006) pp. xii–xiii — names and dates only, 81 entries, every word checked against
+the PDF text — into `liturgical_calendar/data/commemorations.json` ({month, day, name, title}). Do not
+edit, add to, or "correct" the entries.
+
+1. Turn it into a data module in the style of the other files in `liturgical_calendar/data/` (keep the
+   JSON or generate a .py from it — your choice, but one source of truth) with a lookup by (month, day).
+2. Weeks wheel: new parameter `commemorations: bool = False`. When on, a weekday or Sunday cell whose date
+   has a commemoration and no feast/festival shows the commemoration's `name` (not the title) in a lighter,
+   italic style under the date number — smaller than feast names, wrapped to fit, never overflowing. A
+   feast/festival on the same date always wins the cell text; the commemoration then goes only into the
+   cell's <title>. Commemorations never change a cell's colour.
+   Long names (e.g. 10 Jan, 21 May, 26 Oct) must still fit: wrap, then shrink, then abbreviate with an
+   ellipsis as a last resort; the full "name, title" always goes in the <title>.
+3. Routes/template: `&commemorations=1` on /wheel, /wheel.svg, /wheel.png (style=weeks only), with a
+   "Commemorations" checkbox next to the existing "Minor feasts" one. Default off. The existing Seasons
+   wheel is unchanged.
+4. Tests: all 81 load; lookup by date; a known cell (28 July = Johann Sebastian Bach; 27 Aug = Monica)
+   appears when on and not when off; feast-wins rule (e.g. 29 Nov Noah vs. a First Sunday in Advent that
+   falls on 29 Nov in 2026 — the Sunday name wins); output with commemorations off is byte-identical to
+   Job 1's output.
+5. Add samples with commemorations on (2026–27 three-year and one-year, SVG + 2400 px PNG) to
+   `docs/weeks-wheel/samples/`, look at the PNGs yourself, and append a "Commemorations" section to
+   JOB-1-REPORT.md with real test numbers.
+
+6. ALSO on the dated pages (Albert: "the commemoration should also appear on the calendar dates with the
+   readings during the week"). Add a site preference "Show commemorations" (default OFF) alongside the
+   existing preferences on the Settings page, stored the same way the others are. When ON:
+   - Day page (`/day/...`, Today, Date Lookup): under the day's heading show a line
+     "Commemoration: <name>, <title>" (omit the comma when there is no title). The day's own observance,
+     colour, propers and daily-lectionary readings are NOT changed — a commemoration never replaces or
+     outranks anything, and it shows on a feast day too (as a secondary line).
+   - Calendar (`/calendar`) and Daily Lectionary listings: weekdays that carry a commemoration show its
+     name in the same secondary style on that date's row; in the Calendar, a commemoration date that has
+     no row of its own gets one (date + name, in the season's colour, clearly secondary).
+   - Search finds commemorations by name (results marked "Commemoration"), only when the preference is on
+     — or always, if that is how search treats other optional content; say which in the report.
+   - The engine's per-day result gains a `commemoration` field (name + title, or null) that is ALWAYS
+     present regardless of the preference; only the display is gated. Do NOT regenerate `goldens/` or
+     touch the iCal export in this job — list in the report exactly which golden files will change once
+     the field is added, so the Swift port (LectionaryKit) can be planned.
+   - No propers, collects or biographies for commemorations: names, titles and dates only.
+   Tests for each of the above, on and off; with the preference off every existing page is byte-identical.

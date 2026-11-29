@@ -21,11 +21,14 @@ if _HERE not in sys.path:
 from liturgical_calendar.calculator import LiturgicalCalendar, advent1_for_year, daily_readings
 from liturgical_calendar.data.hymn_of_the_day import hymn_of_the_day
 from liturgical_calendar.data.civil_holidays import civil_holidays_for
+from liturgical_calendar.data.commemorations import commemoration_for_date, format_commemoration
 from liturgical_calendar.utils import parse_readings, file_label, season_color_class, bg_url
 
 app = Flask(__name__, template_folder=os.path.join(_HERE, "templates"),
             static_folder=os.path.join(_HERE, "static"))
-app.jinja_env.globals.update(enumerate=enumerate, bg_url=bg_url)
+app.jinja_env.globals.update(
+    enumerate=enumerate, bg_url=bg_url, format_commemoration=format_commemoration
+)
 
 
 def _read_version() -> str:
@@ -144,6 +147,79 @@ def _group_by_season(events):
     return sections
 
 
+def _show_commemorations() -> bool:
+    """Whether commemorations should be displayed on this request (default off).
+
+    Explicit ?commemorations=1|0 wins; otherwise honors the browser preference
+    cookie set by the Settings page.
+    """
+    vals = request.args.getlist("commemorations")
+    if vals:
+        return "1" in vals
+    return request.cookies.get("lcms_commemorations") == "1"
+
+
+def _day_season_and_color(cal: LiturgicalCalendar, d: date, lectionary: str,
+                          sunday_by_date: dict[date, dict]) -> tuple[str, str]:
+    """Seasonal name and liturgical colour for a weekday (no feast colour bleed)."""
+    sun = d - timedelta(days=d.isoweekday() % 7)
+    sev = sunday_by_date.get(sun)
+    info = cal.lookup(d, lectionary=lectionary)
+    season = sev["season"] if sev else (
+        info.get("season", "") if info else ("Trinity" if lectionary == "one_year" else "Ordinary Time")
+    )
+    if info is None or info.get("slot") in ("holy_innocents", "st_michael"):
+        color = sev["color"] if sev else "Green"
+    else:
+        color = info.get("color", "Green")
+    return season, color
+
+
+def _merge_calendar_commemorations(cal: LiturgicalCalendar, events: list[dict], lectionary: str) -> list[dict]:
+    """Attach commemorations to existing calendar rows and insert secondary rows
+    for commemoration dates that have no row of their own."""
+    by_date: dict[date, list[dict]] = {}
+    for ev in events:
+        by_date.setdefault(ev["date"], []).append(ev)
+
+    base_sundays: dict[date, dict] = {}
+    for ev in cal.all_events(include_minor=False, lectionary=lectionary):
+        if ev.get("is_sunday") and ev["date"] not in base_sundays:
+            base_sundays[ev["date"]] = ev
+
+    merged = list(events)
+    d = cal.advent_1
+    while d < cal.next_advent_1:
+        comm = commemoration_for_date(d)
+        if comm:
+            if d in by_date:
+                for ev in by_date[d]:
+                    ev["commemoration"] = comm
+            else:
+                season, color = _day_season_and_color(cal, d, lectionary, base_sundays)
+                merged.append({
+                    "date":             d,
+                    "slot":             None,
+                    "name":             comm["name"],
+                    "commemoration":    comm,
+                    "is_commemoration": True,
+                    "is_sunday":        False,
+                    "is_feast":         False,
+                    "minor":            False,
+                    "season":           season,
+                    "color":            color,
+                    "color_class":      season_color_class(color),
+                    "date_str":         d.strftime("%b %-d, %Y"),
+                    "day_of_week":      d.strftime("%A"),
+                    "readings_parsed":  [],
+                    "hymn":             None,
+                })
+        d += timedelta(days=1)
+
+    merged.sort(key=lambda e: (e["date"], 1 if e.get("is_commemoration") else 0))
+    return merged
+
+
 # ---------------------------------------------------------------------------
 # Routes
 # ---------------------------------------------------------------------------
@@ -160,6 +236,7 @@ def index():
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
         series_choices=SERIES_CHOICES,
+        show_commemorations=_show_commemorations(),
     )
 
 
@@ -174,9 +251,12 @@ def calendar_view():
 
     lectionary    = request.args.get("lectionary", "three_year")
     include_minor = request.args.get("minor", "1") == "1"
+    show_comm     = _show_commemorations()
 
     cal    = get_calendar(advent_year)
     events = _events_for_display(cal, lectionary, include_minor)
+    if show_comm:
+        events = _merge_calendar_commemorations(cal, events, lectionary)
     sections = _group_by_season(events)
 
     return render_template(
@@ -186,6 +266,7 @@ def calendar_view():
         advent_year=advent_year,
         lectionary=lectionary,
         include_minor=include_minor,
+        show_commemorations=show_comm,
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
         series_choices=SERIES_CHOICES,
@@ -254,6 +335,7 @@ def _lookup_result(d: date, lectionary: str):
         "readings_parsed": parse_readings(readings_raw),
         "file_label":      cal.file_label(gov_date or d, lectionary=lectionary),
         "minor_feast":     minor_feast,
+        "commemoration":   info.get("commemoration"),
         "civil_holidays":  civil_holidays_for(d),
         "collect":         info.get("collect"),
         "introit":         info.get("introit"),
@@ -330,6 +412,7 @@ def lookup():
         max_year=MAX_YEAR,
         series_choices=SERIES_CHOICES,
         today=date.today().strftime("%Y-%m-%d"),
+        show_commemorations=_show_commemorations(),
     )
 
 
@@ -355,6 +438,7 @@ def day_permalink(date_str):
         series_choices=SERIES_CHOICES,
         today=date.today().strftime("%Y-%m-%d"),
         permalink=True,
+        show_commemorations=_show_commemorations(),
         og_title=f"{result['name']} — {result['date_str']}",
         og_description=f"Appointed readings and liturgical information for {result['date_str']} ({result['season']}).",
     )
@@ -396,6 +480,7 @@ def search():
         advent_year = _current_advent_year()
     advent_year = max(MIN_YEAR, min(MAX_YEAR, advent_year))
 
+    show_comm = _show_commemorations()
     results = []
     if len(q) >= 2:
         needle = q.lower()
@@ -426,13 +511,37 @@ def search():
                         "lect_label":  lect_label,
                         "introit":     intro,
                     })
-        results.sort(key=lambda r: (r["date"], r["lectionary"]))
+        if show_comm:
+            base_sundays = {
+                ev["date"]: ev
+                for ev in cal.all_events(include_minor=False, lectionary="three_year")
+                if ev.get("is_sunday")
+            }
+            d = cal.advent_1
+            while d < cal.next_advent_1:
+                comm = commemoration_for_date(d)
+                if comm and (needle in comm["name"].lower() or needle in comm["title"].lower()):
+                    season, color = _day_season_and_color(cal, d, "three_year", base_sundays)
+                    results.append({
+                        "date":             d,
+                        "date_str":         d.strftime("%a, %b %-d, %Y"),
+                        "name":             format_commemoration(comm),
+                        "season":           season,
+                        "color_class":      season_color_class(color),
+                        "lectionary":       "three_year",
+                        "lect_label":       "Commemoration",
+                        "introit":          None,
+                        "is_commemoration": True,
+                    })
+                d += timedelta(days=1)
+        results.sort(key=lambda r: (r["date"], 1 if r.get("is_commemoration") else 0, r["lectionary"]))
 
     return render_template(
         "search.html",
         q=q,
         advent_year=advent_year,
         results=results,
+        show_commemorations=show_comm,
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
         series_choices=SERIES_CHOICES,
@@ -463,6 +572,10 @@ def generate_pdf():
     )
 
 
+WHEEL_STYLES = ("seasons", "weeks")
+DEFAULT_WHEEL_STYLE = "seasons"
+
+
 def _wheel_params():
     try:
         advent_year = int(request.args.get("year", _current_advent_year()))
@@ -475,22 +588,36 @@ def _wheel_params():
     dates = request.args.get("dates", DEFAULT_DATE_STYLE)
     if dates not in DATE_STYLES:
         dates = DEFAULT_DATE_STYLE
-    return advent_year, lectionary, include_minor, dates
+    style = request.args.get("style", DEFAULT_WHEEL_STYLE)
+    if style not in WHEEL_STYLES:
+        style = DEFAULT_WHEEL_STYLE
+    include_commemorations = _show_commemorations() if style == "weeks" else False
+    return advent_year, lectionary, include_minor, dates, style, include_commemorations
 
 
-def _build_wheel(advent_year, lectionary, include_minor, dates="range"):
-    from liturgical_calendar.wheel import build_wheel_svg
+def _build_wheel(advent_year, lectionary, include_minor, dates="range",
+                 style=DEFAULT_WHEEL_STYLE, *, include_links=True,
+                 include_commemorations=False):
     cal    = get_calendar(advent_year)
     events = _events_for_display(cal, lectionary, include_minor)
-    svg    = build_wheel_svg(cal, events, lectionary, include_minor=include_minor,
-                             dates=dates)
+    if style == "weeks":
+        from liturgical_calendar.wheel_weeks import build_weeks_wheel_svg
+        svg = build_weeks_wheel_svg(cal, events, lectionary,
+                                    include_minor=include_minor,
+                                    commemorations=include_commemorations,
+                                    include_links=include_links)
+    else:
+        from liturgical_calendar.wheel import build_wheel_svg
+        svg = build_wheel_svg(cal, events, lectionary,
+                              include_minor=include_minor, dates=dates)
     return cal, svg
 
 
 @app.route("/wheel")
 def wheel_view():
-    advent_year, lectionary, include_minor, dates = _wheel_params()
-    cal, svg = _build_wheel(advent_year, lectionary, include_minor, dates)
+    advent_year, lectionary, include_minor, dates, style, include_comm = _wheel_params()
+    cal, svg = _build_wheel(advent_year, lectionary, include_minor, dates, style,
+                            include_commemorations=include_comm)
     from liturgical_calendar.wheel import DATE_STYLE_CHOICES
     return render_template(
         "wheel.html",
@@ -499,7 +626,9 @@ def wheel_view():
         advent_year=advent_year,
         lectionary=lectionary,
         include_minor=include_minor,
+        include_commemorations=include_comm,
         dates=dates,
+        style=style,
         date_style_choices=DATE_STYLE_CHOICES,
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
@@ -509,12 +638,16 @@ def wheel_view():
 
 @app.route("/wheel.svg")
 def wheel_svg():
-    advent_year, lectionary, include_minor, dates = _wheel_params()
-    _, svg = _build_wheel(advent_year, lectionary, include_minor, dates)
+    advent_year, lectionary, include_minor, dates, style, include_comm = _wheel_params()
+    include_links = request.args.get("links", "1") != "0"
+    _, svg = _build_wheel(advent_year, lectionary, include_minor, dates, style,
+                          include_links=include_links,
+                          include_commemorations=include_comm)
     resp = app.response_class(svg, mimetype="image/svg+xml")
     if request.args.get("download") == "1":
+        suffix = "_weeks" if style == "weeks" else ""
         resp.headers["Content-Disposition"] = (
-            f'attachment; filename="Liturgical_Year_Wheel_{advent_year}-{advent_year+1}.svg"'
+            f'attachment; filename="Liturgical_Year_Wheel_{advent_year}-{advent_year+1}{suffix}.svg"'
         )
     return resp
 
@@ -523,13 +656,15 @@ def wheel_svg():
 def wheel_png():
     """High-resolution PNG of the wheel, rendered server-side so it downloads
     reliably on every browser (including iOS Safari)."""
-    advent_year, lectionary, include_minor, dates = _wheel_params()
+    advent_year, lectionary, include_minor, dates, style, include_comm = _wheel_params()
     try:
         width = int(request.args.get("w", 3000))
     except ValueError:
         width = 3000
     width = max(1000, min(6000, width))
-    _, svg = _build_wheel(advent_year, lectionary, include_minor, dates)
+    _, svg = _build_wheel(advent_year, lectionary, include_minor, dates, style,
+                          include_links=False,
+                          include_commemorations=include_comm)
 
     from liturgical_calendar.rasterize import svg_to_png
     try:
@@ -539,8 +674,9 @@ def wheel_png():
         abort(503, description=f"PNG rendering is unavailable: {exc}")
 
     resp = app.response_class(png, mimetype="image/png")
+    suffix = "_weeks" if style == "weeks" else ""
     resp.headers["Content-Disposition"] = (
-        f'attachment; filename="Liturgical_Year_Wheel_{advent_year}-{advent_year+1}_{lectionary}.png"'
+        f'attachment; filename="Liturgical_Year_Wheel_{advent_year}-{advent_year+1}_{lectionary}{suffix}.png"'
     )
     return resp
 
@@ -595,6 +731,7 @@ def api_today():
         "color":        info.get("color"),
         "file_label":   lbl,
         "minor_feast":  minor_feast,
+        "commemoration": info.get("commemoration"),
         "civil_holidays": civil_holidays_for(today),
         "daily":        _daily_for_display(today),
         "hymn_of_the_day": hymn_of_the_day(info["slot"], lectionary, info.get("series")),
@@ -739,13 +876,14 @@ def _daily_year_days(advent_year: int):
                 months.append({"month": label, "days": []})
                 current_label = label
             months[-1]["days"].append({
-                "date":     d,
-                "date_str": d.strftime("%a, %b %-d"),
-                "day":      entry.get("day", ""),
-                "ot":       entry["ot"],
-                "nt":       entry["nt"],
-                "ot_url":   bg_url(entry["ot"]),
-                "nt_url":   bg_url(entry["nt"]),
+                "date":          d,
+                "date_str":      d.strftime("%a, %b %-d"),
+                "day":           entry.get("day", ""),
+                "ot":            entry["ot"],
+                "nt":            entry["nt"],
+                "ot_url":        bg_url(entry["ot"]),
+                "nt_url":        bg_url(entry["nt"]),
+                "commemoration": commemoration_for_date(d),
             })
         d += timedelta(1)
     return cal, months
@@ -808,6 +946,7 @@ def daily_page():
         advent_year=advent_year,
         cal=cal,
         months=months,
+        show_commemorations=_show_commemorations(),
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
         series_choices=SERIES_CHOICES,
