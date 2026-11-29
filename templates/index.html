@@ -16,7 +16,8 @@
     <div id="today-loading" class="today-loading">Loading…</div>
     <div id="today-content" style="display:none;">
       <div id="today-date" class="today-date"></div>
-      <div id="today-name" class="today-name"></div>
+      <div id="today-name" class="today-name"></div>{% if show_commemorations %}
+      <div id="today-commemoration" class="today-commemoration" style="display:none;"></div>{% endif %}
       <div id="today-meta" class="today-meta"></div>
       <div id="today-civil" class="today-civil" style="display:none;">
         <span class="today-civil-label">Civil calendar:</span>
@@ -367,7 +368,15 @@ function loadTodayCard(lect) {
       if (data.error) { c.innerHTML = '<p>' + data.error + '</p>'; return; }
       document.getElementById('today-card').classList.remove('loading');
       document.getElementById('today-date').textContent = new Date(data.date + 'T12:00:00').toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-      document.getElementById('today-name').textContent = data.name;
+      document.getElementById('today-name').textContent = data.name;{% if show_commemorations %}
+      const commBox = document.getElementById('today-commemoration');
+      if (commBox && data.commemoration) {
+        const c = data.commemoration;
+        commBox.textContent = 'Commemoration: ' + (c.title ? c.name + ', ' + c.title : c.name);
+        commBox.style.display = 'block';
+      } else if (commBox) {
+        commBox.style.display = 'none';
+      }{% endif %}
       let metaParts = [data.season];
       if (!data.is_weekday) metaParts.push('Series ' + data.series);
       metaParts.push(data.church_year + ' Church Year');

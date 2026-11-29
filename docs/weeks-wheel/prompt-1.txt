@@ -1,0 +1,1 @@
+Read docs/weeks-wheel/BRIEF.md in this repo (~/Developer/lectionary-web-weeks) and do Job 1 exactly as written. Look at the two reference photos first for the layout only. Work only in this worktree, leave changes uncommitted, and finish by rendering the sample PNGs, checking them by eye, and writing docs/weeks-wheel/JOB-1-REPORT.md with real test numbers.

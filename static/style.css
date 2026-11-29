@@ -978,6 +978,63 @@ blockquote.collect-text {
 .minor-feast-readings { font-size: 0.83rem; }
 .minor-feast-readings .reading-or { margin: 0 0.2rem; }
 
+/* ---- LSB Commemorations (opt-in secondary overlay; never alters color/propers) ---- */
+.result-commemoration {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  opacity: 0.9;
+}
+.today-commemoration {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text-soft);
+  margin-top: 0.2rem;
+}
+.comm-tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.row-commemoration td {
+  opacity: 0.82;
+  font-style: italic;
+}
+.comm-row-name {
+  color: var(--text-soft);
+  text-decoration: none;
+}
+.comm-row-name:hover { text-decoration: underline; }
+.comm-row-title {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.comm-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-family: Arial, sans-serif;
+  font-style: normal;
+  font-size: 0.68rem;
+  color: var(--muted);
+  background: var(--code-bg);
+  border-radius: 3px;
+  padding: 0.05rem 0.38rem;
+}
+.daily-comm {
+  display: block;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: normal;
+  margin-top: 0.1rem;
+}
+.search-result-comm {
+  font-style: italic;
+}
+
 /* ---- Settings page ---- */
 .settings-page { max-width: 640px; margin: 0 auto; padding-bottom: 2rem; }
 .settings-card { margin-bottom: 1.25rem; }

@@ -32,7 +32,8 @@
         {% for d in m.days %}
         <tr>
           <td class="daily-col-date">
-            <a href="/day/{{ d.date.isoformat() }}" title="Full liturgical info for this day">{{ d.date_str }}</a>
+            <a href="/day/{{ d.date.isoformat() }}" title="Full liturgical info for this day">{{ d.date_str }}</a>{% if show_commemorations and d.commemoration %}
+            <span class="daily-comm">{{ d.commemoration.name }}</span>{% endif %}
           </td>
           <td><a href="{{ d.ot_url }}" class="reading-ref scripture-link"
                  onclick="showScripture(event, '{{ d.ot|e }}', '{{ d.ot_url|e }}'); return false;">{{ d.ot }}</a></td>

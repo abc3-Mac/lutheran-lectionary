@@ -1,0 +1,491 @@
+{
+ "source": "Lutheran Service Book (2006), Commemorations, pp. xii–xiii (names and dates only)",
+ "commemorations": [
+  {
+   "month": 1,
+   "day": 2,
+   "name": "J. K. Wilhelm Loehe",
+   "title": "Pastor"
+  },
+  {
+   "month": 1,
+   "day": 10,
+   "name": "Basil the Great of Caesarea, Gregory of Nazianzus, and Gregory of Nyssa",
+   "title": "Pastors and Confessors"
+  },
+  {
+   "month": 1,
+   "day": 20,
+   "name": "Sarah",
+   "title": ""
+  },
+  {
+   "month": 1,
+   "day": 27,
+   "name": "John Chrysostom",
+   "title": "Preacher"
+  },
+  {
+   "month": 2,
+   "day": 5,
+   "name": "Jacob (Israel)",
+   "title": "Patriarch"
+  },
+  {
+   "month": 2,
+   "day": 10,
+   "name": "Silas",
+   "title": "Fellow Worker of St. Peter and St. Paul"
+  },
+  {
+   "month": 2,
+   "day": 13,
+   "name": "Aquila, Priscilla, Apollos",
+   "title": ""
+  },
+  {
+   "month": 2,
+   "day": 14,
+   "name": "Valentine",
+   "title": "Martyr"
+  },
+  {
+   "month": 2,
+   "day": 15,
+   "name": "Philemon and Onesimus",
+   "title": ""
+  },
+  {
+   "month": 2,
+   "day": 16,
+   "name": "Philipp Melanchthon (birth)",
+   "title": "Confessor"
+  },
+  {
+   "month": 2,
+   "day": 18,
+   "name": "Martin Luther",
+   "title": "Doctor and Confessor"
+  },
+  {
+   "month": 2,
+   "day": 23,
+   "name": "Polycarp of Smyrna",
+   "title": "Pastor and Martyr"
+  },
+  {
+   "month": 3,
+   "day": 7,
+   "name": "Perpetua and Felicitas",
+   "title": "Martyrs"
+  },
+  {
+   "month": 3,
+   "day": 17,
+   "name": "Patrick",
+   "title": "Missionary to Ireland"
+  },
+  {
+   "month": 3,
+   "day": 31,
+   "name": "Joseph",
+   "title": "Patriarch"
+  },
+  {
+   "month": 4,
+   "day": 6,
+   "name": "Lucas Cranach and Albrecht Dürer",
+   "title": "Artists"
+  },
+  {
+   "month": 4,
+   "day": 20,
+   "name": "Johannes Bugenhagen",
+   "title": "Pastor"
+  },
+  {
+   "month": 4,
+   "day": 21,
+   "name": "Anselm of Canterbury",
+   "title": "Theologian"
+  },
+  {
+   "month": 4,
+   "day": 24,
+   "name": "Johann Walter",
+   "title": "Kantor"
+  },
+  {
+   "month": 5,
+   "day": 2,
+   "name": "Athanasius of Alexandria",
+   "title": "Pastor and Confessor"
+  },
+  {
+   "month": 5,
+   "day": 4,
+   "name": "Friedrich Wyneken",
+   "title": "Pastor and Missionary"
+  },
+  {
+   "month": 5,
+   "day": 5,
+   "name": "Frederick the Wise",
+   "title": "Christian Ruler"
+  },
+  {
+   "month": 5,
+   "day": 7,
+   "name": "C. F. W. Walther",
+   "title": "Theologian"
+  },
+  {
+   "month": 5,
+   "day": 9,
+   "name": "Job",
+   "title": ""
+  },
+  {
+   "month": 5,
+   "day": 11,
+   "name": "Cyril and Methodius",
+   "title": "Missionaries to the Slavs"
+  },
+  {
+   "month": 5,
+   "day": 21,
+   "name": "Emperor Constantine, Christian Ruler, and Helena, Mother of Constantine",
+   "title": ""
+  },
+  {
+   "month": 5,
+   "day": 24,
+   "name": "Esther",
+   "title": ""
+  },
+  {
+   "month": 5,
+   "day": 25,
+   "name": "Bede the Venerable",
+   "title": "Theologian"
+  },
+  {
+   "month": 6,
+   "day": 1,
+   "name": "Justin",
+   "title": "Martyr"
+  },
+  {
+   "month": 6,
+   "day": 5,
+   "name": "Boniface of Mainz",
+   "title": "Missionary to the Germans"
+  },
+  {
+   "month": 6,
+   "day": 12,
+   "name": "The Ecumenical Council of Nicaea, AD 325",
+   "title": ""
+  },
+  {
+   "month": 6,
+   "day": 14,
+   "name": "Elisha",
+   "title": ""
+  },
+  {
+   "month": 6,
+   "day": 25,
+   "name": "Presentation of the Augsburg Confession",
+   "title": ""
+  },
+  {
+   "month": 6,
+   "day": 26,
+   "name": "Jeremiah",
+   "title": ""
+  },
+  {
+   "month": 6,
+   "day": 27,
+   "name": "Cyril of Alexandria",
+   "title": "Pastor and Confessor"
+  },
+  {
+   "month": 6,
+   "day": 28,
+   "name": "Irenaeus of Lyons",
+   "title": "Pastor"
+  },
+  {
+   "month": 7,
+   "day": 6,
+   "name": "Isaiah",
+   "title": ""
+  },
+  {
+   "month": 7,
+   "day": 16,
+   "name": "Ruth",
+   "title": ""
+  },
+  {
+   "month": 7,
+   "day": 20,
+   "name": "Elijah",
+   "title": ""
+  },
+  {
+   "month": 7,
+   "day": 21,
+   "name": "Ezekiel",
+   "title": ""
+  },
+  {
+   "month": 7,
+   "day": 28,
+   "name": "Johann Sebastian Bach",
+   "title": "Kantor"
+  },
+  {
+   "month": 7,
+   "day": 29,
+   "name": "Mary, Martha, and Lazarus of Bethany",
+   "title": ""
+  },
+  {
+   "month": 7,
+   "day": 30,
+   "name": "Robert Barnes",
+   "title": "Confessor and Martyr"
+  },
+  {
+   "month": 7,
+   "day": 31,
+   "name": "Joseph of Arimathea",
+   "title": ""
+  },
+  {
+   "month": 8,
+   "day": 3,
+   "name": "Joanna, Mary, and Salome",
+   "title": "Myrrhbearers"
+  },
+  {
+   "month": 8,
+   "day": 10,
+   "name": "Lawrence",
+   "title": "Deacon and Martyr"
+  },
+  {
+   "month": 8,
+   "day": 16,
+   "name": "Isaac",
+   "title": ""
+  },
+  {
+   "month": 8,
+   "day": 17,
+   "name": "Johann Gerhard",
+   "title": "Theologian"
+  },
+  {
+   "month": 8,
+   "day": 19,
+   "name": "Bernard of Clairvaux",
+   "title": "Hymnwriter and Theologian"
+  },
+  {
+   "month": 8,
+   "day": 20,
+   "name": "Samuel",
+   "title": ""
+  },
+  {
+   "month": 8,
+   "day": 27,
+   "name": "Monica",
+   "title": "Mother of Augustine"
+  },
+  {
+   "month": 8,
+   "day": 28,
+   "name": "Augustine of Hippo",
+   "title": "Pastor and Theologian"
+  },
+  {
+   "month": 9,
+   "day": 1,
+   "name": "Joshua",
+   "title": ""
+  },
+  {
+   "month": 9,
+   "day": 2,
+   "name": "Hannah",
+   "title": ""
+  },
+  {
+   "month": 9,
+   "day": 3,
+   "name": "Gregory the Great",
+   "title": "Pastor"
+  },
+  {
+   "month": 9,
+   "day": 4,
+   "name": "Moses",
+   "title": ""
+  },
+  {
+   "month": 9,
+   "day": 5,
+   "name": "Zacharias and Elizabeth",
+   "title": ""
+  },
+  {
+   "month": 9,
+   "day": 16,
+   "name": "Cyprian of Carthage",
+   "title": "Pastor and Martyr"
+  },
+  {
+   "month": 9,
+   "day": 22,
+   "name": "Jonah",
+   "title": ""
+  },
+  {
+   "month": 9,
+   "day": 30,
+   "name": "Jerome",
+   "title": "Translator of Holy Scripture"
+  },
+  {
+   "month": 10,
+   "day": 7,
+   "name": "Henry Melchior Muhlenberg",
+   "title": "Pastor"
+  },
+  {
+   "month": 10,
+   "day": 9,
+   "name": "Abraham",
+   "title": ""
+  },
+  {
+   "month": 10,
+   "day": 11,
+   "name": "Philip the Deacon",
+   "title": ""
+  },
+  {
+   "month": 10,
+   "day": 17,
+   "name": "Ignatius of Antioch",
+   "title": "Pastor and Martyr"
+  },
+  {
+   "month": 10,
+   "day": 25,
+   "name": "Dorcas (Tabitha), Lydia, and Phoebe",
+   "title": "Faithful Women"
+  },
+  {
+   "month": 10,
+   "day": 26,
+   "name": "Philipp Nicolai, Johann Heermann, and Paul Gerhardt",
+   "title": "Hymnwriters"
+  },
+  {
+   "month": 11,
+   "day": 8,
+   "name": "Johannes von Staupitz",
+   "title": "Luther’s Father Confessor"
+  },
+  {
+   "month": 11,
+   "day": 9,
+   "name": "Martin Chemnitz (birth)",
+   "title": "Pastor and Confessor"
+  },
+  {
+   "month": 11,
+   "day": 11,
+   "name": "Martin of Tours",
+   "title": "Pastor"
+  },
+  {
+   "month": 11,
+   "day": 14,
+   "name": "Emperor Justinian",
+   "title": "Christian Ruler and Confessor of Christ"
+  },
+  {
+   "month": 11,
+   "day": 19,
+   "name": "Elizabeth of Hungary",
+   "title": ""
+  },
+  {
+   "month": 11,
+   "day": 23,
+   "name": "Clement of Rome",
+   "title": "Pastor"
+  },
+  {
+   "month": 11,
+   "day": 29,
+   "name": "Noah",
+   "title": ""
+  },
+  {
+   "month": 12,
+   "day": 4,
+   "name": "John of Damascus",
+   "title": "Theologian and Hymnwriter"
+  },
+  {
+   "month": 12,
+   "day": 6,
+   "name": "Nicholas of Myra",
+   "title": "Pastor"
+  },
+  {
+   "month": 12,
+   "day": 7,
+   "name": "Ambrose of Milan",
+   "title": "Pastor and Hymnwriter"
+  },
+  {
+   "month": 12,
+   "day": 13,
+   "name": "Lucia",
+   "title": "Martyr"
+  },
+  {
+   "month": 12,
+   "day": 17,
+   "name": "Daniel the Prophet and the Three Young Men",
+   "title": ""
+  },
+  {
+   "month": 12,
+   "day": 19,
+   "name": "Adam and Eve",
+   "title": ""
+  },
+  {
+   "month": 12,
+   "day": 20,
+   "name": "Katharina von Bora Luther",
+   "title": ""
+  },
+  {
+   "month": 12,
+   "day": 29,
+   "name": "David",
+   "title": ""
+  }
+ ]
+}

@@ -46,6 +46,13 @@
   </div>
 
   <div class="card settings-card">
+    <h2>🕯️ Commemorations</h2>
+    <p>Show Lutheran Service Book commemorations (biblical figures, martyrs, pastors, hymnwriters, and confessors) as a secondary line on dates, calendars, daily readings, search, and the Weeks wheel. Commemorations never replace or outrank a Sunday or feast.</p>
+    <label class="settings-radio"><input type="radio" name="set-commemorations" value="1"> Show commemorations</label>
+    <label class="settings-radio"><input type="radio" name="set-commemorations" value="0"> Hide commemorations (default)</label>
+  </div>
+
+  <div class="card settings-card">
     <h2>🎡 Wheel Dates</h2>
     <p>How dates appear on the Liturgical Year Wheel (also in its PNG and SVG downloads).</p>
     <label class="settings-radio"><input type="radio" name="set-wheeldates" value="range"> Season date ranges — e.g. <em>Lent · 18 Feb – 28 Mar</em> (default)</label>
@@ -84,11 +91,19 @@
                    toStore: v => v === 'violet' ? '1' : '0' },
     theme:       { store: 'lcms_theme',           def: 'system' },
     font:        { store: 'lcms_font',            def: 'sans' },
-    minor:       { store: 'lcms_minor_feasts',    def: '1' },
-    civil:       { store: 'lcms_civil_holidays',  def: '1' },
-    translation: { store: 'lcms_translation',     def: 'ESV' },
-    wheeldates:  { store: 'lcms_wheel_dates',     def: 'range' },
+    minor:          { store: 'lcms_minor_feasts',    def: '1' },
+    commemorations: { store: 'lcms_commemorations',  def: '0', cookie: true },
+    civil:          { store: 'lcms_civil_holidays',  def: '1' },
+    translation:    { store: 'lcms_translation',     def: 'ESV' },
+    wheeldates:     { store: 'lcms_wheel_dates',     def: 'range' },
   };
+
+  function setPrefCookie(name, val) {
+    document.cookie = `${name}=${encodeURIComponent(val)}; path=/; max-age=31536000; SameSite=Lax`;
+  }
+  function clearPrefCookie(name) {
+    document.cookie = `${name}=; path=/; max-age=0; SameSite=Lax`;
+  }
 
   function flash() {
     const el = document.getElementById('settings-saved');
@@ -107,6 +122,7 @@
       r.addEventListener('change', () => {
         const store = cfg.toStore ? cfg.toStore(r.value) : r.value;
         localStorage.setItem(cfg.store, store);
+        if (cfg.cookie) setPrefCookie(cfg.store, store);
         if (name === 'theme' && typeof applyThemePref === 'function') applyThemePref();
         if (name === 'font' && typeof applyFontPref === 'function') applyFontPref();
         flash();
@@ -115,7 +131,10 @@
   }
 
   document.getElementById('settings-reset').addEventListener('click', () => {
-    for (const cfg of Object.values(KEYS)) localStorage.removeItem(cfg.store);
+    for (const cfg of Object.values(KEYS)) {
+      localStorage.removeItem(cfg.store);
+      if (cfg.cookie) clearPrefCookie(cfg.store);
+    }
     if (typeof applyThemePref === 'function') applyThemePref();
     if (typeof applyFontPref === 'function') applyFontPref();
     location.reload();

@@ -556,8 +556,10 @@ class LiturgicalCalendar:
             return None
         cal = LiturgicalCalendar(ay) if ay != self.advent_year else self
 
-        # Check for a sanctoral feast on this exact calendar date (by month/day)
+        # Check for a sanctoral feast and/or LSB commemoration on this calendar date
         minor_feast_info = _sanctoral_feast_for_date(d.month, d.day, lectionary)
+        from liturgical_calendar.data.commemorations import commemoration_for_date
+        commemoration_info = commemoration_for_date(d)
 
         slot = cal.date_to_slot(d, lectionary=lectionary)
 
@@ -594,6 +596,7 @@ class LiturgicalCalendar:
                 "series":       cal.series,
                 "is_weekday":   False,
                 "minor_feast":  minor_feast_info,
+                "commemoration": commemoration_info,
                 "other_services": cal.other_services(d, lectionary),
                 **info,
                 "season":       cal._one_year_season(info["season"], d, lectionary),
@@ -654,6 +657,7 @@ class LiturgicalCalendar:
             "other_services": [],
             "governing_date": gov_date,
             "minor_feast":   minor_feast_info,
+            "commemoration": commemoration_info,
             **{k: v for k, v in governing.items() if k not in ("date", "slot")},
         }
 

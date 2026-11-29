@@ -34,7 +34,8 @@
 <div class="lookup-result">
   <div class="result-header {{ result.color_class }}">
     <div class="result-date">{{ result.date_str }}</div>
-    <div class="result-name">{{ result.name }}</div>
+    <div class="result-name">{{ result.name }}</div>{% if show_commemorations and result.commemoration %}
+    <div class="result-commemoration">Commemoration: {{ format_commemoration(result.commemoration) }}</div>{% endif %}
     {% if result.is_weekday %}
     <div class="result-week-note">Readings appointed for {{ result.governing_date.strftime('%A, %B %-d') }}</div>
     {% endif %}
