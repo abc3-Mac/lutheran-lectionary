@@ -123,7 +123,7 @@ def test_day_colours_match_engine():
         date(2027, 9, 29):   "White",   # St. Michael and All Angels
         date(2027, 10, 31):  "Red",     # Reformation Day
         date(2027, 11, 1):   "White",   # All Saints' Day
-        cal.last_sunday:     "White",
+        cal.last_sunday:     "Green",   # LSB p. x
     }
     for d, color_name in expected_colors.items():
         assert cells[d.isoformat()]["fill"] == COLOR_HEX[color_name], (d, color_name)
