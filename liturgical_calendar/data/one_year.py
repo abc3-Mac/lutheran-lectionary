@@ -1193,7 +1193,7 @@ ONE_YEAR_SLOTS = {
     "last_sunday": {
         "name": "Last Sunday of the Church Year",
         "season": "Ordinary Time",
-        "color": "White",
+        "color": "Green",
         "feast": False,
         "readings": _r(
             ot="Isaiah 65:17-25",
