@@ -76,6 +76,11 @@
     <label class="settings-radio"><input type="radio" name="set-translation" value="ESV"> ESV — English Standard Version</label>
     <label class="settings-radio"><input type="radio" name="set-translation" value="KJV"> KJV — King James Version</label>
     <label class="settings-radio"><input type="radio" name="set-translation" value="ASV"> ASV — American Standard Version (1901)</label>
+    <p style="margin-top:0.9rem;">For the German orders:</p>
+    <label class="settings-radio"><input type="radio" name="set-translation-german" value="LUT1912"> Luther 1912 — Lutherbibel, revision of 1912 (public domain)</label>
+    <label class="settings-radio"><input type="radio" name="set-translation-german" value="ESV"> ESV — English Standard Version</label>
+    <label class="settings-radio"><input type="radio" name="set-translation-german" value="KJV"> KJV — King James Version</label>
+    <label class="settings-radio"><input type="radio" name="set-translation-german" value="ASV"> ASV — American Standard Version (1901)</label>
   </div>
 
   <div class="settings-footer">
@@ -97,6 +102,7 @@
     commemorations: { store: 'lcms_commemorations',  def: '0', cookie: true },
     civil:          { store: 'lcms_civil_holidays',  def: '1' },
     translation:    { store: 'lcms_translation',     def: 'ESV' },
+    'translation-german': { store: 'lcms_translation_german', def: 'LUT1912' },
     wheeldates:     { store: 'lcms_wheel_dates',     def: 'range' },
   };
 

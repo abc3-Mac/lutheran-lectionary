@@ -10,6 +10,41 @@ function getTranslationPref() {
   return localStorage.getItem('lcms_translation') || 'ESV';
 }
 
+// The German orders have their own translation setting; its default is Luther 1912 (public domain).
+function getGermanTranslationPref() {
+  return localStorage.getItem('lcms_translation_german') || 'LUT1912';
+}
+
+// English book name (as the German reference parser writes it) -> the German name bible-api.com
+// uses for its "luther1912" text.
+const LUTHER_BOOKS = {
+  'Genesis': '1. Mose', 'Exodus': '2. Mose', 'Leviticus': '3. Mose', 'Numbers': '4. Mose', 'Deuteronomy': '5. Mose',
+  'Joshua': 'Josua', 'Judges': 'Richter', 'Ruth': 'Rut', '1 Samuel': '1. Samuel', '2 Samuel': '2. Samuel',
+  '1 Kings': '1. Könige', '2 Kings': '2. Könige', '1 Chronicles': '1. Chronik', '2 Chronicles': '2. Chronik',
+  'Ezra': 'Esra', 'Nehemiah': 'Nehemia', 'Esther': 'Ester', 'Job': 'Ijob', 'Psalm': 'Psalmen', 'Psalms': 'Psalmen',
+  'Proverbs': 'Sprüche', 'Ecclesiastes': 'Prediger', 'Song of Songs': 'Hoheslied', 'Song of Solomon': 'Hoheslied',
+  'Isaiah': 'Jesaja', 'Jeremiah': 'Jeremia', 'Lamentations': 'Klagelieder', 'Ezekiel': 'Ezechiel', 'Daniel': 'Daniel',
+  'Hosea': 'Hosea', 'Joel': 'Joel', 'Amos': 'Amos', 'Obadiah': 'Obadja', 'Jonah': 'Jona', 'Micah': 'Micha',
+  'Nahum': 'Nahum', 'Habakkuk': 'Habakuk', 'Zephaniah': 'Zefanja', 'Haggai': 'Haggai', 'Zechariah': 'Sacharja',
+  'Malachi': 'Maleachi', 'Matthew': 'Matthäus', 'Mark': 'Markus', 'Luke': 'Lukas', 'John': 'Johannes',
+  'Acts': 'Apostelgeschichte', 'Romans': 'Römer', '1 Corinthians': '1. Korinther', '2 Corinthians': '2. Korinther',
+  'Galatians': 'Galater', 'Ephesians': 'Epheser', 'Philippians': 'Philipper', 'Colossians': 'Kolosser',
+  '1 Thessalonians': '1. Thessalonicher', '2 Thessalonians': '2. Thessalonicher', '1 Timothy': '1. Timotheus',
+  '2 Timothy': '2. Timotheus', 'Titus': 'Titus', 'Philemon': 'Philemon', 'Hebrews': 'Hebräer', 'James': 'Jakobusbrief',
+  '1 Peter': '1. Petrus', '2 Peter': '2. Petrus', '1 John': '1. Johannes', '2 John': '2. Johannes', '3 John': '3. Johannes',
+  'Jude': 'Judas', 'Revelation': 'Offenbarung',
+};
+
+// "James 5:7-8 (9-11)" -> "Jakobusbrief 5:7-8, 9-11": German book name, optional verses included,
+// half-verse letters dropped (the service has whole verses only). Returns null if the book is unknown.
+function lutherRef(apiRef) {
+  const m = apiRef.match(/^((?:[123] )?[A-Za-z]+(?: of [A-Za-z]+)?) (.+)$/);
+  if (!m || !LUTHER_BOOKS[m[1]]) return null;
+  const verses = normalizeRef(m[2]).replace(/\s*\(([^)]*)\)\s*/g, ', $1, ')
+    .replace(/\s+/g, ' ').replace(/(, )+/g, ', ').replace(/^, |, $/g, '').replace(/,\s*$/, '');
+  return LUTHER_BOOKS[m[1]] + ' ' + verses;
+}
+
 // Lectionary references use half-verse suffixes (e.g. "Matthew 10:5a",
 // "Psalm 16:9b") that no Bible API understands — bible-api.com 404s on them
 // and the ESV API silently drops the partial verse. Strip the trailing letter
@@ -27,15 +62,33 @@ function showScripture(event, ref, bgUrl, apiRef) {
   const bodyEl  = document.getElementById('modal-body');
   const linkEl  = document.getElementById('modal-link');
 
-  const trans = getTranslationPref();
-  bgUrl = bgUrl.replace(/version=[A-Za-z]+/, 'version=' + trans);
+  // apiRef is passed only for the German orders: they use their own translation setting (Luther 1912
+  // unless changed in Settings).
+  const german = !!apiRef;
+  const trans = german ? getGermanTranslationPref() : getTranslationPref();
+  // BibleGateway has no Luther 1912; its nearest public-domain Luther text is the 1545.
+  bgUrl = bgUrl.replace(/version=[A-Za-z0-9]+/, 'version=' + (trans === 'LUT1912' ? 'LUTH1545' : trans));
 
-  refEl.textContent  = ref + ' — ' + trans;
+  refEl.textContent  = ref + ' — ' + (trans === 'LUT1912' ? 'Luther 1912' : trans);
   bodyEl.textContent = '';
   linkEl.href        = bgUrl;
   modal.style.display = 'flex';
 
   apiRef = normalizeRef(apiRef || ref);
+
+  if (trans === 'LUT1912') {
+    const lref = lutherRef(apiRef);
+    if (!lref) { showLutherFallback(bodyEl, ref); return; }
+    fetch('https://bible-api.com/' + encodeURIComponent(lref) + '?translation=luther1912')
+      .then(r => { if (!r.ok) throw new Error('unavailable'); return r.json(); })
+      .then(data => {
+        if (data.verses && data.verses.length) {
+          bodyEl.textContent = data.verses.map(v => '[' + v.verse + '] ' + v.text.trim()).join(' ');
+        } else showLutherFallback(bodyEl, ref);
+      })
+      .catch(() => showLutherFallback(bodyEl, ref));
+    return;
+  }
 
   if (trans === 'KJV' || trans === 'ASV') {
     // Public-domain translations — bible-api.com serves them without a key
@@ -82,6 +135,12 @@ function showFallback(bodyEl, ref, bgUrl) {
   bodyEl.innerHTML =
     `<em>Scripture preview requires an ESV API key.<br>` +
     `Click the link below to read <strong>${escHtml(ref)}</strong> at BibleGateway.</em>`;
+}
+
+function showLutherFallback(bodyEl, ref) {
+  bodyEl.innerHTML =
+    `<em>The Luther 1912 text could not be loaded just now.<br>` +
+    `Click the link below to read <strong>${escHtml(ref)}</strong> in the Luther Bible of 1545 at BibleGateway.</em>`;
 }
 
 function escHtml(text) {
