@@ -326,6 +326,9 @@ input:focus, select:focus { outline: 2px solid var(--blue); border-color: var(--
 .row-feast td { background: var(--feast-row) !important; }
 .row-minor td { opacity: 0.85; }
 .cal-table tbody tr:nth-child(even) td { background: var(--row-alt); }
+/* A row carries its season class for the tag cell and the left stripe only. Without this the generic
+   .season-* background rule painted every other row in the full season colour, under dark text. */
+.cal-table tr.ev-row { background-color: transparent; }
 
 /* Left color stripe matching the PDF's season column */
 .ev-row.season-blue    td:first-child { border-left: 4px solid #0070C0; }
