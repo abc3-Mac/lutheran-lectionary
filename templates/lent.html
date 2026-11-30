@@ -17,10 +17,17 @@
     <span class="almanac-go">Open →</span>
   </a>
 
-  <a class="card almanac-card" href="/lent/passion">
+  <a class="card almanac-card" href="/lent/passion" id="lent-passion-card">
     <h2>📖 The Passion History</h2>
     <p>The harmonized narrative of our Lord's Passion, divided for reading at the Wednesday
       midweek services through Lent, as arranged in the <em>Common Service Book</em> (1917).</p>
+    <span class="almanac-go">Open →</span>
+  </a>
+
+  <a class="card almanac-card" href="/lent/passionsharmonie">
+    <h2>📖 Die Geschichte des Leidens (1888)</h2>
+    <p>The German Passion harmony of the Missouri Synod's <em>Kirchen-Gesangbuch</em> (St. Louis, 1888),
+      in five Lectionen — the full text, with an optional Fraktur typeface.</p>
     <span class="almanac-go">Open →</span>
   </a>
 
@@ -38,4 +45,14 @@
   material will appear under each — the daily Lenten lectionary is, after all, Roman in origin and
   Lutheran in keeping.
 </p>
+<script>
+// Under a German order (Settings) the Passion page is the 1888 German harmony.
+(function () {
+  let saved = null;
+  try { saved = localStorage.getItem('lcms_lectionary'); } catch (e) {}
+  if (saved === 'ogtl' || saved === 'selk') {
+    document.getElementById('lent-passion-card').href = '/lent/passion?lectionary=' + saved;
+  }
+})();
+</script>
 {% endblock %}

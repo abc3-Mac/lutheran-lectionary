@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Die Geschichte des Leidens — Kirchen-Gesangbuch 1888{% endblock %}
+
+{% block content %}
+<style>
+  @font-face {
+    font-family: "UnifrakturMaguntia";
+    src: local("UnifrakturMaguntia"), local("UnifrakturMaguntia-Book"),
+         url("{{ url_for('static', filename='fonts/UnifrakturMaguntia-Book.ttf') }}") format("truetype");
+    font-display: swap;
+  }
+  .phg-src { margin:0 0 1.25rem; padding:0.85rem 1rem; background:var(--card-bg,#fff);
+    border:1px solid var(--border,#e2e2e2); border-left:4px solid #1f3a5f; border-radius:0 8px 8px 0;
+    font-size:0.85rem; max-width:52rem; }
+  .phg-src p { margin:0.3rem 0; }
+  .phg-toc { margin:0 0 1.5rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:0.4rem 1rem; font-size:0.92rem; }
+  .phg-toolbar { display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; margin:0 0 1rem; }
+  .phg-fraktur { display:inline-flex; align-items:center; gap:0.4rem; font-size:0.85rem; cursor:pointer; }
+  .phg-fraktur[hidden] { display:none; }
+  .phg-lection { margin:1.5rem 0; max-width:42rem; scroll-margin-top:5rem; }
+  .phg-lection h2 { font-family:Georgia, "Times New Roman", serif; font-size:1.25rem;
+    color:var(--accent,#1f3a5f); margin:0 0 0.6rem; }
+  .phg-lection .phg-n { display:block; font-size:0.72rem; font-weight:700; letter-spacing:0.08em;
+    text-transform:uppercase; color:#c9a44c; font-family:inherit; }
+  .phg-text p { font-family:Georgia, "Iowan Old Style", "Times New Roman", serif; font-size:1.08rem;
+    line-height:1.65; margin:0 0 0.9rem; text-align:justify; hyphens:manual; }
+  .phg-top { font-size:0.8rem; }
+  /* Fraktur: typeface only. Long s and ligatures come from the font's own OpenType features
+     (hist = historical forms, calt/liga/dlig); the text itself is never changed. */
+  .phg-body.is-fraktur .phg-text p, .phg-body.is-fraktur .phg-lection h2, .phg-body.is-fraktur .phg-title {
+    font-family:"UnifrakturMaguntia", "Unifraktur Maguntia", "Fraktur", fantasy;
+    font-feature-settings:"liga" 1, "rlig" 1, "hlig" 0, "dlig" 0, "hist" 0;
+    font-variant-ligatures:common-ligatures no-historical-ligatures no-discretionary-ligatures;
+  }
+  .phg-body.is-fraktur .phg-text p { font-size:1.22rem; line-height:1.55; }
+  .phg-out { margin-top:1.75rem; font-size:0.78rem; color:#888; max-width:52rem; }
+</style>
+
+<div class="phg-body" id="phg-body">
+<div class="page-header">
+  <h1 class="phg-title" lang="de"><span data-plain="{{ ph.title }}" data-fraktur="{{ ph.title_fraktur }}">{{ ph.title }}</span></h1>
+  <p class="page-sub">The Passion harmony in five Lectionen from the Missouri Synod's
+    <em lang="de">Kirchen-Gesangbuch</em> (St. Louis, 1888) &middot; in German</p>
+</div>
+
+<div class="phg-toolbar">
+  <a href="/lent" class="btn btn-sm btn-outline">← Historic Lent</a>
+  <a href="/lent/passion{% if german %}?lectionary={{ german }}&view=csb{% endif %}" class="btn btn-sm btn-outline">The CSB Passion History (seven Parts, English)</a>
+  <label class="phg-fraktur" id="phg-fraktur-wrap" hidden>
+    <input type="checkbox" id="phg-fraktur"> Fraktur typeface
+  </label>
+</div>
+
+<div class="phg-src">
+  <p><strong>Source:</strong> <em lang="de">{{ ph.edition }}</em>, pp. 469–476
+    (<a href="{{ ph.scan_url }}" target="_blank" rel="noopener">scan at the Internet Archive</a>). Public domain.</p>
+  <p>The text was transcribed from the page scans and proofread against them. Spelling and punctuation
+    follow the 1888 print (for example “JEsus”, “HErr”, “Theil”).</p>
+  <p>The book prints the harmony in five Lectionen without assigning them to days or services, so no
+    reading schedule is given here.</p>
+</div>
+
+<ol class="phg-toc" id="contents" lang="de">
+  {% for L in ph.lectionen %}<li><a href="#{{ L.anchor }}">{{ L.heading }}</a></li>{% endfor %}
+</ol>
+
+{% for L in ph.lectionen %}
+<section class="phg-lection" id="{{ L.anchor }}" lang="de">
+  <h2><span class="phg-n" lang="en">Lection {{ L.n }}</span><span data-plain="{{ L.heading }}" data-fraktur="{{ L.heading_fraktur }}">{{ L.heading }}</span></h2>
+  <div class="phg-text">
+    {% for p in L.paragraphs %}<p data-plain="{{ p }}" data-fraktur="{{ L.paragraphs_fraktur[loop.index0] }}">{{ p }}</p>
+    {% endfor %}
+  </div>
+  <a class="phg-top" href="#contents" lang="en">↑ Contents</a>
+</section>
+{% endfor %}
+
+<p class="phg-out">Source: {{ ph.citation }} The same text is available as JSON at
+  <a href="/api/passionsharmonie">/api/passionsharmonie</a>. For the English seven-Part arrangement of the
+  <em>Common Service Book</em> (1917), see <a href="/lent/passion{% if german %}?lectionary={{ german }}&view=csb{% endif %}">The History of the Passion</a>.</p>
+</div>
+
+<script>
+// Fraktur toggle: typeface only (same wording). Shown only when a Fraktur face actually loads.
+(function () {
+  const KEY = 'lcms_fraktur';
+  const body = document.getElementById('phg-body');
+  const wrap = document.getElementById('phg-fraktur-wrap');
+  const box = document.getElementById('phg-fraktur');
+  const FACES = ['UnifrakturMaguntia', 'Unifraktur Maguntia', 'Fraktur'];
+
+  function read() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function write(on) { try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {} }
+  // In Fraktur the paragraphs show the long s (ſ) where the 1888 page prints one; the wording is the same.
+  function apply(on) {
+    body.classList.toggle('is-fraktur', on); box.checked = on;
+    document.querySelectorAll('#phg-body [data-fraktur]').forEach(function (p) {
+      p.textContent = on ? p.dataset.fraktur : p.dataset.plain;
+    });
+  }
+
+  // A named face counts only if text set in it measures differently from the fallback.
+  function rendersDifferently(face) {
+    const c = document.createElement('canvas').getContext('2d');
+    const s = 'Und da sie den Lobgesang gesprochen hatten, ging JEsus hinaus';
+    const widths = ['serif', 'monospace'].map(function (fb) {
+      c.font = '32px ' + fb; const base = c.measureText(s).width;
+      c.font = '32px "' + face + '", ' + fb; return c.measureText(s).width !== base;
+    });
+    return widths[0] && widths[1];
+  }
+
+  async function detect() {
+    if (!document.fonts || !document.fonts.check) return false;
+    for (const face of FACES) {
+      try { await document.fonts.load('16px "' + face + '"', 'JEsus'); } catch (e) {}
+      if (document.fonts.check('16px "' + face + '"', 'JEsus') && rendersDifferently(face)) return true;
+    }
+    return false;
+  }
+
+  detect().then(function (ok) {
+    if (!ok) { body.classList.remove('is-fraktur'); return; }
+    wrap.hidden = false;
+    apply(read());
+    box.addEventListener('change', function () { apply(box.checked); write(box.checked); });
+  });
+})();
+</script>
+{% endblock %}

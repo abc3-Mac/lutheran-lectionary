@@ -48,6 +48,7 @@ from liturgical_calendar.wheel import (
     _polar,
     _text_on,
     default_emblem_data_uri,
+    lectionary_footer,
 )
 
 # Fixed English names so SVG output never depends on server locale.
@@ -75,6 +76,7 @@ _SEASON_TO_TIME = {
     "Pentecost":     "The Time of Easter",
     "Ordinary Time": "The Time of the Church",
     "Trinity":       "The Time of the Church",
+    "End of the Church Year": "The Time of the Church",   # German orders
 }
 
 _TIME_BAND = {
@@ -550,6 +552,7 @@ def build_weeks_wheel_svg(
     commemorations: bool = False,
     emblem_href: str | None = None,
     include_links: bool = True,
+    season_bands: dict | None = None,
 ) -> str:
     """
     Build the 52/53-week concentric calendar wheel as a self-contained SVG string.
@@ -577,6 +580,8 @@ def build_weeks_wheel_svg(
     include_links : bool
         When True (default), wrap each day cell in ``<a href="/day/YYYY-MM-DD">``
         for interactive web use; set False for PNG/PDF and native apps.
+    season_bands : dict, optional
+        Season → colour of the outer season band; defaults to the LSB palette.
     """
     if events is None:
         events = cal.all_events(include_minor=include_minor, lectionary=lectionary)
@@ -700,7 +705,7 @@ def build_weeks_wheel_svg(
             season = week_seasons[seg_start]
             a0 = start_deg + seg_start * step_deg
             a1 = start_deg + w * step_deg
-            band_fill = _SEASON_BAND.get(season, "#6b6b6b")
+            band_fill = (season_bands or _SEASON_BAND).get(season, "#6b6b6b")
             parts.append(
                 f'<path d="{_annular_sector(cx, cy, R_season_in, R_season_out, a0, a1)}" '
                 f'fill="{band_fill}" stroke="{CREAM}" stroke-width="1.4"/>'
@@ -945,14 +950,7 @@ def build_weeks_wheel_svg(
         subtitle = f"{yr}\u2013{yr + 1} Calendar of the Christian Year"
     else:
         subtitle = "Calendar of the Christian Year"
-    series = getattr(cal, "series", "")
-    lect_lbl = (
-        "One-Year Historic Lectionary"
-        if lectionary == "one_year"
-        else f"Three-Year Lectionary \u2014 Series {series}"
-        if series
-        else "Three-Year Lectionary"
-    )
+    lect_lbl = lectionary_footer(cal, lectionary)
     week_note = f"{lect_lbl} \u00b7 {n_weeks} Weeks"
 
     parts.append(

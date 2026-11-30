@@ -16,6 +16,14 @@
       <input type="number" name="year" value="{{ advent_year }}"
              min="{{ min_year }}" max="{{ max_year }}" style="width:5.5rem;">
     </label>
+    <label>Lectionary
+      <select name="lectionary" id="search-lect">
+        <option value=""{% if not search_lect %} selected{% endif %}>Lutheran Service Book (both series)</option>
+        {% for val, label in german_labels.items() %}
+        <option value="{{ val }}"{% if search_lect == val %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
     <button type="submit" class="btn">Search</button>
   </form>
 </div>
@@ -24,14 +32,14 @@
 <div class="alert alert-warn">Please enter at least two characters.</div>
 {% elif q %}
 <div class="search-results">
-  <p class="muted">{{ results|length }} result{{ '' if results|length == 1 else 's' }} for “{{ q }}” in the {{ advent_year }}–{{ advent_year+1 }} church year (both lectionaries):</p>
+  <p class="muted">{{ results|length }} result{{ '' if results|length == 1 else 's' }} for “{{ q }}” in the {{ advent_year }}–{{ advent_year+1 }} church year ({% if search_lect %}{{ german_labels[search_lect] }}{% else %}both lectionaries{% endif %}):</p>
   {% for r in results %}
   <div class="search-result {{ r.color_class }}">
     <span class="search-result-date">{{ r.date_str }}</span>
     <span class="search-result-name">
       <a href="/day/{{ r.date.isoformat() }}{% if not r.get('is_commemoration') %}?lectionary={{ r.lectionary }}{% endif %}">{{ r.name }}</a>
     </span>
-    <span class="search-result-lect{% if r.get('is_commemoration') %} search-result-comm{% endif %}">{% if r.get('is_commemoration') %}Commemoration{% else %}{{ '1-Year' if r.lectionary == 'one_year' else '3-Year' }}{% endif %}</span>
+    <span class="search-result-lect{% if r.get('is_commemoration') %} search-result-comm{% endif %}">{% if r.get('is_commemoration') %}Commemoration{% elif r.lectionary in german_labels %}{{ r.lectionary|upper }}{% else %}{{ '1-Year' if r.lectionary == 'one_year' else '3-Year' }}{% endif %}</span>
     {% if r.introit %}
     <span class="search-result-introit">{{ r.introit.name }}</span>
     {% endif %}
@@ -42,4 +50,14 @@
   {% endif %}
 </div>
 {% endif %}
+<script>
+// A German order saved as the preferred lectionary preselects it (LSB keeps "both series").
+(function () {
+  if (new URLSearchParams(location.search).has('lectionary')) return;
+  let saved = null;
+  try { saved = localStorage.getItem('lcms_lectionary'); } catch (e) {}
+  const sel = document.getElementById('search-lect');
+  if (sel && saved && sel.querySelector('option[value="' + saved + '"]')) sel.value = saved;
+})();
+</script>
 {% endblock %}

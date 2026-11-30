@@ -9,6 +9,10 @@
     <button id="toggle-3yr" class="lect-toggle" onclick="setLectionary('three_year')">Three-Year Series (A/B/C)</button>
     &amp;
     <button id="toggle-1yr" class="lect-toggle" onclick="setLectionary('one_year')">One-Year Historic Series</button>
+    <br>German orders &mdash;
+    <button id="toggle-ogtl" class="lect-toggle" onclick="setLectionary('ogtl')">{{ german_labels['ogtl'] }}</button>
+    &amp;
+    <button id="toggle-selk" class="lect-toggle" onclick="setLectionary('selk')">{{ german_labels['selk'] }}</button>
   </p>
 
   <div id="today-card" class="today-card loading">
@@ -208,6 +212,10 @@
         <label class="checkbox-label">
           <input type="checkbox" name="civil" value="1" id="ical-civil"> Include civil holidays
         </label>
+        <label class="checkbox-label" id="ical-minor-label">
+          <input type="checkbox" name="minor" value="1" id="ical-minor" checked> Include lesser feasts (German orders)
+          <input type="hidden" name="minor" value="0">
+        </label>
       </div>
       <button type="submit" class="btn btn-outline">Download .ics</button>
     </form>
@@ -259,9 +267,8 @@ function setLectionary(lect) {
     sel.value = lect;
   });
 
-  // Bold the active toggle, un-bold the other
-  document.getElementById('toggle-3yr').classList.toggle('lect-toggle-active', lect === 'three_year');
-  document.getElementById('toggle-1yr').classList.toggle('lect-toggle-active', lect === 'one_year');
+  // Bold the active toggle, un-bold the others
+  markToggles(lect);
 
   // Update the webcal subscribe links if present
   updateSubscribeLinks(lect);
@@ -270,15 +277,22 @@ function setLectionary(lect) {
   loadTodayCard(lect);
 }
 
+const LECT_TOGGLES = {three_year: 'toggle-3yr', one_year: 'toggle-1yr', ogtl: 'toggle-ogtl', selk: 'toggle-selk'};
+function markToggles(lect) {
+  Object.entries(LECT_TOGGLES).forEach(([key, id]) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('lect-toggle-active', lect === key);
+  });
+}
+
 // Initialise on page load
 (function init() {
   const saved = getSavedLectionary();
   document.querySelectorAll('select[name="lectionary"]').forEach(sel => { sel.value = saved; });
-  document.getElementById('toggle-3yr').classList.toggle('lect-toggle-active', saved === 'three_year');
-  document.getElementById('toggle-1yr').classList.toggle('lect-toggle-active', saved === 'one_year');
+  markToggles(saved);
   // Minor-feasts default from settings
   if (localStorage.getItem('lcms_minor_feasts') === '0') {
-    document.querySelectorAll('input[name="minor"]').forEach(cb => { cb.checked = false; });
+    document.querySelectorAll('input[type="checkbox"][name="minor"]').forEach(cb => { cb.checked = false; });
   }
 })();
 
@@ -296,7 +310,12 @@ function updateSubscribeLinks(lect) {
   const daily    = dailyCb && dailyCb.checked ? '&daily=1' : '';
   const civilCb  = document.getElementById('ical-civil');
   const civil    = civilCb && civilCb.checked ? '&civil=1' : '';
-  const base     = 'lectionary.collver.biz/export/ical/subscribe?lectionary=' + lect + daily + civil;
+  const minorCb  = document.getElementById('ical-minor');
+  const isGerman = lect === 'ogtl' || lect === 'selk';
+  const minor    = isGerman && minorCb && !minorCb.checked ? '&minor=0' : '';
+  const minorLbl = document.getElementById('ical-minor-label');
+  if (minorLbl) minorLbl.style.display = isGerman ? '' : 'none';
+  const base     = 'lectionary.collver.biz/export/ical/subscribe?lectionary=' + lect + daily + civil + minor;
   const webcal   = 'webcal://' + base;
   const httpsEnc = encodeURIComponent('https://' + base);
   const gcal     = 'https://calendar.google.com/calendar/r?cid=' + httpsEnc;
@@ -317,6 +336,8 @@ if (icalForm) {
     if (icalDaily) icalDaily.addEventListener('change', () => updateSubscribeLinks(icalSel.value));
     const icalCivil = document.getElementById('ical-civil');
     if (icalCivil) icalCivil.addEventListener('change', () => updateSubscribeLinks(icalSel.value));
+    const icalMinor = document.getElementById('ical-minor');
+    if (icalMinor) icalMinor.addEventListener('change', () => updateSubscribeLinks(icalSel.value));
   }
 }
 
@@ -378,7 +399,8 @@ function loadTodayCard(lect) {
         commBox.style.display = 'none';
       }{% endif %}
       let metaParts = [data.season];
-      if (!data.is_weekday) metaParts.push('Series ' + data.series);
+      if (!data.is_weekday) metaParts.push(
+        (_currentLect === 'ogtl' || _currentLect === 'selk' ? 'Predigtreihe ' : 'Series ') + data.series);
       metaParts.push(data.church_year + ' Church Year');
       if (data.minor_feast) metaParts.push(data.minor_feast.name);
       document.getElementById('today-meta').textContent = metaParts.join(' • ');

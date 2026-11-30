@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ german_labels[lectionary] }} {{ advent_year }}–{{ advent_year+1 }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>{{ german_labels[lectionary] }} — {{ advent_year }}–{{ advent_year+1 }}</h1>
+  <p class="page-sub">Readings, Wochenspruch, Wochenlied &amp; sermon text for every day of the church year &middot; Predigtreihe <strong>{{ reihe }}</strong></p>
+</div>
+
+<div class="toolbar">
+  <form action="/propers" method="get" class="toolbar-form">
+    <label>Year
+      <input type="number" name="year" value="{{ advent_year }}"
+             min="{{ min_year }}" max="{{ max_year }}" style="width:5rem;">
+    </label>
+    <label>Lectionary
+      <select name="lectionary">
+        <option value="one_year">One-Year (Historic) Series</option>
+        {% for val, label in german_labels.items() %}
+        <option value="{{ val }}"{% if val == lectionary %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit" class="btn btn-sm">Go</button>
+    <a href="/calendar?year={{ advent_year }}&lectionary={{ lectionary }}" class="btn btn-sm btn-outline">← Calendar</a>
+    <button class="btn btn-sm btn-outline" onclick="window.print();return false;" type="button">🖨 Print</button>
+    <a href="/propers/pdf?year={{ advent_year }}&lectionary={{ lectionary }}" class="btn btn-sm btn-pdf">⬇ PDF</a>
+  </form>
+</div>
+
+<p class="muted">{{ n_days }} days. <em>or:</em> = alternative day for the same date; <em>also:</em> = a further service of the day; lesser feasts in italics.</p>
+
+<div class="cal-table-wrap">
+<table class="cal-table german-propers-table">
+  <thead>
+    <tr>
+      <th class="col-season">Season</th>
+      <th class="col-date">Date</th>
+      <th class="col-name">Day</th>
+      <th class="col-reading">First Reading</th>
+      <th class="col-psalm">Psalm</th>
+      <th class="col-epistle">Epistle</th>
+      <th class="col-gospel">Gospel</th>
+      <th>Wochenspruch</th>
+      <th>Wochenlied</th>
+      <th>Sermon text (Predigtreihe {{ reihe }})</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for section in sections %}
+    {% for ev in section.events %}
+    <tr class="ev-row german-propers-row {{ ev.color_class }} {% if ev.form == 'lesser' %}row-minor{% endif %}">
+      <td class="col-season season-tag {{ ev.color_class }}">{% if loop.first %}{{ section.season }}{% endif %}</td>
+      <td class="col-date">
+        <span class="date-main">{{ ev.date.strftime('%-d %b') }}</span>
+        <span class="date-year">{{ ev.date.strftime('%Y') }}</span>
+        <span class="date-dow">{{ ev.date.strftime('%a') }}</span>
+      </td>
+      <td class="col-name">
+        {% if ev.form == 'alternative' %}<em>or:</em> {% elif ev.form == 'service' %}<em>also:</em> {% endif %}<a href="/day/{{ ev.date.isoformat() }}?lectionary={{ lectionary }}" class="ev-name {% if ev.form == 'main' %}feast-name{% endif %}">{% if ev.form == 'lesser' %}<em>{{ ev.name }}</em>{% else %}{{ ev.name }}{% endif %}</a>
+        {% for r in ev.get('selk_rulings') or [] %}{% if r.replacement %}
+        <span class="alt-tag">SELK {{ {'ot': 'First Reading', 'ep': 'Epistle', 'go': 'Gospel'}[r.reading] }}: {{ r.text }}</span>{% endif %}{% endfor %}
+      </td>
+      {% set _col_classes = ['col-reading', 'col-psalm', 'col-epistle', 'col-gospel'] %}
+      {% set _by_label = {} %}{% for r in ev.readings_parsed %}{% set _ = _by_label.update({r.label: r}) %}{% endfor %}
+      {% for lbl in ['First Reading', 'Psalm', 'Epistle', 'Gospel'] %}
+      <td class="{{ _col_classes[loop.index0] }} reading-cell">{% set r = _by_label.get(lbl) %}{% if r %}
+        <a href="{{ r.url }}" class="reading-ref scripture-link"
+           onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}', '{{ r.api_ref|e }}'); return false;">{{ r.ref }}</a>{% for i, alt in enumerate(r.alts) %}
+        <span class="reading-alt">/ <a href="{{ r.alt_urls[i] }}" class="reading-ref scripture-link"
+           onclick="showScripture(event, '{{ alt|e }}', '{{ r.alt_urls[i]|e }}', '{{ r.alt_api_refs[i]|e }}'); return false;">{{ alt }}</a></span>{% endfor %}{% endif %}
+      </td>
+      {% endfor %}
+      <td class="reading-cell">{% if ev.wochenspruch %}{% set _en = german_ref(ev.wochenspruch) %}
+        <a href="{{ bg_url(_en or ev.wochenspruch) }}" class="reading-ref scripture-link"
+           onclick="showScripture(event, '{{ ev.wochenspruch|e }}', '{{ bg_url(_en or ev.wochenspruch)|e }}', '{{ (_en or ev.wochenspruch)|e }}'); return false;">{{ ev.wochenspruch }}</a>{% endif %}</td>
+      <td>{% for h in ev.wochenlied or [] %}<div>{{ h }}</div>{% endfor %}</td>
+      <td class="reading-cell">{% if ev.predigttext %}{% set _en = german_ref(ev.predigttext) %}
+        <a href="{{ bg_url(_en or ev.predigttext) }}" class="reading-ref scripture-link"
+           onclick="showScripture(event, '{{ ev.predigttext|e }}', '{{ bg_url(_en or ev.predigttext)|e }}', '{{ (_en or ev.predigttext)|e }}'); return false;">{{ ev.predigttext }}</a>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<p class="propers-page-source muted">
+  Ordnung gottesdienstlicher Texte und Lieder (EKD/VELKD/UEK, 2018){% if lectionary == 'selk' %} with the exceptions of SELK synod paper 203 (2018); Wochenlied omitted (SELK hymnal numbers differ){% endif %}; references from kirchenjahr-evangelisch.de and SELK synod paper 203. References only; Bible texts open in the popup.
+</p>
+
+<script>
+localStorage.setItem('lcms_lectionary', '{{ lectionary }}');
+</script>
+{% endblock %}

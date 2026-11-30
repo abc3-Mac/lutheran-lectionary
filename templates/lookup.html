@@ -62,7 +62,7 @@
       —
       {% for r in svc.readings_parsed %}
       <a href="{{ r.url }}" class="reading-ref scripture-link"
-         onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'); return false;"
+         onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'{% if r.api_ref %}, '{{ r.api_ref|e }}'{% endif %}); return false;"
          title="Click to preview {{ r.ref }}">{{ r.ref }}</a>{% if not loop.last %} <span class="reading-or">·</span> {% endif %}
       {% endfor %}
     </span>
@@ -79,7 +79,7 @@
       —
       {% for r in result.minor_feast.readings_parsed %}
       <a href="{{ r.url }}" class="reading-ref scripture-link"
-         onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'); return false;"
+         onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'{% if r.api_ref %}, '{{ r.api_ref|e }}'{% endif %}); return false;"
          title="Click to preview {{ r.ref }}">{{ r.ref }}</a>{% if not loop.last %} <span class="reading-or">·</span> {% endif %}
       {% endfor %}
     </span>
@@ -130,12 +130,12 @@
         <div class="reading-label">{{ r.label }}</div>
         <div class="reading-refs">
           <a href="{{ r.url }}" class="reading-ref scripture-link"
-             onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'); return false;"
+             onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'{% if r.api_ref %}, '{{ r.api_ref|e }}'{% endif %}); return false;"
              title="Click to preview">{{ r.ref }}</a>
           {% for i, alt in enumerate(r.alts) %}
           <span class="reading-or">or</span>
           <a href="{{ r.alt_urls[i] }}" class="reading-ref scripture-link"
-             onclick="showScripture(event, '{{ alt|e }}', '{{ r.alt_urls[i]|e }}'); return false;"
+             onclick="showScripture(event, '{{ alt|e }}', '{{ r.alt_urls[i]|e }}'{% if r.alt_api_refs %}, '{{ r.alt_api_refs[i]|e }}'{% endif %}); return false;"
              title="Click to preview">{{ alt }}</a>
           {% endfor %}
         </div>
@@ -150,22 +150,22 @@
     {% set alt = result.alternate %}
     <details class="alt-readings">
       <summary class="btn btn-sm btn-outline">Alternative: readings for the {{ alt.name }}</summary>
-      <p class="muted alt-readings-note">
+      <p class="muted alt-readings-note">{% if alt.note %}{{ alt.note }}{% else %}
         {{ result.name }} is observed on this Sunday in place of the {{ alt.name }}.
         Use these readings if your congregation keeps the regular Sunday instead.
-      </p>
+      {% endif %}</p>
       <div class="readings-grid">
         {% for r in alt.readings_parsed %}
         <div class="reading-item">
           <div class="reading-label">{{ r.label }}</div>
           <div class="reading-refs">
             <a href="{{ r.url }}" class="reading-ref scripture-link"
-               onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'); return false;"
+               onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'{% if r.api_ref %}, '{{ r.api_ref|e }}'{% endif %}); return false;"
                title="Click to preview">{{ r.ref }}</a>
             {% for i, a in enumerate(r.alts) %}
             <span class="reading-or">or</span>
             <a href="{{ r.alt_urls[i] }}" class="reading-ref scripture-link"
-               onclick="showScripture(event, '{{ a|e }}', '{{ r.alt_urls[i]|e }}'); return false;"
+               onclick="showScripture(event, '{{ a|e }}', '{{ r.alt_urls[i]|e }}'{% if r.alt_api_refs %}, '{{ r.alt_api_refs[i]|e }}'{% endif %}); return false;"
                title="Click to preview">{{ a }}</a>
             {% endfor %}
           </div>
@@ -205,7 +205,7 @@
   </div>
   {% endif %}
 
-  {% if result.daily %}
+  {% if result.german %}{% include "_german_day.html" %}{% endif %}{% if result.daily %}
   <div class="result-readings result-daily">
     <h3>Daily Lectionary</h3>
     <div class="readings-grid">
@@ -214,7 +214,7 @@
         <div class="reading-label">{{ r.label }}</div>
         <div class="reading-refs">
           <a href="{{ r.url }}" class="reading-ref scripture-link"
-             onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'); return false;"
+             onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'{% if r.api_ref %}, '{{ r.api_ref|e }}'{% endif %}); return false;"
              title="Click to preview">{{ r.ref }}</a>
         </div>
       </div>

@@ -1,0 +1,2730 @@
+{
+ "1-advent": {
+  "title": "1. Sonntag im Advent",
+  "farbe": "Violett",
+  "name": "1. Sonntag im Advent",
+  "festzeit": "Adventszeit",
+  "spruch_ref": "Sach 9,9b",
+  "psalm": "Ps 24,1-10",
+  "lied": [
+   "EG 4: Nun komm, der Heiden Heiland"
+  ],
+  "eingangspsalm": "Ps 24,1-10",
+  "ot": "Sach 9,9–10",
+  "ep": "Röm 13,8–12",
+  "go": "Mt 21,1–11",
+  "halleluja": "Ps 50,2–3a",
+  "reihen": {
+   "I": "Mt 21,1–11",
+   "II": "Röm 13,8–12",
+   "III": "Sach 9,9–10",
+   "IV": "Jer 23,5–8",
+   "V": "Offb 3,14–22",
+   "VI": "Ps 24"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/1-advent/"
+ },
+ "1-sonntag-nach-christfest": {
+  "title": "1. Sonntag nach dem Christfest",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Weihnachtszeit",
+  "spruch_ref": "Joh 1,14b",
+  "psalm": "Ps 71,1–3.12.14–18",
+  "lied": [
+   "EG 34: Freuet euch, ihr Christen alle",
+   "EG 36: Fröhlich soll mein Herze springen"
+  ],
+  "eingangspsalm": "Ps 71,1–3.12.14–18",
+  "ot": "Jes 49,13–16",
+  "ep": "1. Joh 1,1–4",
+  "go": "Lk 2,(22–24)25–38(39–40)",
+  "halleluja": "Ps 98,3",
+  "reihen": {
+   "I": "Mt 2,13–18(19–23)",
+   "II": "Hiob 42,1–6",
+   "III": "Lk 2,(22–24)25–38(39–40)",
+   "IV": "1. Joh 1,1–4",
+   "V": "Jes 49,13–16",
+   "VI": "Joh 12,44–50"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-christfest/"
+ },
+ "1-sonntag-nach-epiphanias": {
+  "title": "1. Sonntag nach Epiphanias",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Epiphaniaszeit",
+  "spruch_ref": "Röm 8,14",
+  "psalm": "Ps 89,2–5.27–30",
+  "lied": [
+   "EG 410: Christus, das Licht der Welt",
+   "EG 441: Du höchstes Licht, du ewger Schein"
+  ],
+  "eingangspsalm": "Ps 89,2–5.27–30",
+  "ot": "Jes 42,1–9",
+  "ep": "Röm 12,1–8",
+  "go": "Mt 3,13–17",
+  "halleluja": "Ps 2,7",
+  "reihen": {
+   "I": "Jos 3,5–11.17",
+   "II": "Mt 3,13–17",
+   "III": "Röm 12,1–8",
+   "IV": "Jes 42,1–9",
+   "V": "Joh 1,29–34",
+   "VI": "1. Kor 1,26–31"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-epiphanias/"
+ },
+ "1-sonntag-nach-trinitatis": {
+  "title": "1. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Lk 10,16a",
+  "psalm": "Ps 34,2–11",
+  "lied": [
+   "EG 365: Von Gott will ich nicht lassen",
+   "EG 382: Ich steh vor dir mit leeren Händen, Herr"
+  ],
+  "eingangspsalm": "Ps 34,2–11",
+  "ot": "Jer 23,16–29",
+  "ep": "1. Joh 4,(13–16a)16b–21",
+  "go": "Lk 16,19–31",
+  "halleluja": "Ps 119,144",
+  "reihen": {
+   "I": "Joh 5,39–47",
+   "II": "Apg 4,32–37",
+   "III": "Jona 1,1–2,2(3–10)11 [+]",
+   "IV": "Lk 16,19–31",
+   "V": "1. Joh 4,(13–16a)16b–21",
+   "VI": "Jer 23,16–29"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-trinitatis/"
+ },
+ "10-sonntag-nach-trinitatis-israelsonntag-gedenktag-der-zerstoerung-jerusalems": {
+  "title": "10. Sonntag nach Trinitatis: Israelsonntag „Gedenktag der Zerstörung Jerusalems“",
+  "farbe": "Violett",
+  "name": "10. Sonntag nach Trinitatis: Israelsonntag „Gedenktag der Zerstörung Jerusalems“",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Ps 33,12",
+  "psalm": "",
+  "lied": [
+   "EG 144: Aus tiefer Not lasst uns zu Gott",
+   "EG 237: Und suchst du meine Sünde"
+  ],
+  "eingangspsalm": "Ps 74,1-3.8-11.20-21",
+  "ot": "Jes 27,2-9",
+  "ep": "Röm 9,1-5",
+  "go": "Lk 19,41-48",
+  "halleluja": "Ps 33,12",
+  "reihen": {
+   "I": "Lk 19,41-48",
+   "II": "Röm 9,1-5",
+   "III": "Jes 27,2-9",
+   "IV": "Klgl 5,1-22",
+   "V": "Röm 11,17-24",
+   "VI": "5. Mose 30,1-6"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-gedenktag-der-zerstoerung-jerusalems/"
+ },
+ "10-sonntag-nach-trinitatis-israelsonntag-kirche-und-israel": {
+  "title": "10. Sonntag nach Trinitatis: Israelsonntag „Kirche und Israel“",
+  "farbe": "Grün",
+  "name": "10. Sonntag nach Trinitatis: Israelsonntag „Kirche und Israel“",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Ps 33,12",
+  "psalm": "Ps 122,1-9",
+  "lied": [
+   "EG 290: Nun danket Gott, erhebt und preiset",
+   "EG 429: Lobt und preist die herrlichen Taten"
+  ],
+  "eingangspsalm": "Ps 122,1-9",
+  "ot": "2. Mose 19,1–6",
+  "ep": "Röm 11,25–32",
+  "go": "Mk 12,28–34",
+  "halleluja": "Ps 33,12",
+  "reihen": {
+   "I": "Mk 12,28–34",
+   "II": "Röm 11,25–32",
+   "III": "2. Mose 19,1–6",
+   "IV": "Mt 5,17–20",
+   "V": "5. Mose 4,5–20",
+   "VI": "Sach 8,20–23"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-kirche-und-israel/"
+ },
+ "11-sonntag-nach-trinitatis": {
+  "title": "11. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "1. Petr 5,5b",
+  "psalm": "Ps 145,1–2.14.17–21",
+  "lied": [
+   "EG 299: Aus tiefer Not schrei ich zu dir"
+  ],
+  "eingangspsalm": "Ps 145,1–2.14.17–21",
+  "ot": "2. Sam 12,1–10.13–15a",
+  "ep": "Eph 2,4–10",
+  "go": "Lk 18,9–14",
+  "halleluja": "Ps 105,1",
+  "reihen": {
+   "I": "Hiob 23",
+   "II": "Lk 18,9–14",
+   "III": "Eph 2,4–10",
+   "IV": "2. Sam 12,1–10.13–15a",
+   "V": "Lk 7,36–50",
+   "VI": "Gal 2,16–21"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/11-sonntag-nach-trinitatis/"
+ },
+ "12-sonntag-nach-trinitatis": {
+  "title": "12. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Jes 42,3a",
+  "psalm": "Ps 147,1–6.11",
+  "lied": [
+   "EG 289: Nun lob, mein Seel, den Herren"
+  ],
+  "eingangspsalm": "Ps 147,1–6.11",
+  "ot": "Jes 29,17–24",
+  "ep": "Apg 9,1–20",
+  "go": "Mk 7,31–37",
+  "halleluja": "Ps 34,2",
+  "reihen": {
+   "I": "Apg 3,1–10",
+   "II": "1. Kor 3,9–17",
+   "III": "Mk 7,31–37",
+   "IV": "Apg 9,1–20",
+   "V": "Jes 29,17–24",
+   "VI": "Lk 13,10–17"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/12-sonntag-nach-trinitatis/"
+ },
+ "13-sonntag-nach-trinitatis": {
+  "title": "13. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Mt 25,40b",
+  "psalm": "Ps 112,1-10",
+  "lied": [
+   "EG 412: So jemand spricht: „Ich liebe Gott“",
+   "EG.E 28: Wenn das Brot, das wir teilen, als Rose blüht"
+  ],
+  "eingangspsalm": "Ps 112,1-10",
+  "ot": "3. Mose 19,1–3.13–18.33–34",
+  "ep": "1. Joh 4,7–12",
+  "go": "Lk 10,25–37",
+  "halleluja": "Mt 5,7",
+  "reihen": {
+   "I": "Mk 3,31–35",
+   "II": "Apg 6,1–7",
+   "III": "1. Mose 4,1–16a",
+   "IV": "Lk 10,25–37",
+   "V": "1. Joh 4,7–12",
+   "VI": "3. Mose 19,1–3.13–18.33–34"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/13-sonntag-nach-trinitatis/"
+ },
+ "14-sonntag-nach-trinitatis": {
+  "title": "14. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Ps 103,2",
+  "psalm": "Ps 146,1-10",
+  "lied": [
+   "EG 333: Danket dem Herrn! Wir danken dem Herrn",
+   "EG.E 14: Lobe den Herrn, meine Seele"
+  ],
+  "eingangspsalm": "Ps 146,1-10",
+  "ot": "1. Mose 28,10–19a(19b–22)",
+  "ep": "Röm 8,14–17",
+  "go": "Lk 17,11–19",
+  "halleluja": "Ps 103,13",
+  "reihen": {
+   "I": "1. Mose 28,10–19a(19b–22)",
+   "II": "Lk 19,1–10",
+   "III": "1. Thess 5,14–24",
+   "IV": "Jes 12,1–6",
+   "V": "Lk 17,11–19",
+   "VI": "Röm 8,14–17"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/14-sonntag-nach-trinitatis/"
+ },
+ "15-sonntag-nach-trinitatis": {
+  "title": "15. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "1. Petr 5,7",
+  "psalm": "Ps 127,1–2",
+  "lied": [
+   "EG 369: Wer nur den lieben Gott lässt walten"
+  ],
+  "eingangspsalm": "Ps 127,1–2",
+  "ot": "1. Mose 2,4b–9(10–14)15(18–25)",
+  "ep": "1. Petr 5,5b–11",
+  "go": "Mt 6,25–34",
+  "halleluja": "Ps 34,9",
+  "reihen": {
+   "I": "1. Petr 5,5b–11",
+   "II": "1. Mose 2,4b–9(10–14)15(18–25)",
+   "III": "Lk 17,5–6",
+   "IV": "Gal 5,25–6,10",
+   "V": "1. Mose 15,1–6",
+   "VI": "Mt 6,25–34"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/15-sonntag-nach-trinitatis/"
+ },
+ "16-sonntag-nach-trinitatis": {
+  "title": "16. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "2. Tim 1,10b",
+  "psalm": "Ps 68,4–7.20–21.35–36",
+  "lied": [
+   "EG 115: Jesus lebt, mit ihm auch ich"
+  ],
+  "eingangspsalm": "Ps 68,4–7.20–21.35–36",
+  "ot": "Klgl 3,22–26.31–32",
+  "ep": "2. Tim 1,7–10",
+  "go": "Joh 11,1(2)3.17–27(28–38a)38b–45",
+  "halleluja": "Ps 68,21",
+  "reihen": {
+   "I": "Joh 11,1(2)3.17–27(28–38a)38b–45",
+   "II": "2. Tim 1,7–10",
+   "III": "Klgl 3,22–26.31–32",
+   "IV": "Lk 7,11–17",
+   "V": "Hebr 10,35–36(37–38)39",
+   "VI": "Ps 16,(1–4)5–11"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/16-sonntag-nach-trinitatis/"
+ },
+ "17-sonntag-nach-trinitatis": {
+  "title": "17. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "1. Joh 5,4c",
+  "psalm": "Ps 138,1-8",
+  "lied": [
+   "EG 346: Such, wer da will, ein ander Ziel"
+  ],
+  "eingangspsalm": "Ps 138,1-8",
+  "ot": "Jes 49,1–6",
+  "ep": "Röm 10,9–17(18)",
+  "go": "Mt 15,21–28",
+  "halleluja": "Ps 89,2",
+  "reihen": {
+   "I": "Jos 2,1–21",
+   "II": "Mt 15,21–28",
+   "III": "Röm 10,9–17(18)",
+   "IV": "Jes 49,1–6",
+   "V": "Mk 9,17–27",
+   "VI": "Gal 3,26–29"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/17-sonntag-nach-trinitatis/"
+ },
+ "18-sonntag-nach-trinitatis": {
+  "title": "18. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "1. Joh 4,21",
+  "psalm": "Ps 1,1-6",
+  "lied": [
+   "EG 414: Lass mich, o Herr, in allen Dingen"
+  ],
+  "eingangspsalm": "Ps 1,1-6",
+  "ot": "2. Mose 20,1–17",
+  "ep": "Eph 5,15–20",
+  "go": "Mk 10,17–27",
+  "halleluja": "Ps 25,14",
+  "reihen": {
+   "I": "Jak 2,14–26",
+   "II": "5. Mose 30,11–14",
+   "III": "Mk 10,17–27",
+   "IV": "Eph 5,15–20",
+   "V": "2. Mose 20,1–17",
+   "VI": "1. Petr 4,7–11"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/18-sonntag-nach-trinitatis/"
+ },
+ "19-sonntag-nach-trinitatis": {
+  "title": "19. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Jer 17,14",
+  "psalm": "Ps 32,1–7",
+  "lied": [
+   "EG 324: Ich singe dir mit Herz und Mund"
+  ],
+  "eingangspsalm": "Ps 32,1–7",
+  "ot": "2. Mose 34,4–10",
+  "ep": "Jak 5,13–16",
+  "go": "Mk 2,1–12",
+  "halleluja": "Ps 138,8b",
+  "reihen": {
+   "I": "Joh 5,1–16",
+   "II": "Eph 4,22–32",
+   "III": "Jes 38,9–20",
+   "IV": "Mk 2,1–12",
+   "V": "Jak 5,13–16",
+   "VI": "2. Mose 34,4–10"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/19-sonntag-nach-trinitatis/"
+ },
+ "2-advent": {
+  "title": "2. Sonntag im Advent",
+  "farbe": "Violett",
+  "name": "2. Sonntag im Advent",
+  "festzeit": "Adventszeit",
+  "spruch_ref": "Lk 21,28b",
+  "psalm": "Ps 80,2.3b.5–6.15–16.19–20",
+  "lied": [
+   "EG 7: O Heiland, reiß die Himmel auf",
+   "EG.E 8: Es kommt die Zeit, in der die Träume sich erfüllen"
+  ],
+  "eingangspsalm": "Ps 80,2.3b.5–6.15–16.19–20",
+  "ot": "Jes 63,15–64,3",
+  "ep": "Jak 5,7–8(9–11)",
+  "go": "Lk 21,25–33",
+  "halleluja": "Ps 96, 13b",
+  "reihen": {
+   "I": "Jes 35,3–10",
+   "II": "Lk 21,25–33",
+   "III": "Jak 5,7–8(9–11)",
+   "IV": "Jes 63,15–64,3",
+   "V": "Hld 2,8–13",
+   "VI": "Offb 3,7–13"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/2-advent/"
+ },
+ "2-sonntag-nach-christfest": {
+  "title": "2. Sonntag nach dem Christfest",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Weihnachtszeit",
+  "spruch_ref": "Joh 1,14b",
+  "psalm": "Ps 100",
+  "lied": [
+   "EG 56 - Weil Gott in tiefster Nacht erschienen",
+   "EG 73 - Auf, Seele, auf und säume nicht"
+  ],
+  "eingangspsalm": "Ps 100,1-5",
+  "ot": "Jes 61,1–3(4.9)10-11",
+  "ep": "1. Joh 5,11–13",
+  "go": "Lk 2,41–52",
+  "halleluja": "Ps 100,1.2a",
+  "reihen": {
+   "I": "1. Joh 5,11–13",
+   "II": "Jes 61,1–3(4.9)10-11",
+   "III": "Lk 2,41–52",
+   "IV": "1. Joh 5,11–13",
+   "V": "Jes 61,1–3(4.9)10.11",
+   "VI": "Lk 2,41–52"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-christfest/"
+ },
+ "2-sonntag-nach-epiphanias": {
+  "title": "2. Sonntag nach Epiphanias",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Epiphaniaszeit",
+  "spruch_ref": "Joh 1,16",
+  "psalm": "Ps 105,1–8",
+  "lied": [
+   "EG 74: Du Morgenstern, du Licht vom Licht",
+   "EG 398: In dir ist Freude"
+  ],
+  "eingangspsalm": "Ps 105,1–8",
+  "ot": "2. Mose 33,18–23",
+  "ep": "1. Kor 2,1–10",
+  "go": "Joh 2,1–11",
+  "halleluja": "Ps 34,3",
+  "reihen": {
+   "I": "Röm 12,9–16",
+   "II": "Jer 14, 1(2)3–4(5–6)7–9",
+   "III": "Joh 2,1–11",
+   "IV": "1. Kor 2,1–10",
+   "V": "2. Mose 33,18–23",
+   "VI": "Hebr 12,12–18(19–21)22–25a"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-epiphanias/"
+ },
+ "2-sonntag-nach-trinitatis": {
+  "title": "2. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Mt 11,28",
+  "psalm": "Ps 36,6–10",
+  "lied": [
+   "EG 213: Kommt her, ihr seid geladen",
+   "EG 225: Komm, sag es allen weiter"
+  ],
+  "eingangspsalm": "Ps 36,6–10",
+  "ot": "Jes 55,1–5",
+  "ep": "Eph 2,(11–16)17–22",
+  "go": "Lk 14,(15)16–24",
+  "halleluja": "Ps 18,2b.3a",
+  "reihen": {
+   "I": "Jes 55,1–5",
+   "II": "Mt 11,25–30",
+   "III": "1. Kor 14,1–12(23–25)",
+   "IV": "Jona 3,1–10 [+]",
+   "V": "Lk 14,(15)16–24",
+   "VI": "Eph 2,(11–16)17–22"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-trinitatis/"
+ },
+ "20-sonntag-nach-trinitatis": {
+  "title": "20. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Micha 6,8",
+  "psalm": "Ps 119,1–8.17–18",
+  "lied": [
+   "EG 295: Wohl denen, die da wandeln"
+  ],
+  "eingangspsalm": "Ps 119,1–8.17–18",
+  "ot": "1. Mose 8,18–22; 9,12–17",
+  "ep": "2. Kor 3,3–6(7–9)",
+  "go": "Mk 10,2–9(10–12)13–16",
+  "halleluja": "Ps 119,33",
+  "reihen": {
+   "I": "1. Mose 8,18–22; 9,12–17",
+   "II": "Mk 2,23–28",
+   "III": "Pred 12,1–7",
+   "IV": "Hld 8,6b–7",
+   "V": "Mk 10,2–9(10–12)13–16",
+   "VI": "2. Kor 3,3–6(7–9)"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/20-sonntag-nach-trinitatis/"
+ },
+ "21-sonntag-nach-trinitatis": {
+  "title": "21. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Röm 12,21",
+  "psalm": "Ps 19,8–14",
+  "lied": [
+   "EG 377: Zieh an die Macht, du Arm des Herrn",
+   "EG.E 31: Damit aus Fremden Freunde werden"
+  ],
+  "eingangspsalm": "Ps 19,8–14",
+  "ot": "Jer 29,1.4–7(8–9)10–14",
+  "ep": "Eph 6,10–17",
+  "go": "Mt 5,38–48",
+  "halleluja": "Ps 101,1",
+  "reihen": {
+   "I": "Eph 6,10–17",
+   "II": "Jer 29,1.4–7(8–9)10–14",
+   "III": "Mt 10,34–39",
+   "IV": "Joh 15,9–12(13–17)",
+   "V": "1. Mose 13,1–12(13–18)",
+   "VI": "Mt 5,38–48"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/21-sonntag-nach-trinitatis/"
+ },
+ "22-sonntag-nach-trinitatis": {
+  "title": "22. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Ps 130,4",
+  "psalm": "Ps 143,1–9",
+  "lied": [
+   "EG 251: Herz und Herz vereint zusammen",
+   "EG.E 29: Wo Menschen sich vergessen"
+  ],
+  "eingangspsalm": "Ps 143,1–9",
+  "ot": "Jes 44,21–23",
+  "ep": "Röm 7,14–25a",
+  "go": "Mt 18,21–35",
+  "halleluja": "Ps 147,3",
+  "reihen": {
+   "I": "Mt 18,21–35",
+   "II": "Röm 7,14–25a",
+   "III": "Jes 44,21–23",
+   "IV": "Mt 18,15–20",
+   "V": "1. Joh 2,12–14",
+   "VI": "Mi 6,1–8"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/22-sonntag-nach-trinitatis/"
+ },
+ "23-sonntag-nach-trinitatis": {
+  "title": "23. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "1. Tim 6,15b.16a.c",
+  "psalm": "Ps 33,13–22",
+  "lied": [
+   "EG 351: Ist Gott für mich, so trete",
+   "EG 430: Gib Frieden, Herr, gib Frieden"
+  ],
+  "eingangspsalm": "Ps 33,13–22",
+  "ot": "2. Mose 1,8–20",
+  "ep": "Phil 3,17–21",
+  "go": "Mt 22,15–22",
+  "halleluja": "Ps 145,10–11",
+  "reihen": {
+   "I": "Am 7,10–17",
+   "II": "Mt 22,15–22",
+   "III": "Phil 3,17–21",
+   "IV": "2. Mose 1,8–20",
+   "V": "Mt 5,33–37",
+   "VI": "Röm 13,1–7"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/23-sonntag-nach-trinitatis/"
+ },
+ "3-advent": {
+  "title": "3. Sonntag im Advent",
+  "farbe": "Violett",
+  "name": "3. Sonntag im Advent",
+  "festzeit": "Adventszeit",
+  "spruch_ref": "Jes 40,3.10",
+  "psalm": "Ps 85,2–8",
+  "lied": [
+   "EG 10: Mit Ernst, o Menschenkinder"
+  ],
+  "eingangspsalm": "Ps 85,2–8",
+  "ot": "Jes 40,1–11",
+  "ep": "1. Kor 4,1–5",
+  "go": "Lk 1,67–79",
+  "halleluja": "Ps 116,5",
+  "reihen": {
+   "I": "Röm 15,4–13",
+   "II": "Lk 3,(1–2)3–14(15–17)18(19–20)",
+   "III": "Lk 1,67–79",
+   "IV": "1. Kor 4,1–5",
+   "V": "Jes 40,1–11",
+   "VI": "Mt 11,2–10"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/3-advent/"
+ },
+ "3-sonntag-nach-epiphanias": {
+  "title": "3. Sonntag nach Epiphanias",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Epiphaniaszeit",
+  "spruch_ref": "Lk 13,29",
+  "psalm": "Ps 86,1–2.5–11",
+  "lied": [
+   "EG 293: Lobt Gott den Herrn, ihr Heiden all"
+  ],
+  "eingangspsalm": "Ps 86,1–2.5–11",
+  "ot": "2. Kön 5,(1–8)9–15(16–18)19a",
+  "ep": "Röm 1,13–17",
+  "go": "Mt 8,5–13",
+  "halleluja": "Ps 97,1",
+  "reihen": {
+   "I": "Joh 4,5–14",
+   "II": "Apg 10,21–35",
+   "III": "Rut 1,1–19a",
+   "IV": "Mt 8,5–13",
+   "V": "Röm 1,13–17",
+   "VI": "2. Kön 5,(1–8)9–15(16–18)19a"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-epiphanias/"
+ },
+ "3-sonntag-nach-trinitatis": {
+  "title": "3. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Lk 19,10",
+  "psalm": "Ps 103,1–13",
+  "lied": [
+   "EG 353: Jesus nimmt die Sünder an",
+   "EG.E 17: Ich lobe meinen Gott, der aus der Tiefe mich holt"
+  ],
+  "eingangspsalm": "Ps 103,1–13",
+  "ot": "Mi 7,18–20",
+  "ep": "1. Tim 1,12–17",
+  "go": "Lk 15,1–3.11b–32",
+  "halleluja": "Ps 103,8",
+  "reihen": {
+   "I": "1. Tim 1,12–17",
+   "II": "Mi 7,18–20",
+   "III": "Lk 15,1–10",
+   "IV": "Hes 18,1–4.21–24.30–32",
+   "V": "Jona (3,10)4,1–11 [+]",
+   "VI": "Lk 15,1–3.11b–32"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-trinitatis/"
+ },
+ "4-advent": {
+  "title": "4. Sonntag im Advent",
+  "farbe": "Violett",
+  "name": "4. Sonntag im Advent",
+  "festzeit": "Adventszeit",
+  "spruch_ref": "Phil 4,4.5b",
+  "psalm": "Ps 102,13–14.16–18.20–23",
+  "lied": [
+   "EG 9: Nun jauchzet, all ihr Frommen"
+  ],
+  "eingangspsalm": "Ps 102,13–14.16–18.20–23",
+  "ot": "Jes 62,1–5",
+  "ep": "Phil 4,4–7",
+  "go": "Lk 1,26–38(39–56)",
+  "halleluja": "Ps 45,2a",
+  "reihen": {
+   "I": "Lk 1,(26–38)39–56",
+   "II": "2. Kor 1,18–22",
+   "III": "1. Mose 18,1–2.9–15",
+   "IV": "Lk 1,26–38(39–56)",
+   "V": "Phil 4,4–7",
+   "VI": "Jes 62,1–5"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/4-advent/"
+ },
+ "4-sonntag-nach-trinitatis": {
+  "title": "4. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Gal 6,2",
+  "psalm": "Ps 42,2–6",
+  "lied": [
+   "EG 428: Komm in unsre stolze Welt",
+   "EG 495: O Gott, du frommer Gott"
+  ],
+  "eingangspsalm": "Ps 42,2–6",
+  "ot": "1. Mose 50,15–21",
+  "ep": "Röm 12,17–21",
+  "go": "Lk 6,36–42",
+  "halleluja": "Ps 92,2",
+  "reihen": {
+   "I": "Lk 6,36–42",
+   "II": "Röm 12,17–21",
+   "III": "1. Mose 50,15–21",
+   "IV": "Joh 8,3–11",
+   "V": "1. Petr 3,8–17",
+   "VI": "1. Sam 24,1–20"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/4-sonntag-nach-trinitatis/"
+ },
+ "4-sonntag-vor-der-passionszeit": {
+  "title": "4. Sonntag vor der Passionszeit",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Vor-Passion",
+  "spruch_ref": "Ps 66,5",
+  "psalm": "Ps 107,1–2.23–32",
+  "lied": [
+   "EG 244: Wach auf, wach auf, s’ist hohe Zeit",
+   "EG.E 21: Stimme, die Stein zerbricht"
+  ],
+  "eingangspsalm": "Ps 107,1-2.23-32",
+  "ot": "Jes 51,9–16",
+  "ep": "2. Kor 1,8–11",
+  "go": "Mk 4,35–41",
+  "halleluja": "Ps 66,5",
+  "reihen": {
+   "I": "Mk 4,35–41",
+   "II": "2. Kor 1,8–11",
+   "III": "Jes 51,9–16",
+   "IV": "Mt 14,22–33",
+   "V": "Mk 5,24b–34",
+   "VI": "1. Mose 8,1–12"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/4-sonntag-vor-der-passionszeit/"
+ },
+ "5-sonntag-nach-trinitatis": {
+  "title": "5. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Eph 2,8",
+  "psalm": "Ps 73, 1–3.8–10.23–26",
+  "lied": [
+   "EG 241: Wach auf, du Geist der ersten Zeugen",
+   "EG 313: Jesus, der zu den Fischern lief"
+  ],
+  "eingangspsalm": "Ps 73, 1–3.8–10.23–26",
+  "ot": "1. Mose 12,1–4a",
+  "ep": "1. Kor. 1,18–25",
+  "go": "Lk 5,1–11",
+  "halleluja": "Ps 98,2",
+  "reihen": {
+   "I": "Mt 9,35–10,1(2–4)5–10",
+   "II": "Lk 5,1–11",
+   "III": "1. Kor 1,18–25",
+   "IV": "1. Mose 12,1–4a",
+   "V": "Joh 1,35–51",
+   "VI": "2. Kor (11,18.23b–30); 12,1–10"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/5-sonntag-nach-trinitatis/"
+ },
+ "6-sonntag-nach-trinitatis": {
+  "title": "6. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Jes 43,1",
+  "psalm": "Ps 139,1–12",
+  "lied": [
+   "EG 200: Ich bin getauft auf deinen Namen"
+  ],
+  "eingangspsalm": "Ps 139,1–12",
+  "ot": "Jes 43,1–7",
+  "ep": "Röm 6,3–8(9–11)",
+  "go": "Mt 28,16–20",
+  "halleluja": "Ps 22,23",
+  "reihen": {
+   "I": "1. Petr 2,2–10",
+   "II": "5. Mose 7,6–12",
+   "III": "Mt 28,16–20",
+   "IV": "Röm 6,3–8(9–11)",
+   "V": "Jes 43,1–7",
+   "VI": "Apg 8,26–39"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/6-sonntag-nach-trinitatis/"
+ },
+ "7-sonntag-nach-trinitatis": {
+  "title": "7. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Eph 2,19",
+  "psalm": "Ps 107,1–9",
+  "lied": [
+   "EG 320: Nun lasst uns Gott dem Herren"
+  ],
+  "eingangspsalm": "Ps 107,1–9",
+  "ot": "2. Mose 16,2–3.11–18",
+  "ep": "Apg 2,41–47",
+  "go": "Joh 6,1–15",
+  "halleluja": "Ps 113,3",
+  "reihen": {
+   "I": "Joh 6,30–35",
+   "II": "Hebr 13,1–3",
+   "III": "1. Kön 17,1–16",
+   "IV": "Joh 6,1–15",
+   "V": "Apg 2,41–47",
+   "VI": "2. Mose 16,2–3.11–18"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/7-sonntag-nach-trinitatis/"
+ },
+ "8-sonntag-nach-trinitatis": {
+  "title": "8. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Eph 5,8b.9",
+  "psalm": "Ps 48,2–3a.9–15",
+  "lied": [
+   "EG 262/263: Sonne der Gerechtigkeit",
+   "EG.E 25: Lass uns in deinem Namen, Herr"
+  ],
+  "eingangspsalm": "Ps 48,2–3a.9–15",
+  "ot": "Jes 2,1–5",
+  "ep": "Eph 5,8b–14",
+  "go": "Mt 5,13–16",
+  "halleluja": "Ps 115,1",
+  "reihen": {
+   "I": "Jes 2,1–5",
+   "II": "Joh 9,1–7",
+   "III": "1. Kor 6,9–14(15–18)19–20",
+   "IV": "Mk 12,41–44",
+   "V": "Mt 5,13–16",
+   "VI": "Eph 5,8b–14"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/8-sonntag-nach-trinitatis/"
+ },
+ "9-sonntag-nach-trinitatis": {
+  "title": "9. Sonntag nach Trinitatis",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Lk 12,48b",
+  "psalm": "Ps 63,2–9",
+  "lied": [
+   "EG 397: Herzlich lieb hab ich dich, o Herr"
+  ],
+  "eingangspsalm": "Ps 63,2–9",
+  "ot": "Jer 1,4–10",
+  "ep": "Phil 3,(4b–6)7–14",
+  "go": "Mt 13,44–46",
+  "halleluja": "Ps 40,17",
+  "reihen": {
+   "I": "Phil 3,(4b–6)7–14",
+   "II": "Jer 1,4–10",
+   "III": "Mt 7,24–27",
+   "IV": "Mt 25,14–30",
+   "V": "1. Kön 3,5–15(16–28)",
+   "VI": "Mt 13,44–46"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/9-sonntag-nach-trinitatis/"
+ },
+ "altjahrsabend": {
+  "title": "Altjahrsabend",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Weihnachtszeit",
+  "spruch_ref": "Ps 31,16a",
+  "psalm": "Ps 121,1-8",
+  "lied": [
+   "EG 58: Nun lasst uns gehn und treten"
+  ],
+  "eingangspsalm": "Ps 121,1-8",
+  "ot": "Pred 3,1–15",
+  "ep": "Röm 8,31b–39",
+  "go": "Mt 13,24–30",
+  "halleluja": "Ps 124,8",
+  "reihen": {
+   "I": "Jes 51,4–6",
+   "II": "Hebr 13,8–9b",
+   "III": "2. Mose 13,20–22",
+   "IV": "Mt 13,24–30",
+   "V": "Röm 8,31b–39",
+   "VI": "Pred 3,1–15"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/altjahrsabend/"
+ },
+ "aschermittwoch": {
+  "title": "Aschermittwoch",
+  "farbe": "Violett",
+  "name": "",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "Lk 18,31",
+  "psalm": "Ps 51,3–6.11–14",
+  "lied": [
+   "EG 235: O Herr, nimm unsre Schuld"
+  ],
+  "eingangspsalm": "Ps 51,3–6.11–14",
+  "ot": "Joel 2,12–19",
+  "ep": "2. Petr 1,2–11",
+  "go": "Mt 6,16–21",
+  "halleluja": "",
+  "reihen": {
+   "I": "Joel 2,12–19",
+   "II": "Mt 9,14–17",
+   "III": "Ps 51,1–14(15–21)",
+   "IV": "2. Mose 32,1–6.15–20",
+   "V": "Mt 6,16–21",
+   "VI": "2. Petr 1,2–11"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/aschermittwoch/"
+ },
+ "buss-und-bettag": {
+  "title": "Buß- und Bettag",
+  "farbe": "Violett",
+  "name": "",
+  "festzeit": "Ende des Kirchenjahres",
+  "spruch_ref": "Spr 14,34",
+  "psalm": "Ps 130,1-8",
+  "lied": [
+   "EG 299: Aus tiefer Not schrei ich zu dir"
+  ],
+  "eingangspsalm": "Ps 130,1-8",
+  "ot": "Jes 1,10–18",
+  "ep": "Röm 2,1–11",
+  "go": "Lk 13,(1–5)6–9",
+  "halleluja": "",
+  "reihen": {
+   "I": "Röm 2,1–11",
+   "II": "Jes 1,10–18",
+   "III": "Mt 7,12–20",
+   "IV": "Offb 3,1–6",
+   "V": "Hes 22,23–31",
+   "VI": "Lk 13,(1–5)6–9"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/buss-und-bettag/"
+ },
+ "christfest-i": {
+  "title": "Christfest I",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Weihnachtszeit",
+  "spruch_ref": "Joh 1,14a",
+  "psalm": "Ps 96,1–3.7–13",
+  "lied": [
+   "EG 23: Gelobet seist du, Jesu Christ"
+  ],
+  "eingangspsalm": "Ps 96,1–3.7–13",
+  "ot": "Jes 52,7–10",
+  "ep": "Tit 3,4–7",
+  "go": "Joh 1,1–5.9–14(16–18)",
+  "halleluja": "Ps 98, 3",
+  "reihen": {
+   "I": "Joh 1,1–5.9–14(16–18)",
+   "II": "Tit 3,4–7",
+   "III": "Jes 52,7–10",
+   "IV": "1. Joh 3,1–2(3–5)",
+   "V": "Kol 2,3(4–5)6–10",
+   "VI": "Ex 2,1–10"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/christfest-i/"
+ },
+ "christfest-ii": {
+  "title": "Christfest II",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Weihnachtszeit",
+  "spruch_ref": "Joh 1,14a",
+  "psalm": "Ps 96,1–3.7–13",
+  "lied": [
+   "EG 32: Zu Bethlehem geboren"
+  ],
+  "eingangspsalm": "Ps 96,1–3.7–13",
+  "ot": "Jes 7,10–14",
+  "ep": "Hebr 1,1–4(5–14)",
+  "go": "Mt 1,18–25",
+  "halleluja": "Ps 98,3",
+  "reihen": {
+   "I": "Röm 1,1–7",
+   "II": "Mt 1,18–25",
+   "III": "Hebr 1,1–4(5–14)",
+   "IV": "Jes 7,10–14",
+   "V": "Mt 1,1–17",
+   "VI": "2. Kor 8,7–9"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/christfest-ii/"
+ },
+ "christi-himmelfahrt": {
+  "title": "Christi Himmelfahrt",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "Joh 12,32",
+  "psalm": "Ps 47,2–10",
+  "lied": [
+   "EG 123: Jesus Christus herrscht als König",
+   "EG.E 6 - Wir feiern deine Himmelfahrt"
+  ],
+  "eingangspsalm": "Ps 47,2–10",
+  "ot": "1. Kön 8,22–24.26–28",
+  "ep": "Apg 1,3–11",
+  "go": "Lk 24,(44–49)50–53",
+  "halleluja": "Ps 110,1",
+  "reihen": {
+   "I": "1. Kön 8,22–24.26–28",
+   "II": "Joh 17,20–26",
+   "III": "Eph 1,(15–20a)20b–23",
+   "IV": "Dan 7,1–3(4–8)9–14",
+   "V": "Lk 24,(44–49)50–53",
+   "VI": "Apg 1,3–11"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/christi-himmelfahrt/"
+ },
+ "christnacht": {
+  "title": "Christnacht",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Weihnachtszeit",
+  "spruch_ref": "Lk 2,10b.11",
+  "psalm": "Ps 96,1–3.7–13",
+  "lied": [
+   "EG 30: Es ist ein Ros entsprungen",
+   "EG 37: Ich steh an deiner Krippen hier"
+  ],
+  "eingangspsalm": "Ps 96,1–3.7–13",
+  "ot": "Sach 2,14–17",
+  "ep": "1. Tim 3,16",
+  "go": "Lk 2,1–20",
+  "halleluja": "Ps 96,11a.13a",
+  "reihen": {
+   "I": "1. Tim 3,16",
+   "II": "Sach 2,14–17",
+   "III": "Mt 1,18–25",
+   "IV": "Tit 2,11–14",
+   "V": "Hes 34,23–31",
+   "VI": "Lk 2,1–20"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/christnacht/"
+ },
+ "christvesper": {
+  "title": "Christvesper",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Weihnachtszeit",
+  "spruch_ref": "Lk 2,10b.11",
+  "psalm": "Ps 96,1–3.7–13",
+  "lied": [
+   "EG 24: Vom Himmel hoch, da komm ich her",
+   "EG 27: Lobt Gott, ihr Christen alle gleich"
+  ],
+  "eingangspsalm": "Ps 96,1–3.7–13",
+  "ot": "Jes 9,1–6",
+  "ep": "Gal 4,4–7",
+  "go": "Lk 2,1–20",
+  "halleluja": "Ps 96,11a.13a",
+  "reihen": {
+   "I": "Jes 9,1–6",
+   "II": "Ez 37,24–28",
+   "III": "Jes 11,1–10",
+   "IV": "Mi 5,1–4a",
+   "V": "Lk 2,1–20",
+   "VI": "Gal 4,4–7"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/christvesper/"
+ },
+ "drittletzter-sonntag-des-kirchenjahres": {
+  "title": "Drittletzter Sonntag des Kirchenjahres",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Ende des Kirchenjahres",
+  "spruch_ref": "Mt 5,9",
+  "psalm": "Ps 85,9–14",
+  "lied": [
+   "EG 152: Wir warten dein, o Gottes Sohn"
+  ],
+  "eingangspsalm": "Ps 85,9–14",
+  "ot": "Mi 4,1–5(7b)",
+  "ep": "Röm 8,18–25",
+  "go": "Lk 17,20–24(25–30)",
+  "halleluja": "Ps 85,10",
+  "reihen": {
+   "I": "Lk 6,27–38",
+   "II": "1. Thess 5,1–6(7–11)",
+   "III": "Ps 85",
+   "IV": "Lk 17,20–24(25–30)",
+   "V": "Röm 8,18–25",
+   "VI": "Mi 4,1–5(7b)"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/drittletzter-sonntag-des-kirchenjahres/"
+ },
+ "epiphanias": {
+  "title": "Fest der Erscheinung des Herrn – Epiphanias",
+  "farbe": "Weiß",
+  "name": "Fest der Erscheinung des Herrn – Epiphanias",
+  "festzeit": "Epiphaniaszeit",
+  "spruch_ref": "1. Joh 2,8b",
+  "psalm": "Ps 72,1–3.10–12.17b–19",
+  "lied": [
+   "EG 70: Wie schön leuchtet der Morgenstern"
+  ],
+  "eingangspsalm": "Ps 72,1–3.10–12.17b–19",
+  "ot": "Jes 60,1–6",
+  "ep": "Eph 3,1–7",
+  "go": "Mt 2,1–12",
+  "halleluja": "Ps 117,1",
+  "reihen": {
+   "I": "Mt 2,1–12",
+   "II": "Eph 3,1–7",
+   "III": "Jes 60,1–6",
+   "IV": "Joh 1,15–18",
+   "V": "2. Kor 4,3–6",
+   "VI": "1. Kön 10,1–13"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/epiphanias/"
+ },
+ "erntedank": {
+  "title": "Erntedankfest",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "Ps 145,15",
+  "psalm": "Ps 104,1a.10–15.27–30.33",
+  "lied": [
+   "EG 502: Nun preiset alle Gottes Barmherzigkeit"
+  ],
+  "eingangspsalm": "Ps 104,1a.10–15.27–30.33",
+  "ot": "5. Mose 8,7–18",
+  "ep": "2. Kor 9,6–15",
+  "go": "Mk 8,1–9",
+  "halleluja": "Ps 147,1",
+  "reihen": {
+   "I": "Jes 58,7–12",
+   "II": "Mk 8,1–9",
+   "III": "2. Kor 9,6–15",
+   "IV": "5. Mose 8,7–18",
+   "V": "Lk 12,(13–14)15–21",
+   "VI": "1. Tim 4,4–5"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/erntedank/"
+ },
+ "estomihi": {
+  "title": "Sonntag vor der Passionszeit – Estomihi",
+  "farbe": "Grün",
+  "name": "Sonntag vor der Passionszeit – Estomihi",
+  "festzeit": "Vor-Passion",
+  "spruch_ref": "Lk 18,31",
+  "psalm": "Ps 31,2–6.8–9.16–17",
+  "lied": [
+   "EG 401: Liebe, die du mich zum Bilde",
+   "EG.E 3: Wir gehn hinauf nach Jerusalem"
+  ],
+  "eingangspsalm": "Ps 31,2–6.8–9.16–17",
+  "ot": "Amos 5,21–24",
+  "ep": "1. Kor 13,1–13",
+  "go": "Mk 8,31–38",
+  "halleluja": "Ps 31,8",
+  "reihen": {
+   "I": "Lk 10,38–42",
+   "II": "Lk 18,31–43",
+   "III": "Jes 58,1–9a",
+   "IV": "Mk 8,31–38",
+   "V": "1. Kor 13,1–13",
+   "VI": "Amos 5,21–24"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/estomihi/"
+ },
+ "ewigkeitssonntag": {
+  "title": "Letzter Sonntag des Kirchenjahres – Ewigkeitssonntag",
+  "farbe": "Weiß",
+  "name": "Letzter Sonntag des Kirchenjahres – Ewigkeitssonntag",
+  "festzeit": "Ende des Kirchenjahres",
+  "spruch_ref": "Lk 12,35",
+  "psalm": "Ps 126,1-6",
+  "lied": [
+   "EG 147/535: Wachet auf, ruft uns die Stimme"
+  ],
+  "eingangspsalm": "Ps 126,1-6",
+  "ot": "Jes 65,17–19(20–22)23–25",
+  "ep": "Offb 21,1–7",
+  "go": "Mt 25,1–13",
+  "halleluja": "Ps 16,11",
+  "reihen": {
+   "I": "Mt 25,1–13",
+   "II": "Offb 21,1–7",
+   "III": "Jes 65,17–19(20–22)23–25",
+   "IV": "Mk 13,28–37",
+   "V": "2. Petr 3,(3–7)8–13",
+   "VI": "Ps 126"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/ewigkeitssonntag/"
+ },
+ "exaudi": {
+  "title": "6. Sonntag nach Ostern – Exaudi",
+  "farbe": "Weiß",
+  "name": "6. Sonntag nach Ostern – Exaudi",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "Joh 12,32",
+  "psalm": "Ps 27,1.7–14",
+  "lied": [
+   "EG 128: Heilger Geist, du Tröster mein"
+  ],
+  "eingangspsalm": "Ps 27,1.7–14",
+  "ot": "Jer 31,31–34",
+  "ep": "Eph 3,14–21",
+  "go": "Joh 16,5–15",
+  "halleluja": "Ps 47,9",
+  "reihen": {
+   "I": "Eph 3,14–21",
+   "II": "Jer 31,31–34",
+   "III": "Joh 7,37–39",
+   "IV": "Röm 8,26–30",
+   "V": "1. Sam 3,1–10",
+   "VI": "Joh 16,5–15"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/exaudi/"
+ },
+ "gruendonnerstag": {
+  "title": "Tag der Einsetzung des Heiligen Abendmahls – Gründonnerstag",
+  "farbe": "Weiß",
+  "name": "Tag der Einsetzung des Heiligen Abendmahls – Gründonnerstag",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "Ps 111,4",
+  "psalm": "Ps 111,1-10",
+  "lied": [
+   "EG 223: Das Wort geht von dem Vater aus"
+  ],
+  "eingangspsalm": "Ps 111,1-10",
+  "ot": "2. Mose 12,1–4(5)6–8(9)10–14",
+  "ep": "1. Kor 11,(17–22)23–26(27–29.33–34a)",
+  "go": "Joh 13,1–15.34–35",
+  "halleluja": "",
+  "reihen": {
+   "I": "1. Kor 11,(17–22)23–26(27–29.33–34a)",
+   "II": "2. Mose 12,1–4(5)6–8(9)10–14",
+   "III": "Mt 26,17–30",
+   "IV": "1. Kor 10,16–17",
+   "V": "Lk 22,39–46",
+   "VI": "Joh 13,1–15.34–35"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/gruendonnerstag/"
+ },
+ "invokavit": {
+  "title": "1. Sonntag der Passionszeit – Invokavit",
+  "farbe": "Violett",
+  "name": "1. Sonntag der Passionszeit – Invokavit",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "1. Joh 3,8b",
+  "psalm": "Ps 91,1–6.9–12",
+  "lied": [
+   "EG 347: Ach bleib mit deiner Gnade",
+   "EG 362: Ein feste Burg ist unser Gott"
+  ],
+  "eingangspsalm": "Ps 91,1–6.9–12",
+  "ot": "1. Mose 3,1–19(20–24)",
+  "ep": "Hebr 4,14–16",
+  "go": "Mt 4,1–11",
+  "halleluja": "",
+  "reihen": {
+   "I": "Hebr 4,14–16",
+   "II": "1. Mose 3,1–19(20–24)",
+   "III": "Joh 13,21–30 [+]",
+   "IV": "2. Kor 6,1–10",
+   "V": "Hiob 2,1–13",
+   "VI": "Mt 4,1–11"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/invokavit/"
+ },
+ "jubilate": {
+  "title": "3. Sonntag nach Ostern – Jubilate",
+  "farbe": "Weiß",
+  "name": "3. Sonntag nach Ostern – Jubilate",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "2. Kor 5,17",
+  "psalm": "Ps 66,1–9",
+  "lied": [
+   "EG 110: Die ganze Welt, Herr Jesu Christ",
+   "EG 432: Gott gab uns Atem"
+  ],
+  "eingangspsalm": "Ps 66,1–9",
+  "ot": "1. Mose 1,1–4a(4b–25)26–28(29–30)31a(31b); 2,1–4a",
+  "ep": "Apg 17,22–34",
+  "go": "Joh 15,1–8",
+  "halleluja": "Ps 150,1a.6",
+  "reihen": {
+   "I": "Spr 8,22–36",
+   "II": "Joh 15,1–8",
+   "III": "Apg 17,22–34",
+   "IV": "1. Mose 1,1–4a(4b–25)26–28(29–30)31a(31b); 2,1–4a",
+   "V": "Joh 16,16–23a",
+   "VI": "2. Kor 4,14–18"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/jubilate/"
+ },
+ "judika": {
+  "title": "5. Sonntag der Passionszeit – Judika",
+  "farbe": "Violett",
+  "name": "5. Sonntag der Passionszeit – Judika",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "Mt 20,28",
+  "psalm": "Ps 43,1-5",
+  "lied": [
+   "EG 76: O Mensch, bewein dein Sünde groß"
+  ],
+  "eingangspsalm": "Ps 43,1-5",
+  "ot": "1. Mose 22,1–14(15–19)",
+  "ep": "Hebr 5,(1–6)7–9(10)",
+  "go": "Mk 10,35–45",
+  "halleluja": "",
+  "reihen": {
+   "I": "Joh 18,28–19,5 [+]",
+   "II": "Hebr 13,12–14",
+   "III": "Hiob 19,19–27",
+   "IV": "Mk 10,35–45",
+   "V": "Hebr 5,(1–6)7–9(10)",
+   "VI": "1. Mose 22,1–14(15–19)"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/judika/"
+ },
+ "kantate": {
+  "title": "4. Sonntag nach Ostern – Kantate",
+  "farbe": "Weiß",
+  "name": "4. Sonntag nach Ostern – Kantate",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "Ps 98,1",
+  "psalm": "Ps 98,1-9",
+  "lied": [
+   "EG 302: Du meine Seele, singe",
+   "EG.E 19: Ich sing dir mein Lied"
+  ],
+  "eingangspsalm": "Ps 98,1-9",
+  "ot": "1. Sam 16,14–23",
+  "ep": "Kol 3,12–17",
+  "go": "Lk 19,37–40",
+  "halleluja": "Ps 66,1–2",
+  "reihen": {
+   "I": "Apg 16,23–34",
+   "II": "2. Chr 5,2–5(6–11)12–14",
+   "III": "Lk 19,37–40",
+   "IV": "Kol 3,12–17",
+   "V": "1. Sam 16,14–23",
+   "VI": "Offb 15,2–4"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/kantate/"
+ },
+ "karfreitag": {
+  "title": "Karfreitag",
+  "farbe": "Violett",
+  "name": "Karfreitag",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "Joh 3,16",
+  "psalm": "Ps 22,2–9.12.16.19–20",
+  "lied": [
+   "EG 85: O Haupt voll Blut und Wunden",
+   "EG.E 4: In einer fernen Zeit"
+  ],
+  "eingangspsalm": "Ps 22,2–9.12.16.19–20",
+  "ot": "Jes 52,13–15; 53,1–12",
+  "ep": "2. Kor 5,(14b–18)19–21",
+  "go": "Joh 19,16–30",
+  "halleluja": "",
+  "reihen": {
+   "I": "Joh 19,16–30",
+   "II": "2. Kor 5,(14b–18)19–21",
+   "III": "Jes 52,13–15; 53,1–12",
+   "IV": "Lk 23,32–49",
+   "V": "Kol 1,13–20",
+   "VI": "Mt 27,33–54"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/karfreitag/"
+ },
+ "karsamstag": {
+  "title": "Karsamstag",
+  "farbe": "Violett",
+  "name": "",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "",
+  "psalm": "Ps 88,2–7.11–13",
+  "lied": [
+   "EG 80: O Traurigkeit, o Herzeleid",
+   "EG 485: Du Schöpfer aller Wesen"
+  ],
+  "eingangspsalm": "Ps 88,2–7.11–13",
+  "ot": "Hes 37,1–14",
+  "ep": "1. Petr 3,18–22",
+  "go": "Mt 27,(57–61)62–66",
+  "halleluja": "",
+  "reihen": {
+   "I": "Jona 2,1–11",
+   "II": "Mt 27,(57–61)62–66",
+   "III": "1. Petr 3,18–22",
+   "IV": "Hes 37,1–14",
+   "V": "Joh 19,(31–37)38–42",
+   "VI": "Hebr 9,11–12.24"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/karsamstag/"
+ },
+ "laetare": {
+  "title": "4. Sonntag der Passionszeit – Lätare",
+  "farbe": "Violett",
+  "name": "4. Sonntag der Passionszeit – Lätare",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "Joh 12,24",
+  "psalm": "Ps 84,2–13",
+  "lied": [
+   "EG 98: Korn, das in die Erde",
+   "EG 396: Jesu, meine Freude"
+  ],
+  "eingangspsalm": "Ps 84,2–13",
+  "ot": "Jes 54,7–10",
+  "ep": "2. Kor 1,3–7",
+  "go": "Joh 12,20–24",
+  "halleluja": "",
+  "reihen": {
+   "I": "Joh 6,47–51",
+   "II": "Jes 66,10–14",
+   "III": "Joh 12,20–24",
+   "IV": "2. Kor 1,3–7",
+   "V": "Jes 54,7–10",
+   "VI": "Lk 22,54–62 [+]"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/laetare/"
+ },
+ "letzter-sonntag-nach-epiphanias": {
+  "title": "Letzter Sonntag nach Epiphanias",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Epiphaniaszeit",
+  "spruch_ref": "Jes 60,2b",
+  "psalm": "Ps 97,1-12",
+  "lied": [
+   "EG 67: Herr Christ, der einig Gotts Sohn"
+  ],
+  "eingangspsalm": "Ps 97,1-12",
+  "ot": "2. Mose 3,1–8a(8b.9)10(11–12)13–14(15)",
+  "ep": "2. Kor 4,6–10",
+  "go": "Mt 17,1–9",
+  "halleluja": "Psalm 97,6",
+  "reihen": {
+   "I": "2. Mose 3,1–8a(8b.9)10(11–12)13–14(15)",
+   "II": "Offb 1,9–18",
+   "III": "2. Petr 1,16–19(20–21)",
+   "IV": "2. Mose 34,29–35",
+   "V": "Mt 17,1–9",
+   "VI": "2. Kor 4,6–10"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/letzter-sonntag-nach-epiphanias/"
+ },
+ "martinstag": {
+  "title": "Martinstag (Bischof Martin von Tours)",
+  "farbe": "Weiß",
+  "name": "Martinstag (Bischof Martin von Tours)",
+  "festzeit": "",
+  "spruch_ref": "Mt 25,40b",
+  "psalm": "Ps 146,1-10",
+  "lied": [
+   "EG 154: Herr, mach uns stark im Mut, der dich bekennt",
+   "EG.E 27: Die Heiligen, uns weit voran"
+  ],
+  "eingangspsalm": "Ps 146,1-10",
+  "ot": "Jes 58,6-11",
+  "ep": "2. Kor 8,7-9",
+  "go": "Mt 25,31-40",
+  "halleluja": "Ps 149,1",
+  "reihen": {
+   "I": "Jes 58,6–11",
+   "II": "Mt 25,31–40",
+   "III": "2. Kor 8,7–9",
+   "IV": "Jes 58,6–11",
+   "V": "Mt 25,31–40",
+   "VI": "2. Kor 8,7–9"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/martinstag/"
+ },
+ "miserikordias-domini": {
+  "title": "2. Sonntag nach Ostern – Miserikordias Domini",
+  "farbe": "Weiß",
+  "name": "2. Sonntag nach Ostern – Miserikordias Domini",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "Joh 10,11a.27–28a",
+  "psalm": "Ps 23,1-6",
+  "lied": [
+   "EG 274: Der Herr ist mein getreuer Hirt"
+  ],
+  "eingangspsalm": "Ps 23,1-6",
+  "ot": "Hes 34,1–2(3–9)10–16.31",
+  "ep": "1. Petr 2,21b–25",
+  "go": "Joh 10,11–16(27–30)",
+  "halleluja": "Ps 100,3b",
+  "reihen": {
+   "I": "Joh 10,11–16(27–30)",
+   "II": "1. Petr 2,21b–25",
+   "III": "Hes 34,1–2(3–9)10–16.31",
+   "IV": "Joh 21,15–19",
+   "V": "1. Petr 5,1–4",
+   "VI": "1. Mose 16,1–16"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/miserikordias-domini/"
+ },
+ "neujahrstag": {
+  "title": "Neujahrstag",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Weihnachtszeit",
+  "spruch_ref": "Hebr 13,8",
+  "psalm": "Ps 8,2–10",
+  "lied": [
+   "EG 64: Der du die Zeit in Händen hast"
+  ],
+  "eingangspsalm": "Ps 8,2–10",
+  "ot": "Jos 1,1–9",
+  "ep": "Jak 4,13–15",
+  "go": "Lk 4,16–21",
+  "halleluja": "Ps 124,8",
+  "reihen": {
+   "I": "Jos 1,1–9",
+   "II": "Joh 14,1–6",
+   "III": "Phil 4,10–13(14–20)",
+   "IV": "Spr 16,(1–8)9",
+   "V": "Lk 4,16–21",
+   "VI": "Jak 4,13–15"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/neujahrstag/"
+ },
+ "nikolaustag": {
+  "title": "Nikolaustag (Bischof Nikolaus von Myra)",
+  "farbe": "Weiß",
+  "name": "Nikolaustag (Bischof Nikolaus von Myra)",
+  "festzeit": "",
+  "spruch_ref": "Mt 5,7",
+  "psalm": "Ps 138,1–8",
+  "lied": [
+   "EG 154: Herr, mach uns stark im Mut, der dich bekennt",
+   "EG.E 27: Die Heiligen, uns weit voran"
+  ],
+  "eingangspsalm": "Ps 138,1–8",
+  "ot": "Jes 61,1–2.10",
+  "ep": "Eph 2,1–10",
+  "go": "Mt 6,1–4",
+  "halleluja": "Ps 149,1",
+  "reihen": {
+   "I": "Mt 6,1–4",
+   "II": "Eph 2,1–10",
+   "III": "Jes 61,1–2.10",
+   "IV": "Mt 6,1–4",
+   "V": "Eph 2,1–10",
+   "VI": "Jes 61,1–2.10"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/nikolaustag/"
+ },
+ "okuli": {
+  "title": "3. Sonntag der Passionszeit – Okuli",
+  "farbe": "Violett",
+  "name": "3. Sonntag der Passionszeit – Okuli",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "Lk 9,62",
+  "psalm": "Ps 34,16–23",
+  "lied": [
+   "EG 391: Jesu, geh voran",
+   "EG.E 22: Kreuz, auf das ich schaue"
+  ],
+  "eingangspsalm": "Ps 34,16–23",
+  "ot": "1. Kön 19,1–8(9–13a)",
+  "ep": "Eph 5,1–2(3–7)8–9",
+  "go": "Lk 9,57–62",
+  "halleluja": "",
+  "reihen": {
+   "I": "Jer 20,7–11a(11b–13)",
+   "II": "Lk 9,57–62",
+   "III": "Eph 5,1–2(3–7)8–9",
+   "IV": "1. Kön 19,1–8(9–13a)",
+   "V": "Lk 22,47–53 [+]",
+   "VI": "1. Petr 1,(13–17)18–21"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/okuli/"
+ },
+ "ostermontag": {
+  "title": "Ostermontag",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "Offb 1,18",
+  "psalm": "Ps 118,14–24",
+  "lied": [
+   "EG 100: Wir wollen alle fröhlich sein",
+   "EG 116: Er ist erstanden, Halleluja"
+  ],
+  "eingangspsalm": "Ps 118,14–24",
+  "ot": "Jes 25,6–9",
+  "ep": "1. Kor 15,50–58",
+  "go": "Lk 24,13–35",
+  "halleluja": "Ps 118,24",
+  "reihen": {
+   "I": "Jes 25,6–9",
+   "II": "Lk 24,36–45",
+   "III": "Offb 5,6–14",
+   "IV": "Jona 2,(1–2)3–10(11)",
+   "V": "Lk 24,13–35",
+   "VI": "1. Kor 15,50–58"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/ostermontag/"
+ },
+ "osternacht": {
+  "title": "Osternacht",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "Offb 1,18",
+  "psalm": "Ps 118,14–24",
+  "lied": [
+   "EG 98: Korn, das in die Erde",
+   "EG 99: Christ ist erstanden"
+  ],
+  "eingangspsalm": "Ps 118,14–24",
+  "ot": "Jes 26,13–14(15–18)19",
+  "ep": "Kol 3,1–4",
+  "go": "Mt 28,1–10",
+  "halleluja": "Lk 24,6a.34",
+  "reihen": {
+   "I": "1. Thess 4,13–18",
+   "II": "2. Tim 2,8–13",
+   "III": "Mt 28,1–10",
+   "IV": "Kol 3,1–4",
+   "V": "Jes 26,13–14(15–18)19",
+   "VI": "Joh 5,19–21"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/osternacht/"
+ },
+ "ostersonntag": {
+  "title": "Tag der Auferstehung des Herrn – Ostersonntag",
+  "farbe": "Weiß",
+  "name": "Tag der Auferstehung des Herrn – Ostersonntag",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "Offb 1,18",
+  "psalm": "Ps 118,14–24",
+  "lied": [
+   "EG 101: Christ lag in Todesbanden"
+  ],
+  "eingangspsalm": "Ps 118,14–24",
+  "ot": "1. Sam 2,1–8a",
+  "ep": "1. Kor 15,1–11",
+  "go": "Mk 16,1–8",
+  "halleluja": "Ps 118,24",
+  "reihen": {
+   "I": "Joh 20,11–18",
+   "II": "1. Kor 15,(12–18)19–28",
+   "III": "2. Mose 14,8–14.19–23.28–30a;15,20f.",
+   "IV": "Mk 16,1–8",
+   "V": "1. Kor 15,1–11",
+   "VI": "1. Sam 2,1–8a"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/ostersonntag/"
+ },
+ "palmsonntag": {
+  "title": "6. Sonntag der Passionszeit – Palmsonntag",
+  "farbe": "Violett",
+  "name": "6. Sonntag der Passionszeit – Palmsonntag",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "Joh 3,14b.15",
+  "psalm": "Ps 69,2–4.8–10.14.21b.22.30",
+  "lied": [
+   "EG 91: Herr, stärke mich, dein Leiden zu bedenken"
+  ],
+  "eingangspsalm": "Ps 69,2–4.8–10.14.21b.22.30",
+  "ot": "Jes 50,4–9",
+  "ep": "Phil 2,5–11",
+  "go": "Joh 12,12–19",
+  "halleluja": "",
+  "reihen": {
+   "I": "Jes 50,4–9",
+   "II": "Mk 14,(1–2)3–9",
+   "III": "Hebr 11,1–2(8–12.39–40); 12,1–3",
+   "IV": "Joh 17,1–8",
+   "V": "Joh 12,12–19",
+   "VI": "Phil 2,5–11"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/palmsonntag/"
+ },
+ "pfingstmontag": {
+  "title": "Pfingstmontag",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "Sach 4,6b",
+  "psalm": "Ps 118,24–29",
+  "lied": [
+   "EG 129: Freut euch, ihr Christen alle"
+  ],
+  "eingangspsalm": "Ps 118,24–29",
+  "ot": "4. Mose 11,11–12.14–17.24–25(26–30)",
+  "ep": "1. Kor 12,4–11",
+  "go": "Joh 20,19–23",
+  "halleluja": "Ps 104,30",
+  "reihen": {
+   "I": "Mt 16,13–19",
+   "II": "Joh 20,19–23",
+   "III": "1. Kor 12,4–11",
+   "IV": "4. Mose 11,11–12.14–17.24–25(26–30)",
+   "V": "Joh 4,19–26",
+   "VI": "Eph 4,(1–6)11–15(16)"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/pfingstmontag/"
+ },
+ "pfingstsonntag": {
+  "title": "Tag der Ausgießung des Heiligen Geistes – Pfingstsonntag",
+  "farbe": "Rot",
+  "name": "Tag der Ausgießung des Heiligen Geistes – Pfingstsonntag",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "Sach 4,6b",
+  "psalm": "Ps 118,24–29",
+  "lied": [
+   "EG 126: Komm, Gott Schöpfer, Heiliger Geist"
+  ],
+  "eingangspsalm": "Ps 118,24–29",
+  "ot": "1. Mose 11,1–9",
+  "ep": "Apg 2,1–21",
+  "go": "Joh 14,15–19(20–23a)23b–27",
+  "halleluja": "Ps 104,30",
+  "reihen": {
+   "I": "Joh 14,15–19(20–23a)23b–27",
+   "II": "Apg 2,1–21",
+   "III": "1. Mose 11,1–9",
+   "IV": "Röm 8,1–2(3–9)10–11",
+   "V": "1. Kor 2,12–16",
+   "VI": "Hes 37,1–14"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/pfingstsonntag/"
+ },
+ "quasimodogeniti": {
+  "title": "1. Sonntag nach Ostern – Quasimodogeniti",
+  "farbe": "Weiß",
+  "name": "1. Sonntag nach Ostern – Quasimodogeniti",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "1. Petr 1,3",
+  "psalm": "Ps 116,1–9.13",
+  "lied": [
+   "EG 108: Mit Freuden zart"
+  ],
+  "eingangspsalm": "Ps 116,1–9.13",
+  "ot": "Jes 40,26–31",
+  "ep": "1. Petr 1,3–9",
+  "go": "Joh 20,19–20(21–23)24–29",
+  "halleluja": "Ps 126,3",
+  "reihen": {
+   "I": "1. Petr 1,3–9",
+   "II": "Jes 40,26–31",
+   "III": "Joh 21,1–14",
+   "IV": "Kol 2,12–15",
+   "V": "1. Mose 32,23–32",
+   "VI": "Joh 20,19–20(21–23)24–29"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/quasimodogeniti/"
+ },
+ "reformationsfest": {
+  "title": "Gedenktag der Reformation (Reformationsfest)",
+  "farbe": "Rot",
+  "name": "Gedenktag der Reformation (Reformationsfest)",
+  "festzeit": "",
+  "spruch_ref": "1. Kor 3,11",
+  "psalm": "Ps 46,2–12",
+  "lied": [
+   "EG 341: Nun freut euch, lieben Christen g’mein"
+  ],
+  "eingangspsalm": "Ps 46,2–12",
+  "ot": "5. Mose 6,4–9",
+  "ep": "Röm 3,21–28",
+  "go": "Mt 5,1–10(11–12)",
+  "halleluja": "Ps 84,12",
+  "reihen": {
+   "I": "5. Mose 6,4–9",
+   "II": "Mt 10,26b–33",
+   "III": "Gal 5,1–6",
+   "IV": "Ps 46",
+   "V": "Mt 5,1–10(11–12)",
+   "VI": "Röm 3,21–28"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/reformationsfest/"
+ },
+ "reminiszere": {
+  "title": "2. Sonntag der Passionszeit – Reminiszere",
+  "farbe": "Violett",
+  "name": "2. Sonntag der Passionszeit – Reminiszere",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "Röm 5,8",
+  "psalm": "Ps 25,1–9",
+  "lied": [
+   "EG 94: Das Kreuz ist aufgerichtet"
+  ],
+  "eingangspsalm": "Ps 25,1–9",
+  "ot": "Jes 5,1–7",
+  "ep": "Röm 5,1–5(6–11)",
+  "go": "Joh 3,14–21",
+  "halleluja": "",
+  "reihen": {
+   "I": "Joh 3,14–21",
+   "II": "Röm 5,1–5(6–11)",
+   "III": "Jes 5,1–7",
+   "IV": "Mt 26,36–46 [+]",
+   "V": "Mk 12,1–12",
+   "VI": "4. Mose 21,4–9"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/reminiszere/"
+ },
+ "rogate": {
+  "title": "5. Sonntag nach Ostern – Rogate",
+  "farbe": "Weiß",
+  "name": "5. Sonntag nach Ostern – Rogate",
+  "festzeit": "Österliche Freudenzeit",
+  "spruch_ref": "Ps 66,20",
+  "psalm": "Ps 95,1–7a",
+  "lied": [
+   "EG 344: Vater unser im Himmelreich",
+   "EG.E 9: Unser Vater"
+  ],
+  "eingangspsalm": "Ps 95,1–7a",
+  "ot": "2. Mose 32,7–14",
+  "ep": "1. Tim 2,1–6a",
+  "go": "Lk 11,(1–4)5–13",
+  "halleluja": "Ps 66,20",
+  "reihen": {
+   "I": "Joh 16,23b–28(29–32)33",
+   "II": "Mt 6,5–15",
+   "III": "Sir 35,16–22a; Daniel 9,4-5.16-19",
+   "IV": "Lk 11,(1–4)5–13",
+   "V": "1. Tim 2,1–6a",
+   "VI": "2. Mose 32,7–14"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/rogate/"
+ },
+ "septuagesimae": {
+  "title": "3. Sonntag vor der Passionszeit – Septuagesimä",
+  "farbe": "Grün",
+  "name": "3. Sonntag vor der Passionszeit – Septuagesimä",
+  "festzeit": "Vor-Passion",
+  "spruch_ref": "Dan 9,18b",
+  "psalm": "Ps 31,20–25",
+  "lied": [
+   "EG 342: Es ist das Heil uns kommen her"
+  ],
+  "eingangspsalm": "Ps 31,20-25",
+  "ot": "Jer 9,22–23",
+  "ep": "Phil 2,12–13",
+  "go": "Mt 20,1–16",
+  "halleluja": "Ps 31,25",
+  "reihen": {
+   "I": "Pred 7,15–18",
+   "II": "Mt 20,1–16",
+   "III": "Phil 2,12–13",
+   "IV": "Jer 9,22–23",
+   "V": "Mt 9,9–13",
+   "VI": "1. Kor 9,19–27"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/septuagesimae/"
+ },
+ "sexagesimae": {
+  "title": "2. Sonntag vor der Passionszeit – Sexagesimä",
+  "farbe": "Grün",
+  "name": "2. Sonntag vor der Passionszeit – Sexagesimä",
+  "festzeit": "Vor-Passion",
+  "spruch_ref": "Hebr 3,15",
+  "psalm": "Ps 119,89–92.103–105.116",
+  "lied": [
+   "EG 196: Herr, für dein Wort sei hoch gepreist"
+  ],
+  "eingangspsalm": "Ps 119,89–92.103–105.116",
+  "ot": "Jes 55,(6–7)8–12a",
+  "ep": "Hebr 4,12–13",
+  "go": "Lk 8,4–8(9–15)",
+  "halleluja": "Ps 119,105",
+  "reihen": {
+   "I": "Apg 16,9–15",
+   "II": "Hes 2,1–5(6–7)8–10; 3,1–3",
+   "III": "Lk 8,4–8(9–15)",
+   "IV": "Hebr 4,12–13",
+   "V": "Jes 55,(6–7)8–12a",
+   "VI": "Mk 4,26–29"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/sexagesimae/"
+ },
+ "tag-der-geburt-johannes-des-taeufers-johannis": {
+  "title": "Tag der Geburt Johannes des Täufers (Johannis)",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Joh 3,30",
+  "psalm": "Ps 92,2–6.13–16",
+  "lied": [
+   "EG 141: Wir wollen singn ein‘ Lobgesang",
+   "EG 312: Kam einst zum Ufer nach Gottes Wort und Plan"
+  ],
+  "eingangspsalm": "Ps 92,2–6.13–16",
+  "ot": "Jes 40,1–8(9–11)",
+  "ep": "Apg 19,1–7",
+  "go": "Lk 1,(5–25)57–66.80",
+  "halleluja": "Ps 97,11",
+  "reihen": {
+   "I": "Mt 3,1–12",
+   "II": "Mt 11,11–19",
+   "III": "Lk 1,(5–25)57–66.80",
+   "IV": "Apg 19,1–7",
+   "V": "Jes 40,1–8(9–11)",
+   "VI": "Joh 3,22–30"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-geburt-johannes-des-taeufers-johannis/"
+ },
+ "tag-des-erzengels-michael-und-aller-engel-michaelis": {
+  "title": "Tag des Erzengels Michael und aller Engel (Michaelis)",
+  "farbe": "Weiß",
+  "name": "Tag des Erzengels Michael und aller Engel (Michaelis)",
+  "festzeit": "",
+  "spruch_ref": "Ps 34,8",
+  "psalm": "Ps 103,19–22",
+  "lied": [
+   "EG 142: Gott, aller Schöpfung heilger Herr",
+   "EG 331: Großer Gott, wir loben dich"
+  ],
+  "eingangspsalm": "Ps 103,19–22",
+  "ot": "1. Mose 21,8–21",
+  "ep": "Offb 12,7–12",
+  "go": "Lk 10,17–20",
+  "halleluja": "Ps 148,2",
+  "reihen": {
+   "I": "Lk 10,17–20",
+   "II": "Offb 12,7–12",
+   "III": "1. Mose 21,8–21",
+   "IV": "Mt 18,1–6.10",
+   "V": "Apg 5,12.17–21(22–27a)27b–29",
+   "VI": "4. Mose 22,31–35"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-erzengels-michael-und-aller-engel-michaelis/"
+ },
+ "totensonntag": {
+  "title": "Letzter Sonntag des Kirchenjahres – Totensonntag",
+  "farbe": "Weiß",
+  "name": "Letzter Sonntag des Kirchenjahres – Totensonntag",
+  "festzeit": "Ende des Kirchenjahres",
+  "spruch_ref": "Ps 90,12",
+  "psalm": "Ps 90,1–14",
+  "lied": [
+   "EG 526: Jesus, meine Zuversicht",
+   "EG 533: Du kannst nicht tiefer fallen"
+  ],
+  "eingangspsalm": "Ps 90,1–14",
+  "ot": "5. Mose 34,1–8",
+  "ep": "1. Kor 15,35–38.42–44a",
+  "go": "Joh 5,24–29",
+  "halleluja": "Ps 16,11",
+  "reihen": {
+   "I": "Joh 5,24–29",
+   "II": "1. Kor 15,35–38.42–44a",
+   "III": "5. Mose 34,1–8",
+   "IV": "Joh 6,37–40",
+   "V": "Dan 12,1b–3",
+   "VI": "Ps 90,1–14"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/totensonntag/"
+ },
+ "trinitatis": {
+  "title": "Tag der Heiligen Dreifaltigkeit – Trinitatis",
+  "farbe": "Weiß",
+  "name": "Tag der Heiligen Dreifaltigkeit – Trinitatis",
+  "festzeit": "Trinitatiszeit",
+  "spruch_ref": "2. Kor 13,13",
+  "psalm": "Ps 113,1-9",
+  "lied": [
+   "EG 139: Gelobet sei der Herr",
+   "EG 140: Brunn alles Heils, dich ehren wir"
+  ],
+  "eingangspsalm": "Ps 113,1-9",
+  "ot": "Jes 6,1–8(9–13)",
+  "ep": "Röm 11,(32)33–36",
+  "go": "Joh 3,1–8(9–13)",
+  "halleluja": "Ps 150,2",
+  "reihen": {
+   "I": "2. Kor 13,11–13",
+   "II": "4. Mose 6,22–27",
+   "III": "Joh 3,1–8(9–13)",
+   "IV": "Röm 11,(32)33–36",
+   "V": "Jes 6,1–8(9–13)",
+   "VI": "Eph 1,3–14"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/trinitatis/"
+ },
+ "vesper-am-karfreitag": {
+  "title": "Vesper am Karfreitag",
+  "farbe": "Violett",
+  "name": "",
+  "festzeit": "Passionszeit",
+  "spruch_ref": "",
+  "psalm": "",
+  "lied": [],
+  "eingangspsalm": "",
+  "ot": "",
+  "ep": "",
+  "go": "Joh 19,31–42",
+  "halleluja": "",
+  "reihen": {},
+  "url": "https://kirchenjahr-evangelisch.de/vesper-am-karfreitag/"
+ },
+ "vorletzter-sonntag-des-kirchenjahres": {
+  "title": "Vorletzter Sonntag des Kirchenjahres",
+  "farbe": "Grün",
+  "name": "",
+  "festzeit": "Ende des Kirchenjahres",
+  "spruch_ref": "2. Kor 5,10a",
+  "psalm": "Ps 50,1–6.14–15.23",
+  "lied": [
+   "EG 149: Es ist gewisslich an der Zeit"
+  ],
+  "eingangspsalm": "Ps 50,1–6.14–15.23",
+  "ot": "Hiob 14,1–6(7–12)13(14)15–17",
+  "ep": "Röm 14,(1–6)7–13",
+  "go": "Mt 25,31–46",
+  "halleluja": "Ps 50,6",
+  "reihen": {
+   "I": "Hiob 14,1–6(7–12)13(14)15–17",
+   "II": "Lk 16,1–8(9)",
+   "III": "2. Kor 5,1–10",
+   "IV": "Lk 18,1–8",
+   "V": "Mt 25,31–46",
+   "VI": "Röm 14,(1–6)7–13"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/vorletzter-sonntag-des-kirchenjahres/"
+ },
+ "tag-der-beschneidung-und-namengebung-jesu": {
+  "title": "Tag der Beschneidung und Namengebung Jesu",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Hebr 13,8",
+  "psalm": "",
+  "lied": [
+   "EG 62: Jesus soll die Losung sein",
+   "EG 65: Von guten Mächten treu und still umgeben"
+  ],
+  "eingangspsalm": "Ps 8,2–10",
+  "ot": "1. Mose 17,1–5(6–8)9–13(23–27)",
+  "ep": "Gal 4,4–7",
+  "go": "Lk 2,21",
+  "halleluja": "Ps 63,5",
+  "reihen": {
+   "I": "Lk 2,21",
+   "II": "Gal 4,4–7",
+   "III": "1. Mose 17,1–5(6–8)9–13(23–27)",
+   "IV": "Apg 4,8–12",
+   "V": "Kol 2,6–13",
+   "VI": "1. Kor 7,17–24"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-beschneidung-und-namengebung-jesu/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-der-berufung-des-apostels-paulus": {
+  "title": "Tag der Berufung des Apostels Paulus",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Gal 2,20a",
+  "psalm": "Ps 67,2–8",
+  "lied": [
+   "EG 154: Herr, mach uns stark im Mut, der dich bekennt",
+   "EG 359: In dem Herren freuet euch"
+  ],
+  "eingangspsalm": "Ps 67,2–8",
+  "ot": "Jes 45,22–25",
+  "ep": "Apg 26,4–20(21–23)",
+  "go": "Mt 19,27–30",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "Jes 45,22–25",
+   "II": "Mt 19,27–30",
+   "III": "Apg 26,4–20(21–23)",
+   "IV": "Jes 45,22–25",
+   "V": "Mt 19,27–30",
+   "VI": "Apg 26,4–20(21–23)"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-berufung-des-apostels-paulus/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-gedenkens-an-die-opfer-des-nationalsozialismus": {
+  "title": "Tag des Gedenkens an die Opfer des Nationalsozialismus",
+  "farbe": "Violett",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "5. Mose 4,9a",
+  "psalm": "Ps 126",
+  "lied": [
+   "EG 146: Nimm von uns, Herr, du treuer Gott",
+   "EG.E 2: Menschen gehen zu Gott in ihrer Not"
+  ],
+  "eingangspsalm": "Ps 126,1–6",
+  "ot": "1. Mose 4,1–10",
+  "ep": "1. Joh 2,7–11",
+  "go": "Mt 10,26b–28(29–31)",
+  "halleluja": "",
+  "reihen": {
+   "I": "Eph 4,25–32",
+   "II": "Pred 8,10–14.17",
+   "III": "Mt 10,26b–28(29–31)",
+   "IV": "1. Joh 2,7–11",
+   "V": "1. Mose 4,1–10",
+   "VI": "Lk 22,(31–34)54–62"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-opfer-des-nationalsozialismus/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-der-darstellung-jesu-im-tempel-lichtmess": {
+  "title": "Tag der Darstellung Jesu im Tempel (Lichtmess)",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Galater 4,4",
+  "psalm": "Ps 138,1–8",
+  "lied": [
+   "EG 222: Im Frieden dein, o Herre mein",
+   "EG 519: Mit Fried und Freud ich fahr dahin"
+  ],
+  "eingangspsalm": "Ps 138,1–8",
+  "ot": "2. Mose 13,1–2.14–16",
+  "ep": "Hebr 2,14–18",
+  "go": "Lk 2,22–35(36–40)",
+  "halleluja": "Ps 138,2a",
+  "reihen": {
+   "I": "Joh 8,12",
+   "II": "1. Joh 1,1–4",
+   "III": "Jes 49,1–6",
+   "IV": "Lk 2,22–35(36–40)",
+   "V": "Hebr 2,14–18",
+   "VI": "2. Mose 13,1–2.14–16"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-darstellung-jesu-im-tempel-lichtmess/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-apostels-matthias": {
+  "title": "Tag des Apostels Matthias",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Jesaja 52,7",
+  "psalm": "Ps 25,1–9",
+  "lied": [
+   "EG 264: Die Kirche steht gegründet",
+   "EG.E 27: Die Heiligen, uns weit voran"
+  ],
+  "eingangspsalm": "Ps 25,1–9",
+  "ot": "1. Sam 3,1-18",
+  "ep": "Apg 1,15–26",
+  "go": "Mt 11,25–30",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "1. Sam 3,1–18",
+   "II": "Mt 11,25–30",
+   "III": "Apg 1,15–26",
+   "IV": "Mt 11,25–30",
+   "V": "1. Sam 3,1-18",
+   "VI": "Apg 1,15–26"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-matthias/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-der-ankuendigung-der-geburt-jesu-mariae-verkuendigung": {
+  "title": "Tag der Ankündigung der Geburt Jesu (Mariä Verkündigung)",
+  "farbe": "Weiß",
+  "name": "Tag der Ankündigung der Geburt Jesu (Mariä Verkündigung)",
+  "festzeit": "",
+  "spruch_ref": "Gal 4,4",
+  "psalm": "Ps 19,2–7",
+  "lied": [
+   "EG 68: O lieber Herre Jesu Christ",
+   "EG.E 18: Mit dir, Maria, singen wir"
+  ],
+  "eingangspsalm": "Ps 19,2–7",
+  "ot": "Jes 7,10–14",
+  "ep": "Gal 4,4–7",
+  "go": "Lk 1,26–38",
+  "halleluja": "Ps 34,3",
+  "reihen": {
+   "I": "Gal 4,4–7",
+   "II": "Jes 7,10–14",
+   "III": "Lk 1,26–38",
+   "IV": "Gal 4,4–7",
+   "V": "Jes 7,10–14",
+   "VI": "Lk 1,26–38"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-ankuendigung-der-geburt-jesu-mariae-verkuendigung/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-evangelisten-markus": {
+  "title": "Tag des Evangelisten Markus",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Mk 16,15b",
+  "psalm": "Ps 57,2–4.6.8–12",
+  "lied": [
+   "EG 154: Herr, mach uns stark im Mut, der dich bekennt",
+   "EG 250: Ich lobe dich von ganzer Seelen"
+  ],
+  "eingangspsalm": "Ps 57,2–4.6.8–12",
+  "ot": "Jes 52,7–10",
+  "ep": "Apg 15,36–41",
+  "go": "Mk 1,1–4.14–15",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "Mk 1,1–4.14–15",
+   "II": "Apg 15,36–41",
+   "III": "Jes 52,7–10",
+   "IV": "Mk 1,1–4.14–15",
+   "V": "Apg 15,36–41",
+   "VI": "Jes 52,7–10"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-markus/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-der-apostel-philippus-und-jakobus-des-juengeren": {
+  "title": "Tag der Apostel Philippus und Jakobus des Jüngeren",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Jes 52,7",
+  "psalm": "Ps 37,3–11",
+  "lied": [
+   "EG 264: Die Kirche steht gegründet",
+   "EG.E 27 - Die Heiligen, uns weit voran"
+  ],
+  "eingangspsalm": "Ps 37,3–11",
+  "ot": "Jes 30,15–22",
+  "ep": "1. Kor 4,9–15",
+  "go": "Joh 14,(1–7)8–13",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "Jes 30,15–22",
+   "II": "Joh 14,(1–7)8–13",
+   "III": "1. Kor 4,9–15",
+   "IV": "Jes 30,15–22",
+   "V": "Joh 14,(1–7)8–13",
+   "VI": "1. Kor 4,9–15"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-philippus-und-jakobus-des-juengeren/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "gedenktag-des-augsburger-bekenntnisses": {
+  "title": "Gedenktag des Augsburger Bekenntnisses",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Ps 119,46",
+  "psalm": "Ps 46,2–12",
+  "lied": [
+   "EG 342: Es ist das Heil uns kommen her"
+  ],
+  "eingangspsalm": "Ps 46,2–12",
+  "ot": "Neh 8,1–3.5–6.8–12",
+  "ep": "1. Tim 6,11–16",
+  "go": "Mt 10,26b–33",
+  "halleluja": "Ps 84,12",
+  "reihen": {
+   "I": "Mt 10,26b–33",
+   "II": "1. Tim 6,11–16",
+   "III": "Neh 8,1–3.5–6.8–12",
+   "IV": "Mt 10,26b–33",
+   "V": "1. Tim 6,11–16",
+   "VI": "Neh 8,1–3.5–6.8–12"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/gedenktag-des-augsburger-bekenntnisses/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-der-apostel-petrus-und-paulus": {
+  "title": "Tag der Apostel Petrus und Paulus",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Apg 4,33",
+  "psalm": "Ps 22,23–29",
+  "lied": [
+   "EG 154: Herr, mach uns stark im Mut, der dich bekennt",
+   "EG 264: Die Kirche steht gegründet"
+  ],
+  "eingangspsalm": "Ps 22,23–29",
+  "ot": "Jer 16,16–21",
+  "ep": "Gal 2,2–10(11–21)",
+  "go": "Mt 16,13–19",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "Jer 16,16–21",
+   "II": "Mt 16,13–19",
+   "III": "Gal 2,2–10(11–21)",
+   "IV": "Jer 16,16–21",
+   "V": "Mt 16,13–19",
+   "VI": "Gal 2,2–10(11–21)"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-petrus-und-paulus/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-besuchs-marias-bei-elisabeth-heimsuchung": {
+  "title": "Tag des Besuchs Marias bei Elisabeth (Heimsuchung)",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Gal 4,4",
+  "psalm": "Ps 113,1–9",
+  "lied": [
+   "EG 308: Mein Seel, o Herr, muss loben dich",
+   "EG 309: Hoch hebt den Herrn mein Herz und meine Seele"
+  ],
+  "eingangspsalm": "Ps 113,1–9",
+  "ot": "Jes 11,1–5",
+  "ep": "1. Tim 3,16",
+  "go": "Lk 1,39–48(49–55)56",
+  "halleluja": "Ps 98,1a",
+  "reihen": {
+   "I": "1. Tim 3,16",
+   "II": "Jes 11,1–5",
+   "III": "Lk 1,39–48(49–55)56",
+   "IV": "1. Tim 3,16",
+   "V": "Jes 11,1–5",
+   "VI": "Lk 1,39–48(49–55)56"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-besuchs-marias-bei-elisabeth-heimsuchung/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-apostels-thomas": {
+  "title": "Tag des Apostels Thomas",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Jes 52,7",
+  "psalm": "Ps 18,2–7.17.20",
+  "lied": [
+   "EG 382: Ich steh vor dir mit leeren Händen, Herr",
+   "EG.E 27: Die Heiligen, uns weit voran"
+  ],
+  "eingangspsalm": "Ps 18,2–7.17.20",
+  "ot": "Ri 6,36–40",
+  "ep": "2. Kor 5,1–10",
+  "go": "Joh 20,(19–20)24–29",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "Joh 20,(19–20)24–29",
+   "II": "2. Kor 5,1–10",
+   "III": "Ri 6,36–40",
+   "IV": "Joh 20,(19–20)24–29",
+   "V": "2. Kor 5,1–10",
+   "VI": "Ri 6,36–40"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-thomas/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-der-maria-magdalena": {
+  "title": "Tag der Maria Magdalena",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Mk 16,15b",
+  "psalm": "Ps 30,5–13",
+  "lied": [
+   "EG 269: Christus ist König, jubelt laut",
+   "EG.E 27: Die Heiligen, uns weit voran"
+  ],
+  "eingangspsalm": "Ps 30,5–13",
+  "ot": "Hld 3,1–5",
+  "ep": "2. Kor 5,14–18",
+  "go": "Joh 20,11–18",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "Hld 3,1–5",
+   "II": "Joh 20,11–18",
+   "III": "2. Kor 5,14–18",
+   "IV": "Hld 3,1–5",
+   "V": "Joh 20,11–18",
+   "VI": "2. Kor 5,14–18"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-maria-magdalena/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-apostels-jakobus-des-aelteren": {
+  "title": "Tag des Apostels Jakobus des Älteren",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Jes 52,7",
+  "psalm": "Ps 116,1–9.13",
+  "lied": [
+   "EG 154: Herr, mach uns stark im Mut, der dich bekennt",
+   "EG 498: In Gottes Namen fahren wir"
+  ],
+  "eingangspsalm": "Ps 116,1–9.13",
+  "ot": "Jes 45,4–7",
+  "ep": "Apg 11,27–12,5",
+  "go": "Mt 20,20–23",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "Apg 11,27–12,5",
+   "II": "Jes 45,4–7",
+   "III": "Mt 20,20–23",
+   "IV": "Apg 11,27–12,5",
+   "V": "Jes 45,4–7",
+   "VI": "Mt 20,20–23"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-jakobus-des-aelteren/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-apostels-bartholomaeus": {
+  "title": "Tag des Apostels Bartholomäus",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Jes 52,7",
+  "psalm": "Ps 43,1–5",
+  "lied": [
+   "EG 264: Die Kirche steht gegründet",
+   "EG.E 27: Die Heiligen, uns weit voran"
+  ],
+  "eingangspsalm": "Ps 43,1–5",
+  "ot": "Jes 61,8–11",
+  "ep": "2. Kor 4,7–10",
+  "go": "Mk 3,13–19",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "Mk 3,13–19",
+   "II": "2. Kor 4,7–10",
+   "III": "Jes 61,8–11",
+   "IV": "Mk 3,13–19",
+   "V": "2. Kor 4,7–10",
+   "VI": "Jes 61,8–11"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-bartholomaeus/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-der-enthauptung-johannes-des-taeufers": {
+  "title": "Tag der Enthauptung Johannes des Täufers",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Ps 116,15.17",
+  "psalm": "Ps 73,1–3.8–10.23–26",
+  "lied": [
+   "EG 275: In dich hab ich gehoffet, Herr"
+  ],
+  "eingangspsalm": "Ps 73,1–3.8–10.23–26",
+  "ot": "Pred 8,2–13",
+  "ep": "2. Tim 2,8–13",
+  "go": "Mk 6,14–29",
+  "halleluja": "Ps 116,15.17",
+  "reihen": {
+   "I": "Pred 8,2–13",
+   "II": "Mk 6,14–29",
+   "III": "2. Tim 2,8–13",
+   "IV": "Pred 8,2–13",
+   "V": "Mk 6,14–29",
+   "VI": "2. Tim 2,8–13"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-enthauptung-johannes-des-taeufers/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-apostels-und-evangelisten-matthaeus": {
+  "title": "Tag des Apostels und Evangelisten Matthäus",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Mk 16,15b",
+  "psalm": "Ps 34,2–11",
+  "lied": [
+   "EG 154: Herr, mach uns stark im Mut, der dich bekennt",
+   "EG.E 30: Lass uns den Weg der Gerechtigkeit gehn"
+  ],
+  "eingangspsalm": "Ps 34,2–11",
+  "ot": "Hes 3,4–6(7–9)10–11",
+  "ep": "1. Kor 12,27–31a",
+  "go": "Mt 9,9–13",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "1. Kor 12,27–31a",
+   "II": "Hes 3,4–6(7–9)10–11",
+   "III": "Mt 9,9–13",
+   "IV": "1. Kor 12,27–31a",
+   "V": "Hes 3,4–6(7–9)10–11",
+   "VI": "Mt 9,9–13"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-matthaeus/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-evangelisten-lukas": {
+  "title": "Tag des Evangelisten Lukas",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Mk 16,15b",
+  "psalm": "Ps 119,121–128",
+  "lied": [
+   "EG 154: Herr, mach uns stark im Mut, der dich bekennt",
+   "EG 250: Ich lobe dich von ganzer Seelen"
+  ],
+  "eingangspsalm": "Ps 119,121–128",
+  "ot": "Jes 43,8–13",
+  "ep": "2. Tim 4,5–11",
+  "go": "Lk 1,1–4",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "2. Tim 4,5–11",
+   "II": "Jes 43,8–13",
+   "III": "Lk 1,1–4",
+   "IV": "2. Tim 4,5–11",
+   "V": "Jes 43,8–13",
+   "VI": "Lk 1,1–4"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-lukas/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-der-apostel-simon-und-judas": {
+  "title": "Tag der Apostel Simon und Judas",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Jes 52,7",
+  "psalm": "Ps 145,1–2.14.17–21",
+  "lied": [
+   "EG 264: Die Kirche steht gegründet",
+   "EG.E 27: Die Heiligen, uns weit voran"
+  ],
+  "eingangspsalm": "Ps 145,1–2.14.17–21",
+  "ot": "5. Mose 32,1–4",
+  "ep": "Apg 1,12–14",
+  "go": "Joh 15,17–25",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "Joh 15,17–25",
+   "II": "Apg 1,12–14",
+   "III": "5. Mose 32,1–4",
+   "IV": "Joh 15,17–25",
+   "V": "Apg 1,12–14",
+   "VI": "5. Mose 32,1–4"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-simon-und-judas/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "gedenktag-der-heiligen": {
+  "title": "Gedenktag der Heiligen",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Eph 2,19",
+  "psalm": "Ps 150,1-6",
+  "lied": [
+   "EG 253: Ich glaube, dass die Heiligen",
+   "EG.E 27: Die Heiligen, uns weit voran"
+  ],
+  "eingangspsalm": "Ps 150,1-6",
+  "ot": "Dan 7,1–3.13–18.27",
+  "ep": "Offb 7,9–12",
+  "go": "Mt 5,1–10",
+  "halleluja": "Ps 149,1",
+  "reihen": {
+   "I": "Offb 7,9–12",
+   "II": "Dan 7,1–3.13–18.27",
+   "III": "Mt 5,1–10",
+   "IV": "Offb 7,9–12",
+   "V": "Dan 7,1–3.13–18.27",
+   "VI": "Mt 5,1–10"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/gedenktag-der-heiligen/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-gedenkens-an-die-novemberpogrome": {
+  "title": "Tag des Gedenkens an die Novemberpogrome",
+  "farbe": "Violett",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Jak 4,17",
+  "psalm": "Ps 74,1–3.8–11.20–21",
+  "lied": [
+   "EG 146: Nimm von uns, Herr, du treuer Gott",
+   "EG 235: O Herr, nimm unsre Schuld"
+  ],
+  "eingangspsalm": "Ps 74,1–3.8–11.20–21",
+  "ot": "Spr 24,10–12",
+  "ep": "1 Petr 5,8–9",
+  "go": "Mk 14,66–72",
+  "halleluja": "",
+  "reihen": {
+   "I": "Mk 14,66–72",
+   "II": "1 Petr 5,8–9",
+   "III": "Spr 24,10–12",
+   "IV": "Lk 22,31–34",
+   "V": "Mt 24,23–27",
+   "VI": "2. Mose 1,15–22"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-novemberpogrome/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-apostels-andreas": {
+  "title": "Tag des Apostels Andreas",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Jes 52,7",
+  "psalm": "Ps 146,1–10",
+  "lied": [
+   "EG 264: Die Kirche steht gegründet",
+   "EG.E 27: Die Heiligen, uns weit voran"
+  ],
+  "eingangspsalm": "Ps 146,1–10",
+  "ot": "5. Mose 30,11–14",
+  "ep": "Röm 10,9–18",
+  "go": "Joh 1,35–42",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "Röm 10,9–18",
+   "II": "5. Mose 30,11–14",
+   "III": "Joh 1,35–42",
+   "IV": "Röm 10,9–18",
+   "V": "5. Mose 30,11–14",
+   "VI": "Joh 1,35–42"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-andreas/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-erzmaertyrers-stephanus": {
+  "title": "Tag des Erzmärtyrers Stephanus",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Ps 116,15.17",
+  "psalm": "Ps 31,2–6.8–9.16–17",
+  "lied": [
+   "EG 137: Geist des Glaubens, Geist der Stärke",
+   "EG 154: Herr, mach uns stark im Mut, der dich bekennt"
+  ],
+  "eingangspsalm": "Ps 31,2–6.8–9.16–17",
+  "ot": "2. Chr 24,19–21",
+  "ep": "Apg 6,8–15; 7,(1–54)55–60",
+  "go": "Mt 10,16–22",
+  "halleluja": "Ps 116,15.17",
+  "reihen": {
+   "I": "2. Chr 24,19–24",
+   "II": "Hebr 10,32–39",
+   "III": "Offb 7,9–12(13–17)",
+   "IV": "Jer 26,1–13",
+   "V": "Mt 10,16–22",
+   "VI": "Apg 6,8–15; 7,(1–54)55–60"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-erzmaertyrers-stephanus/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-des-apostels-und-evangelisten-johannes": {
+  "title": "Tag des Apostels und Evangelisten Johannes",
+  "farbe": "Weiß",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Mk 16,15b",
+  "psalm": "",
+  "lied": [
+   "EG 154: Herr, mach uns stark im Mut, der dich bekennt",
+   "EG 267: Herr, du hast darum gebetet"
+  ],
+  "eingangspsalm": "Ps 92,2–6.13–16",
+  "ot": "Spr 8,22–36",
+  "ep": "1. Joh 1,1–4",
+  "go": "Joh 21,20–24",
+  "halleluja": "Ps 33,1",
+  "reihen": {
+   "I": "1. Joh 1,1–4",
+   "II": "Spr 8,22–36",
+   "III": "Joh 21,20–24",
+   "IV": "1. Joh 1,1–4",
+   "V": "Spr 8,22–36",
+   "VI": "Joh 21,20–24"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-johannes/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "tag-der-unschuldigen-kinder": {
+  "title": "Tag der unschuldigen Kinder",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Ps 116,15.17",
+  "psalm": "",
+  "lied": [
+   "EG 25: Vom Himmel kam der Engel Schar"
+  ],
+  "eingangspsalm": "Ps 8,2–10",
+  "ot": "Jer 31,15–17",
+  "ep": "Offb 12,1–6(13–17)",
+  "go": "Mt 2,13–18",
+  "halleluja": "Ps 116,15.17",
+  "reihen": {
+   "I": "Mt 2,13–18",
+   "II": "Offb 12,1–6(13–17)",
+   "III": "Jer 31,15–17",
+   "IV": "Mt 2,13–18",
+   "V": "Offb 12,1–6(13–17)",
+   "VI": "Jer 31,15–17"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/tag-der-unschuldigen-kinder/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ },
+ "kirchweih": {
+  "title": "Kirchweih",
+  "farbe": "Rot",
+  "name": "",
+  "festzeit": "",
+  "spruch_ref": "Ps 84,2-3",
+  "psalm": "Ps 84,2-13",
+  "lied": [
+   "EG 245: Preis, Lob und Dank sei Gott dem Herren"
+  ],
+  "eingangspsalm": "Ps 84,2-13",
+  "ot": "1. Kön 8,27-30",
+  "ep": "Offb 21,1-5a",
+  "go": "Lk 19,1-10",
+  "halleluja": "Ps 26,8",
+  "reihen": {
+   "I": "Ps 84,1-13",
+   "II": "Lk 19,1-10",
+   "III": "Offb 21,1-5a",
+   "IV": "1. Kön 8,27-30",
+   "V": "Mk 4,30-32",
+   "VI": "Jos 24,14-16"
+  },
+  "url": "https://kirchenjahr-evangelisch.de/kirchweih/",
+  "added_by": "fetch_kirchenjahr_dates.py"
+ }
+}

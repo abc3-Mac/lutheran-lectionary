@@ -6,6 +6,9 @@ following the Lutheran Service Book (LSB) lectionary.
 from datetime import date, timedelta
 import re as _re
 
+# German lectionaries are computed by liturgical_calendar/german.py.
+_GERMAN = ("ogtl", "selk")
+
 
 # ---------------------------------------------------------------------------
 # Easter algorithm (Anonymous Gregorian)
@@ -205,6 +208,9 @@ class LiturgicalCalendar:
 
         lectionary: 'three_year' (default) or 'one_year'
         """
+        if lectionary in _GERMAN:
+            from liturgical_calendar.german import german_date_to_slot
+            return german_date_to_slot(self, d, lectionary)
         if d < self.advent_1 or d >= self.next_advent_1:
             return None
 
@@ -314,6 +320,9 @@ class LiturgicalCalendar:
         """Further services appointed for the same day, each with its own
         readings: Christmas Midnight and Dawn, Easter Sunrise and Evening,
         Pentecost Evening, and Christmas Eve when December 24 is a Sunday."""
+        if lectionary in _GERMAN:
+            info = self.lookup(d, lectionary)
+            return info["other_services"] if info and not info.get("is_weekday") else []
         if d == date(self.advent_year, 12, 24) and d.isoweekday() == 7:
             wanted = [("christmas_eve", "Christmas Eve")]
         elif d == self.christmas:
@@ -336,7 +345,7 @@ class LiturgicalCalendar:
     def displaced_slot(self, d: date, lectionary: str = 'three_year') -> str | None:
         """The Proper (or Trinity) slot a festival observed on Sunday d displaces,
         or None if d is not a Sunday after Pentecost."""
-        if d not in self._pentecost_sundays:
+        if d not in self._pentecost_sundays or lectionary in _GERMAN:
             return None
         if lectionary == 'one_year':
             return f"trinity_{(d - self.holy_trinity).days // 7}"
@@ -359,6 +368,9 @@ class LiturgicalCalendar:
 
         lectionary: 'three_year' (default) or 'one_year'
         """
+        if lectionary in _GERMAN:
+            from liturgical_calendar.german import german_all_events
+            return german_all_events(self, include_minor, lectionary)
         events = []
 
         def add(d: date, slot: str, minor: bool | None = None):
@@ -551,6 +563,9 @@ class LiturgicalCalendar:
 
         lectionary: 'three_year' (default) or 'one_year'
         """
+        if lectionary in _GERMAN:
+            from liturgical_calendar.german import german_lookup
+            return german_lookup(self, d, lectionary)
         ay = d.year if d >= advent1_for_year(d.year) else d.year - 1
         if d < date(self.MIN_ADVENT_YEAR, 11, 27) or d > date(self.MAX_ADVENT_YEAR + 1, 11, 26):
             return None
@@ -689,6 +704,11 @@ class LiturgicalCalendar:
         slot = self.date_to_slot(d, lectionary=lectionary)
         if slot is None:
             return d.strftime("%Y-%m-%d")
+        if lectionary in _GERMAN:
+            from liturgical_calendar.german import day_record
+            from liturgical_calendar.utils import safe_filename
+            name = day_record(slot, lectionary, self.advent_year, d)["name"]
+            return safe_filename(f"{d.strftime('%Y-%m-%d')} {name}")
         # Compute human-readable name for season-after-Pentecost Sundays
         if slot.startswith("proper_") and d in self._pentecost_sundays:
             name = self._pentecost_ordinal_name(d)

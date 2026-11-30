@@ -1,0 +1,3752 @@
+{
+ "1-advent": {
+  "": {
+   "date": "2026-11-29",
+   "predigttext": "Sach 9,9–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/1-advent/"
+  },
+  "2027": {
+   "date": "2027-11-28",
+   "predigttext": "Jer 23,5–8",
+   "reihe": "IV",
+   "status": 200,
+   "title": "1. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/1-advent/2027/"
+  },
+  "2028": {
+   "date": "2028-12-03",
+   "predigttext": "Offb 3,14–22",
+   "reihe": "V",
+   "status": 200,
+   "title": "1. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/1-advent/2028/"
+  },
+  "2029": {
+   "date": "2029-12-02",
+   "predigttext": "Ps 24",
+   "reihe": "VI",
+   "status": 200,
+   "title": "1. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/1-advent/2029/"
+  }
+ },
+ "1-sonntag-nach-christfest": {
+  "": {
+   "date": "2026-12-27",
+   "predigttext": "Lk 2,(22–24)25–38(39–40)",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag nach dem Christfest",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-christfest/"
+  },
+  "2027": {
+   "date": "2026-12-27",
+   "final": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-christfest/",
+   "predigttext": "Lk 2,(22–24)25–38(39–40)",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag nach dem Christfest",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-christfest/2027/"
+  },
+  "2028": {
+   "date": "2028-01-02",
+   "predigttext": "1. Joh 1,1–4",
+   "reihe": "IV",
+   "status": 200,
+   "title": "1. Sonntag nach dem Christfest",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-christfest/2028/"
+  },
+  "2029": {
+   "date": "2029-12-30",
+   "predigttext": "Joh 12,44–50",
+   "reihe": "VI",
+   "status": 200,
+   "title": "1. Sonntag nach dem Christfest",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-christfest/2029/"
+  }
+ },
+ "1-sonntag-nach-epiphanias": {
+  "": {
+   "date": "2027-01-10",
+   "predigttext": "Röm 12,1–8",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-epiphanias/"
+  },
+  "2027": {
+   "date": "2027-01-10",
+   "final": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-epiphanias/",
+   "predigttext": "Röm 12,1–8",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-epiphanias/2027/"
+  },
+  "2028": {
+   "date": "2028-01-09",
+   "predigttext": "Jes 42,1–9",
+   "reihe": "IV",
+   "status": 200,
+   "title": "1. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-epiphanias/2028/"
+  },
+  "2029": {
+   "date": "2029-01-07",
+   "predigttext": "Joh 1,29–34",
+   "reihe": "V",
+   "status": 200,
+   "title": "1. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-epiphanias/2029/"
+  },
+  "2030": {
+   "date": "2030-01-13",
+   "predigttext": "1. Kor 1,26–31",
+   "reihe": "VI",
+   "status": 200,
+   "title": "1. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-epiphanias/2030/"
+  }
+ },
+ "1-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-05-30",
+   "predigttext": "Jona 1,1–2,2(3–10)11 [+]",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-05-30",
+   "final": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-trinitatis/",
+   "predigttext": "Jona 1,1–2,2(3–10)11 [+]",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-06-18",
+   "predigttext": "Lk 16,19–31",
+   "reihe": "IV",
+   "status": 200,
+   "title": "1. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-06-03",
+   "predigttext": "1. Joh 4,(13–16a)16b–21",
+   "reihe": "V",
+   "status": 200,
+   "title": "1. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/1-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "10-sonntag-nach-trinitatis-israelsonntag-gedenktag-der-zerstoerung-jerusalems": {
+  "": {
+   "date": "2027-08-01",
+   "predigttext": "Jes 27,2-9",
+   "reihe": "III",
+   "status": 200,
+   "title": "10. Sonntag nach Trinitatis: Israelsonntag &#8222;Gedenktag der Zerstörung Jerusalems&#8220;",
+   "url": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-gedenktag-der-zerstoerung-jerusalems/"
+  },
+  "2027": {
+   "date": "2027-08-01",
+   "final": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-gedenktag-der-zerstoerung-jerusalems/",
+   "predigttext": "Jes 27,2-9",
+   "reihe": "III",
+   "status": 200,
+   "title": "10. Sonntag nach Trinitatis: Israelsonntag &#8222;Gedenktag der Zerstörung Jerusalems&#8220;",
+   "url": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-gedenktag-der-zerstoerung-jerusalems/2027/"
+  },
+  "2028": {
+   "date": "2028-08-20",
+   "predigttext": "Klgl 5,1-22",
+   "reihe": "IV",
+   "status": 200,
+   "title": "10. Sonntag nach Trinitatis: Israelsonntag &#8222;Gedenktag der Zerstörung Jerusalems&#8220;",
+   "url": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-gedenktag-der-zerstoerung-jerusalems/2028/"
+  },
+  "2029": {
+   "date": "2029-08-05",
+   "predigttext": "Röm 11,17-24",
+   "reihe": "V",
+   "status": 200,
+   "title": "10. Sonntag nach Trinitatis: Israelsonntag &#8222;Gedenktag der Zerstörung Jerusalems&#8220;",
+   "url": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-gedenktag-der-zerstoerung-jerusalems/2029/"
+  }
+ },
+ "10-sonntag-nach-trinitatis-israelsonntag-kirche-und-israel": {
+  "": {
+   "date": "2027-08-01",
+   "predigttext": "2. Mose 19,1–6",
+   "reihe": "III",
+   "status": 200,
+   "title": "10. Sonntag nach Trinitatis: Israelsonntag &#8222;Kirche und Israel&#8220;",
+   "url": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-kirche-und-israel/"
+  },
+  "2027": {
+   "date": "2027-08-01",
+   "final": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-kirche-und-israel/",
+   "predigttext": "2. Mose 19,1–6",
+   "reihe": "III",
+   "status": 200,
+   "title": "10. Sonntag nach Trinitatis: Israelsonntag &#8222;Kirche und Israel&#8220;",
+   "url": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-kirche-und-israel/2027/"
+  },
+  "2028": {
+   "date": "2028-08-20",
+   "predigttext": "Mt 5,17–20",
+   "reihe": "IV",
+   "status": 200,
+   "title": "10. Sonntag nach Trinitatis: Israelsonntag &#8222;Kirche und Israel&#8220;",
+   "url": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-kirche-und-israel/2028/"
+  },
+  "2029": {
+   "date": "2029-08-05",
+   "predigttext": "5. Mose 4,5–20",
+   "reihe": "V",
+   "status": 200,
+   "title": "10. Sonntag nach Trinitatis: Israelsonntag &#8222;Kirche und Israel&#8220;",
+   "url": "https://kirchenjahr-evangelisch.de/10-sonntag-nach-trinitatis-israelsonntag-kirche-und-israel/2029/"
+  }
+ },
+ "11-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-08-08",
+   "predigttext": "Eph 2,4–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "11. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/11-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-08-08",
+   "final": "https://kirchenjahr-evangelisch.de/11-sonntag-nach-trinitatis/",
+   "predigttext": "Eph 2,4–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "11. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/11-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-08-27",
+   "predigttext": "2. Sam 12,1–10.13–15a",
+   "reihe": "IV",
+   "status": 200,
+   "title": "11. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/11-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-08-12",
+   "predigttext": "Lk 7,36–50",
+   "reihe": "V",
+   "status": 200,
+   "title": "11. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/11-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "12-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-08-15",
+   "predigttext": "Mk 7,31–37",
+   "reihe": "III",
+   "status": 200,
+   "title": "12. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/12-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-08-15",
+   "final": "https://kirchenjahr-evangelisch.de/12-sonntag-nach-trinitatis/",
+   "predigttext": "Mk 7,31–37",
+   "reihe": "III",
+   "status": 200,
+   "title": "12. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/12-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-09-03",
+   "predigttext": "Apg 9,1–20",
+   "reihe": "IV",
+   "status": 200,
+   "title": "12. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/12-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-08-19",
+   "predigttext": "Jes 29,17–24",
+   "reihe": "V",
+   "status": 200,
+   "title": "12. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/12-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "13-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-08-22",
+   "predigttext": "1. Mose 4,1–16a",
+   "reihe": "III",
+   "status": 200,
+   "title": "13. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/13-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-08-22",
+   "final": "https://kirchenjahr-evangelisch.de/13-sonntag-nach-trinitatis/",
+   "predigttext": "1. Mose 4,1–16a",
+   "reihe": "III",
+   "status": 200,
+   "title": "13. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/13-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-09-10",
+   "predigttext": "Lk 10,25–37",
+   "reihe": "IV",
+   "status": 200,
+   "title": "13. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/13-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-08-26",
+   "predigttext": "1. Joh 4,7–12",
+   "reihe": "V",
+   "status": 200,
+   "title": "13. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/13-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "14-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-08-29",
+   "predigttext": "1. Thess 5,14–24",
+   "reihe": "III",
+   "status": 200,
+   "title": "14. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/14-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-08-29",
+   "final": "https://kirchenjahr-evangelisch.de/14-sonntag-nach-trinitatis/",
+   "predigttext": "1. Thess 5,14–24",
+   "reihe": "III",
+   "status": 200,
+   "title": "14. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/14-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-09-17",
+   "predigttext": "Jes 12,1–6",
+   "reihe": "IV",
+   "status": 200,
+   "title": "14. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/14-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-09-02",
+   "predigttext": "Lk 17,11–19",
+   "reihe": "V",
+   "status": 200,
+   "title": "14. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/14-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "15-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-09-05",
+   "predigttext": "Lk 17,5–6",
+   "reihe": "III",
+   "status": 200,
+   "title": "15. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/15-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-09-05",
+   "final": "https://kirchenjahr-evangelisch.de/15-sonntag-nach-trinitatis/",
+   "predigttext": "Lk 17,5–6",
+   "reihe": "III",
+   "status": 200,
+   "title": "15. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/15-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-09-24",
+   "predigttext": "Gal 5,25–6,10",
+   "reihe": "IV",
+   "status": 200,
+   "title": "15. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/15-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-09-09",
+   "predigttext": "1. Mose 15,1–6",
+   "reihe": "V",
+   "status": 200,
+   "title": "15. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/15-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "16-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-09-12",
+   "predigttext": "Klgl 3,22–26.31–32",
+   "reihe": "III",
+   "status": 200,
+   "title": "16. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/16-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-09-12",
+   "final": "https://kirchenjahr-evangelisch.de/16-sonntag-nach-trinitatis/",
+   "predigttext": "Klgl 3,22–26.31–32",
+   "reihe": "III",
+   "status": 200,
+   "title": "16. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/16-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-10-01",
+   "predigttext": "Lk 7,11–17",
+   "reihe": "IV",
+   "status": 200,
+   "title": "16. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/16-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-09-16",
+   "predigttext": "Hebr 10,35–36(37–38)39",
+   "reihe": "V",
+   "status": 200,
+   "title": "16. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/16-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "17-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-09-19",
+   "predigttext": "Röm 10,9–17(18)",
+   "reihe": "III",
+   "status": 200,
+   "title": "17. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/17-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-09-19",
+   "final": "https://kirchenjahr-evangelisch.de/17-sonntag-nach-trinitatis/",
+   "predigttext": "Röm 10,9–17(18)",
+   "reihe": "III",
+   "status": 200,
+   "title": "17. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/17-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-10-08",
+   "predigttext": "Jes 49,1–6",
+   "reihe": "IV",
+   "status": 200,
+   "title": "17. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/17-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-09-23",
+   "predigttext": "Mk 9,17–27",
+   "reihe": "V",
+   "status": 200,
+   "title": "17. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/17-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "18-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-09-26",
+   "predigttext": "Mk 10,17–27",
+   "reihe": "III",
+   "status": 200,
+   "title": "18. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/18-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-09-26",
+   "final": "https://kirchenjahr-evangelisch.de/18-sonntag-nach-trinitatis/",
+   "predigttext": "Mk 10,17–27",
+   "reihe": "III",
+   "status": 200,
+   "title": "18. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/18-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-10-15",
+   "predigttext": "Eph 5,15–20",
+   "reihe": "IV",
+   "status": 200,
+   "title": "18. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/18-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-09-30",
+   "predigttext": "2. Mose 20,1–17",
+   "reihe": "V",
+   "status": 200,
+   "title": "18. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/18-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "19-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-10-03",
+   "predigttext": "Jes 38,9–20",
+   "reihe": "III",
+   "status": 200,
+   "title": "19. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/19-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-10-03",
+   "final": "https://kirchenjahr-evangelisch.de/19-sonntag-nach-trinitatis/",
+   "predigttext": "Jes 38,9–20",
+   "reihe": "III",
+   "status": 200,
+   "title": "19. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/19-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-10-22",
+   "predigttext": "Mk 2,1–12",
+   "reihe": "IV",
+   "status": 200,
+   "title": "19. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/19-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-10-07",
+   "predigttext": "Jak 5,13–16",
+   "reihe": "V",
+   "status": 200,
+   "title": "19. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/19-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "2-advent": {
+  "": {
+   "date": "2026-12-06",
+   "predigttext": "Jak 5,7–8(9–11)",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/2-advent/"
+  },
+  "2027": {
+   "date": "2027-12-05",
+   "predigttext": "Jes 63,15–64,3",
+   "reihe": "IV",
+   "status": 200,
+   "title": "2. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/2-advent/2027/"
+  },
+  "2028": {
+   "date": "2028-12-10",
+   "predigttext": "Hld 2,8–13",
+   "reihe": "V",
+   "status": 200,
+   "title": "2. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/2-advent/2028/"
+  },
+  "2029": {
+   "date": "2029-12-09",
+   "predigttext": "Offb 3,7–13",
+   "reihe": "VI",
+   "status": 200,
+   "title": "2. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/2-advent/2029/"
+  }
+ },
+ "2-sonntag-nach-christfest": {
+  "": {
+   "date": "2027-01-03",
+   "predigttext": "Lk 2,41–52",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag nach dem Christfest",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-christfest/"
+  },
+  "2027": {
+   "date": "2027-01-03",
+   "final": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-christfest/",
+   "predigttext": "Lk 2,41–52",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag nach dem Christfest",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-christfest/2027/"
+  },
+  "2028": {
+   "date": "2027-01-03",
+   "final": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-christfest/",
+   "predigttext": "Lk 2,41–52",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag nach dem Christfest",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-christfest/2028/"
+  },
+  "2029": {
+   "date": "2027-01-03",
+   "final": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-christfest/",
+   "predigttext": "Lk 2,41–52",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag nach dem Christfest",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-christfest/2029/"
+  }
+ },
+ "2-sonntag-nach-epiphanias": {
+  "": {
+   "date": "2027-01-17",
+   "predigttext": "Joh 2,1–11",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-epiphanias/"
+  },
+  "2027": {
+   "date": "2027-01-17",
+   "final": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-epiphanias/",
+   "predigttext": "Joh 2,1–11",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-epiphanias/2027/"
+  },
+  "2028": {
+   "date": "2028-01-16",
+   "predigttext": "1. Kor 2,1–10",
+   "reihe": "IV",
+   "status": 200,
+   "title": "2. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-epiphanias/2028/"
+  },
+  "2029": {
+   "date": "2029-01-14",
+   "predigttext": "2. Mose 33,18–23",
+   "reihe": "V",
+   "status": 200,
+   "title": "2. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-epiphanias/2029/"
+  },
+  "2030": {
+   "date": "2030-01-20",
+   "predigttext": "Hebr 12,12–18(19–21)22–25a",
+   "reihe": "VI",
+   "status": 200,
+   "title": "2. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-epiphanias/2030/"
+  }
+ },
+ "2-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-06-06",
+   "predigttext": "1. Kor 14,1–12(23–25)",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-06-06",
+   "final": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-trinitatis/",
+   "predigttext": "1. Kor 14,1–12(23–25)",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-06-25",
+   "predigttext": "Jona 3,1–10 [+]",
+   "reihe": "IV",
+   "status": 200,
+   "title": "2. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-06-10",
+   "predigttext": "Lk 14,(15)16–24",
+   "reihe": "V",
+   "status": 200,
+   "title": "2. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/2-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "20-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-10-10",
+   "predigttext": "Pred 12,1–7",
+   "reihe": "III",
+   "status": 200,
+   "title": "20. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/20-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-10-10",
+   "final": "https://kirchenjahr-evangelisch.de/20-sonntag-nach-trinitatis/",
+   "predigttext": "Pred 12,1–7",
+   "reihe": "III",
+   "status": 200,
+   "title": "20. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/20-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-10-29",
+   "predigttext": "Hld 8,6b–7",
+   "reihe": "IV",
+   "status": 200,
+   "title": "20. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/20-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-10-14",
+   "predigttext": "Mk 10,2–9(10–12)13–16",
+   "reihe": "V",
+   "status": 200,
+   "title": "20. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/20-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "21-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-10-17",
+   "predigttext": "Mt 10,34–39",
+   "reihe": "III",
+   "status": 200,
+   "title": "21. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/21-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-10-17",
+   "final": "https://kirchenjahr-evangelisch.de/21-sonntag-nach-trinitatis/",
+   "predigttext": "Mt 10,34–39",
+   "reihe": "III",
+   "status": 200,
+   "title": "21. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/21-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-11-05",
+   "predigttext": "Joh 15,9–12(13–17)",
+   "reihe": "IV",
+   "status": 200,
+   "title": "21. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/21-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-10-21",
+   "predigttext": "1. Mose 13,1–12(13–18)",
+   "reihe": "V",
+   "status": 200,
+   "title": "21. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/21-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "22-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-10-24",
+   "predigttext": "Jes 44,21–23",
+   "reihe": "III",
+   "status": 200,
+   "title": "22. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/22-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-10-24",
+   "final": "https://kirchenjahr-evangelisch.de/22-sonntag-nach-trinitatis/",
+   "predigttext": "Jes 44,21–23",
+   "reihe": "III",
+   "status": 200,
+   "title": "22. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/22-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2027-10-24",
+   "final": "https://kirchenjahr-evangelisch.de/22-sonntag-nach-trinitatis/",
+   "predigttext": "Jes 44,21–23",
+   "reihe": "III",
+   "status": 200,
+   "title": "22. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/22-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-10-28",
+   "predigttext": "1. Joh 2,12–14",
+   "reihe": "V",
+   "status": 200,
+   "title": "22. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/22-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "23-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-10-31",
+   "predigttext": "Phil 3,17–21",
+   "reihe": "III",
+   "status": 200,
+   "title": "23. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/23-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-10-31",
+   "final": "https://kirchenjahr-evangelisch.de/23-sonntag-nach-trinitatis/",
+   "predigttext": "Phil 3,17–21",
+   "reihe": "III",
+   "status": 200,
+   "title": "23. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/23-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2027-10-31",
+   "final": "https://kirchenjahr-evangelisch.de/23-sonntag-nach-trinitatis/",
+   "predigttext": "Phil 3,17–21",
+   "reihe": "III",
+   "status": 200,
+   "title": "23. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/23-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-11-04",
+   "predigttext": "Mt 5,33–37",
+   "reihe": "V",
+   "status": 200,
+   "title": "23. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/23-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "24-sonntag-nach-trinitatis": {
+  "": {
+   "status": 404,
+   "url": "https://kirchenjahr-evangelisch.de/24-sonntag-nach-trinitatis/"
+  }
+ },
+ "3-advent": {
+  "": {
+   "date": "2026-12-13",
+   "predigttext": "Lk 1,67–79",
+   "reihe": "III",
+   "status": 200,
+   "title": "3. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/3-advent/"
+  },
+  "2027": {
+   "date": "2027-12-12",
+   "predigttext": "1. Kor 4,1–5",
+   "reihe": "IV",
+   "status": 200,
+   "title": "3. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/3-advent/2027/"
+  },
+  "2028": {
+   "date": "2028-12-17",
+   "predigttext": "Jes 40,1–11",
+   "reihe": "V",
+   "status": 200,
+   "title": "3. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/3-advent/2028/"
+  },
+  "2029": {
+   "date": "2029-12-16",
+   "predigttext": "Mt 11,2–10",
+   "reihe": "VI",
+   "status": 200,
+   "title": "3. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/3-advent/2029/"
+  }
+ },
+ "3-sonntag-nach-epiphanias": {
+  "": {
+   "date": "2027-01-24",
+   "predigttext": "Rut 1,1–19a",
+   "reihe": "III",
+   "status": 200,
+   "title": "3. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-epiphanias/"
+  },
+  "2027": {
+   "date": "2027-01-24",
+   "final": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-epiphanias/",
+   "predigttext": "Rut 1,1–19a",
+   "reihe": "III",
+   "status": 200,
+   "title": "3. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-epiphanias/2027/"
+  },
+  "2028": {
+   "date": "2028-01-23",
+   "predigttext": "Mt 8,5–13",
+   "reihe": "IV",
+   "status": 200,
+   "title": "3. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-epiphanias/2028/"
+  },
+  "2029": {
+   "date": "2029-01-21",
+   "predigttext": "Röm 1,13–17",
+   "reihe": "V",
+   "status": 200,
+   "title": "3. Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-epiphanias/2029/"
+  },
+  "2030": {
+   "final": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-epiphanias/",
+   "status": 200,
+   "title": "",
+   "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-epiphanias/2030/"
+  }
+ },
+ "3-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-06-13",
+   "predigttext": "Lk 15,1–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "3. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-06-13",
+   "final": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-trinitatis/",
+   "predigttext": "Lk 15,1–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "3. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-07-02",
+   "predigttext": "Hes 18,1–4.21–24.30–32",
+   "reihe": "IV",
+   "status": 200,
+   "title": "3. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-06-17",
+   "predigttext": "Jona (3,10)4,1–11 [+]",
+   "reihe": "V",
+   "status": 200,
+   "title": "3. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/3-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "4-advent": {
+  "": {
+   "date": "2026-12-20",
+   "predigttext": "1. Mose 18,1–2.9–15",
+   "reihe": "III",
+   "status": 200,
+   "title": "4. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/4-advent/"
+  },
+  "2027": {
+   "date": "2027-12-19",
+   "predigttext": "Lk 1,26–38(39–56)",
+   "reihe": "IV",
+   "status": 200,
+   "title": "4. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/4-advent/2027/"
+  },
+  "2028": {
+   "date": "2028-12-24",
+   "predigttext": "Phil 4,4–7",
+   "reihe": "V",
+   "status": 200,
+   "title": "4. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/4-advent/2028/"
+  },
+  "2029": {
+   "date": "2029-12-23",
+   "predigttext": "Jes 62,1–5",
+   "reihe": "VI",
+   "status": 200,
+   "title": "4. Sonntag im Advent",
+   "url": "https://kirchenjahr-evangelisch.de/4-advent/2029/"
+  }
+ },
+ "4-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-06-20",
+   "predigttext": "1. Mose 50,15–21",
+   "reihe": "III",
+   "status": 200,
+   "title": "4. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/4-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-06-20",
+   "final": "https://kirchenjahr-evangelisch.de/4-sonntag-nach-trinitatis/",
+   "predigttext": "1. Mose 50,15–21",
+   "reihe": "III",
+   "status": 200,
+   "title": "4. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/4-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-07-09",
+   "predigttext": "Joh 8,3–11",
+   "reihe": "IV",
+   "status": 200,
+   "title": "4. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/4-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-06-24",
+   "predigttext": "1. Petr 3,8–17",
+   "reihe": "V",
+   "status": 200,
+   "title": "4. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/4-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "4-sonntag-vor-der-passionszeit": {
+  "": {
+   "date": "2025-02-09",
+   "predigttext": "Mk 4,35–41",
+   "reihe": "I",
+   "status": 200,
+   "title": "4. Sonntag vor der Passionszeit",
+   "url": "https://kirchenjahr-evangelisch.de/4-sonntag-vor-der-passionszeit/"
+  },
+  "2027": {
+   "date": "2025-02-09",
+   "final": "https://kirchenjahr-evangelisch.de/4-sonntag-vor-der-passionszeit/",
+   "predigttext": "Mk 4,35–41",
+   "reihe": "I",
+   "status": 200,
+   "title": "4. Sonntag vor der Passionszeit",
+   "url": "https://kirchenjahr-evangelisch.de/4-sonntag-vor-der-passionszeit/2027/"
+  },
+  "2028": {
+   "date": "2028-02-06",
+   "predigttext": "Mt 14,22–33",
+   "reihe": "IV",
+   "status": 200,
+   "title": "4. Sonntag vor der Passionszeit",
+   "url": "https://kirchenjahr-evangelisch.de/4-sonntag-vor-der-passionszeit/2028/"
+  },
+  "2029": {
+   "date": "2025-02-09",
+   "final": "https://kirchenjahr-evangelisch.de/4-sonntag-vor-der-passionszeit/",
+   "predigttext": "Mk 4,35–41",
+   "reihe": "I",
+   "status": 200,
+   "title": "4. Sonntag vor der Passionszeit",
+   "url": "https://kirchenjahr-evangelisch.de/4-sonntag-vor-der-passionszeit/2029/"
+  },
+  "2030": {
+   "date": "2030-02-10",
+   "predigttext": "1. Mose 8,1–12",
+   "reihe": "VI",
+   "status": 200,
+   "title": "4. Sonntag vor der Passionszeit",
+   "url": "https://kirchenjahr-evangelisch.de/4-sonntag-vor-der-passionszeit/2030/"
+  }
+ },
+ "5-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-06-27",
+   "predigttext": "1. Kor 1,18–25",
+   "reihe": "III",
+   "status": 200,
+   "title": "5. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/5-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-06-27",
+   "final": "https://kirchenjahr-evangelisch.de/5-sonntag-nach-trinitatis/",
+   "predigttext": "1. Kor 1,18–25",
+   "reihe": "III",
+   "status": 200,
+   "title": "5. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/5-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-07-16",
+   "predigttext": "1. Mose 12,1–4a",
+   "reihe": "IV",
+   "status": 200,
+   "title": "5. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/5-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-07-01",
+   "predigttext": "Joh 1,35–51",
+   "reihe": "V",
+   "status": 200,
+   "title": "5. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/5-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "5-sonntag-vor-der-passionszeit": {
+  "": {
+   "status": 404,
+   "url": "https://kirchenjahr-evangelisch.de/5-sonntag-vor-der-passionszeit/"
+  }
+ },
+ "6-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-07-04",
+   "predigttext": "Mt 28,16–20",
+   "reihe": "III",
+   "status": 200,
+   "title": "6. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/6-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-07-04",
+   "final": "https://kirchenjahr-evangelisch.de/6-sonntag-nach-trinitatis/",
+   "predigttext": "Mt 28,16–20",
+   "reihe": "III",
+   "status": 200,
+   "title": "6. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/6-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-07-23",
+   "predigttext": "Röm 6,3–8(9–11)",
+   "reihe": "IV",
+   "status": 200,
+   "title": "6. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/6-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-07-08",
+   "predigttext": "Jes 43,1–7",
+   "reihe": "V",
+   "status": 200,
+   "title": "6. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/6-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "7-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-07-11",
+   "predigttext": "1. Kön 17,1–16",
+   "reihe": "III",
+   "status": 200,
+   "title": "7. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/7-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-07-11",
+   "final": "https://kirchenjahr-evangelisch.de/7-sonntag-nach-trinitatis/",
+   "predigttext": "1. Kön 17,1–16",
+   "reihe": "III",
+   "status": 200,
+   "title": "7. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/7-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-07-30",
+   "predigttext": "Joh 6,1–15",
+   "reihe": "IV",
+   "status": 200,
+   "title": "7. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/7-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-07-15",
+   "predigttext": "Apg 2,41–47",
+   "reihe": "V",
+   "status": 200,
+   "title": "7. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/7-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "8-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-07-18",
+   "predigttext": "1. Kor 6,9–14(15–18)19–20",
+   "reihe": "III",
+   "status": 200,
+   "title": "8. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/8-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-07-18",
+   "final": "https://kirchenjahr-evangelisch.de/8-sonntag-nach-trinitatis/",
+   "predigttext": "1. Kor 6,9–14(15–18)19–20",
+   "reihe": "III",
+   "status": 200,
+   "title": "8. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/8-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-08-06",
+   "predigttext": "Mk 12,41–44",
+   "reihe": "IV",
+   "status": 200,
+   "title": "8. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/8-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-07-22",
+   "predigttext": "Mt 5,13–16",
+   "reihe": "V",
+   "status": 200,
+   "title": "8. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/8-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "9-sonntag-nach-trinitatis": {
+  "": {
+   "date": "2027-07-25",
+   "predigttext": "Mt 7,24–27",
+   "reihe": "III",
+   "status": 200,
+   "title": "9. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/9-sonntag-nach-trinitatis/"
+  },
+  "2027": {
+   "date": "2027-07-25",
+   "final": "https://kirchenjahr-evangelisch.de/9-sonntag-nach-trinitatis/",
+   "predigttext": "Mt 7,24–27",
+   "reihe": "III",
+   "status": 200,
+   "title": "9. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/9-sonntag-nach-trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-08-13",
+   "predigttext": "Mt 25,14–30",
+   "reihe": "IV",
+   "status": 200,
+   "title": "9. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/9-sonntag-nach-trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-07-29",
+   "predigttext": "1. Kön 3,5–15(16–28)",
+   "reihe": "V",
+   "status": 200,
+   "title": "9. Sonntag nach Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/9-sonntag-nach-trinitatis/2029/"
+  }
+ },
+ "altjahrsabend": {
+  "": {
+   "date": "2026-12-31",
+   "predigttext": "2. Mose 13,20–22",
+   "reihe": "III",
+   "status": 200,
+   "title": "Altjahrsabend",
+   "url": "https://kirchenjahr-evangelisch.de/altjahrsabend/"
+  },
+  "2027": {
+   "date": "2027-12-31",
+   "predigttext": "Mt 13,24–30",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Altjahrsabend",
+   "url": "https://kirchenjahr-evangelisch.de/altjahrsabend/2027/"
+  },
+  "2028": {
+   "date": "2028-12-31",
+   "predigttext": "Röm 8,31b–39",
+   "reihe": "V",
+   "status": 200,
+   "title": "Altjahrsabend",
+   "url": "https://kirchenjahr-evangelisch.de/altjahrsabend/2028/"
+  },
+  "2029": {
+   "date": "2029-12-31",
+   "predigttext": "Pred 3,1–15",
+   "reihe": "VI",
+   "status": 200,
+   "title": "Altjahrsabend",
+   "url": "https://kirchenjahr-evangelisch.de/altjahrsabend/2029/"
+  }
+ },
+ "aschermittwoch": {
+  "": {
+   "date": "2027-02-10",
+   "predigttext": "Ps 51,1–14(15–21)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Aschermittwoch",
+   "url": "https://kirchenjahr-evangelisch.de/aschermittwoch/"
+  },
+  "2027": {
+   "date": "2027-02-10",
+   "final": "https://kirchenjahr-evangelisch.de/aschermittwoch/",
+   "predigttext": "Ps 51,1–14(15–21)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Aschermittwoch",
+   "url": "https://kirchenjahr-evangelisch.de/aschermittwoch/2027/"
+  },
+  "2028": {
+   "date": "2028-03-01",
+   "predigttext": "2. Mose 32,1–6.15–20",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Aschermittwoch",
+   "url": "https://kirchenjahr-evangelisch.de/aschermittwoch/2028/"
+  },
+  "2029": {
+   "date": "2029-02-14",
+   "predigttext": "Mt 6,16–21",
+   "reihe": "V",
+   "status": 200,
+   "title": "Aschermittwoch",
+   "url": "https://kirchenjahr-evangelisch.de/aschermittwoch/2029/"
+  }
+ },
+ "buss-und-bettag": {
+  "": {
+   "date": "2027-11-17",
+   "predigttext": "Mt 7,12–20",
+   "reihe": "III",
+   "status": 200,
+   "title": "Buß- und Bettag",
+   "url": "https://kirchenjahr-evangelisch.de/buss-und-bettag/"
+  },
+  "2027": {
+   "date": "2027-11-17",
+   "final": "https://kirchenjahr-evangelisch.de/buss-und-bettag/",
+   "predigttext": "Mt 7,12–20",
+   "reihe": "III",
+   "status": 200,
+   "title": "Buß- und Bettag",
+   "url": "https://kirchenjahr-evangelisch.de/buss-und-bettag/2027/"
+  },
+  "2028": {
+   "date": "2028-11-22",
+   "predigttext": "Offb 3,1–6",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Buß- und Bettag",
+   "url": "https://kirchenjahr-evangelisch.de/buss-und-bettag/2028/"
+  },
+  "2029": {
+   "date": "2029-11-21",
+   "predigttext": "Hes 22,23–31",
+   "reihe": "V",
+   "status": 200,
+   "title": "Buß- und Bettag",
+   "url": "https://kirchenjahr-evangelisch.de/buss-und-bettag/2029/"
+  }
+ },
+ "christfest-i": {
+  "": {
+   "date": "2026-12-25",
+   "predigttext": "Jes 52,7–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Christfest I",
+   "url": "https://kirchenjahr-evangelisch.de/christfest-i/"
+  },
+  "2027": {
+   "date": "2027-12-25",
+   "predigttext": "1. Joh 3,1–2(3–5)",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Christfest I",
+   "url": "https://kirchenjahr-evangelisch.de/christfest-i/2027/"
+  },
+  "2028": {
+   "date": "2028-12-25",
+   "predigttext": "Kol 2,3(4–5)6–10",
+   "reihe": "V",
+   "status": 200,
+   "title": "Christfest I",
+   "url": "https://kirchenjahr-evangelisch.de/christfest-i/2028/"
+  },
+  "2029": {
+   "date": "2029-12-25",
+   "predigttext": "Ex 2,1–10",
+   "reihe": "VI",
+   "status": 200,
+   "title": "Christfest I",
+   "url": "https://kirchenjahr-evangelisch.de/christfest-i/2029/"
+  }
+ },
+ "christfest-ii": {
+  "": {
+   "date": "2026-12-26",
+   "predigttext": "Hebr 1,1–4(5–14)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Christfest II",
+   "url": "https://kirchenjahr-evangelisch.de/christfest-ii/"
+  },
+  "2027": {
+   "date": "2027-12-26",
+   "predigttext": "Jes 7,10–14",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Christfest II",
+   "url": "https://kirchenjahr-evangelisch.de/christfest-ii/2027/"
+  },
+  "2028": {
+   "date": "2028-12-26",
+   "predigttext": "Mt 1,1–17",
+   "reihe": "V",
+   "status": 200,
+   "title": "Christfest II",
+   "url": "https://kirchenjahr-evangelisch.de/christfest-ii/2028/"
+  },
+  "2029": {
+   "date": "2029-12-26",
+   "predigttext": "2. Kor 8,7–9",
+   "reihe": "VI",
+   "status": 200,
+   "title": "Christfest II",
+   "url": "https://kirchenjahr-evangelisch.de/christfest-ii/2029/"
+  }
+ },
+ "christi-himmelfahrt": {
+  "": {
+   "date": "2027-05-06",
+   "predigttext": "Eph 1,(15–20a)20b–23",
+   "reihe": "III",
+   "status": 200,
+   "title": "Christi Himmelfahrt",
+   "url": "https://kirchenjahr-evangelisch.de/christi-himmelfahrt/"
+  },
+  "2027": {
+   "date": "2027-05-06",
+   "final": "https://kirchenjahr-evangelisch.de/christi-himmelfahrt/",
+   "predigttext": "Eph 1,(15–20a)20b–23",
+   "reihe": "III",
+   "status": 200,
+   "title": "Christi Himmelfahrt",
+   "url": "https://kirchenjahr-evangelisch.de/christi-himmelfahrt/2027/"
+  },
+  "2028": {
+   "date": "2028-05-25",
+   "predigttext": "Dan 7,1–3(4–8)9–14",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Christi Himmelfahrt",
+   "url": "https://kirchenjahr-evangelisch.de/christi-himmelfahrt/2028/"
+  },
+  "2029": {
+   "date": "2029-05-10",
+   "predigttext": "Lk 24,(44–49)50–53",
+   "reihe": "V",
+   "status": 200,
+   "title": "Christi Himmelfahrt",
+   "url": "https://kirchenjahr-evangelisch.de/christi-himmelfahrt/2029/"
+  }
+ },
+ "christnacht": {
+  "": {
+   "date": "2026-12-24",
+   "predigttext": "Mt 1,18–25",
+   "reihe": "III",
+   "status": 200,
+   "title": "Christnacht",
+   "url": "https://kirchenjahr-evangelisch.de/christnacht/"
+  },
+  "2027": {
+   "date": "2027-12-24",
+   "predigttext": "Tit 2,11–14",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Christnacht",
+   "url": "https://kirchenjahr-evangelisch.de/christnacht/2027/"
+  },
+  "2028": {
+   "date": "2028-12-24",
+   "predigttext": "Hes 34,23–31",
+   "reihe": "V",
+   "status": 200,
+   "title": "Christnacht",
+   "url": "https://kirchenjahr-evangelisch.de/christnacht/2028/"
+  },
+  "2029": {
+   "date": "2029-12-24",
+   "predigttext": "Lk 2,1–20",
+   "reihe": "VI",
+   "status": 200,
+   "title": "Christnacht",
+   "url": "https://kirchenjahr-evangelisch.de/christnacht/2029/"
+  }
+ },
+ "christvesper": {
+  "": {
+   "date": "2026-12-24",
+   "predigttext": "Jes 11,1–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Christvesper",
+   "url": "https://kirchenjahr-evangelisch.de/christvesper/"
+  },
+  "2027": {
+   "date": "2027-12-24",
+   "predigttext": "Mi 5,1–4a",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Christvesper",
+   "url": "https://kirchenjahr-evangelisch.de/christvesper/2027/"
+  },
+  "2028": {
+   "date": "2028-12-24",
+   "predigttext": "Lk 2,1–20",
+   "reihe": "V",
+   "status": 200,
+   "title": "Christvesper",
+   "url": "https://kirchenjahr-evangelisch.de/christvesper/2028/"
+  },
+  "2029": {
+   "date": "2029-12-24",
+   "predigttext": "Gal 4,4–7",
+   "reihe": "VI",
+   "status": 200,
+   "title": "Christvesper",
+   "url": "https://kirchenjahr-evangelisch.de/christvesper/2029/"
+  }
+ },
+ "drittletzter-sonntag-des-kirchenjahres": {
+  "": {
+   "date": "2027-11-07",
+   "predigttext": "Ps 85",
+   "reihe": "III",
+   "status": 200,
+   "title": "Drittletzter Sonntag des Kirchenjahres",
+   "url": "https://kirchenjahr-evangelisch.de/drittletzter-sonntag-des-kirchenjahres/"
+  },
+  "2027": {
+   "date": "2027-11-07",
+   "final": "https://kirchenjahr-evangelisch.de/drittletzter-sonntag-des-kirchenjahres/",
+   "predigttext": "Ps 85",
+   "reihe": "III",
+   "status": 200,
+   "title": "Drittletzter Sonntag des Kirchenjahres",
+   "url": "https://kirchenjahr-evangelisch.de/drittletzter-sonntag-des-kirchenjahres/2027/"
+  },
+  "2028": {
+   "date": "2028-11-12",
+   "predigttext": "Lk 17,20–24(25–30)",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Drittletzter Sonntag des Kirchenjahres",
+   "url": "https://kirchenjahr-evangelisch.de/drittletzter-sonntag-des-kirchenjahres/2028/"
+  },
+  "2029": {
+   "date": "2029-11-11",
+   "predigttext": "Röm 8,18–25",
+   "reihe": "V",
+   "status": 200,
+   "title": "Drittletzter Sonntag des Kirchenjahres",
+   "url": "https://kirchenjahr-evangelisch.de/drittletzter-sonntag-des-kirchenjahres/2029/"
+  }
+ },
+ "epiphanias": {
+  "": {
+   "date": "2027-01-06",
+   "predigttext": "Jes 60,1–6",
+   "reihe": "III",
+   "status": 200,
+   "title": "Fest der Erscheinung des Herrn – Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/epiphanias/"
+  },
+  "2027": {
+   "date": "2027-01-06",
+   "final": "https://kirchenjahr-evangelisch.de/epiphanias/",
+   "predigttext": "Jes 60,1–6",
+   "reihe": "III",
+   "status": 200,
+   "title": "Fest der Erscheinung des Herrn – Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/epiphanias/2027/"
+  },
+  "2028": {
+   "date": "2028-01-06",
+   "predigttext": "Joh 1,15–18",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Fest der Erscheinung des Herrn – Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/epiphanias/2028/"
+  },
+  "2029": {
+   "date": "2029-01-06",
+   "predigttext": "2. Kor 4,3–6",
+   "reihe": "V",
+   "status": 200,
+   "title": "Fest der Erscheinung des Herrn – Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/epiphanias/2029/"
+  }
+ },
+ "erntedank": {
+  "": {
+   "date": "2027-10-03",
+   "predigttext": "2. Kor 9,6–15",
+   "reihe": "III",
+   "status": 200,
+   "title": "Erntedankfest",
+   "url": "https://kirchenjahr-evangelisch.de/erntedank/"
+  },
+  "2027": {
+   "date": "2027-10-03",
+   "final": "https://kirchenjahr-evangelisch.de/erntedank/",
+   "predigttext": "2. Kor 9,6–15",
+   "reihe": "III",
+   "status": 200,
+   "title": "Erntedankfest",
+   "url": "https://kirchenjahr-evangelisch.de/erntedank/2027/"
+  },
+  "2028": {
+   "date": "2028-10-01",
+   "predigttext": "5. Mose 8,7–18",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Erntedankfest",
+   "url": "https://kirchenjahr-evangelisch.de/erntedank/2028/"
+  },
+  "2029": {
+   "date": "2029-10-07",
+   "predigttext": "Lk 12,(13–14)15–21",
+   "reihe": "V",
+   "status": 200,
+   "title": "Erntedankfest",
+   "url": "https://kirchenjahr-evangelisch.de/erntedank/2029/"
+  }
+ },
+ "estomihi": {
+  "": {
+   "date": "2027-02-07",
+   "predigttext": "Jes 58,1–9a",
+   "reihe": "III",
+   "status": 200,
+   "title": "Sonntag vor der Passionszeit – Estomihi",
+   "url": "https://kirchenjahr-evangelisch.de/estomihi/"
+  },
+  "2027": {
+   "date": "2027-02-07",
+   "final": "https://kirchenjahr-evangelisch.de/estomihi/",
+   "predigttext": "Jes 58,1–9a",
+   "reihe": "III",
+   "status": 200,
+   "title": "Sonntag vor der Passionszeit – Estomihi",
+   "url": "https://kirchenjahr-evangelisch.de/estomihi/2027/"
+  },
+  "2028": {
+   "date": "2028-02-27",
+   "predigttext": "Mk 8,31–38",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Sonntag vor der Passionszeit – Estomihi",
+   "url": "https://kirchenjahr-evangelisch.de/estomihi/2028/"
+  },
+  "2029": {
+   "date": "2029-02-11",
+   "predigttext": "1. Kor 13,1–13",
+   "reihe": "V",
+   "status": 200,
+   "title": "Sonntag vor der Passionszeit – Estomihi",
+   "url": "https://kirchenjahr-evangelisch.de/estomihi/2029/"
+  }
+ },
+ "ewigkeitssonntag": {
+  "": {
+   "date": "2027-11-21",
+   "predigttext": "Jes 65,17–19(20–22)23–25",
+   "reihe": "III",
+   "status": 200,
+   "title": "Letzter Sonntag des Kirchenjahres – Ewigkeitssonntag",
+   "url": "https://kirchenjahr-evangelisch.de/ewigkeitssonntag/"
+  },
+  "2027": {
+   "date": "2027-11-21",
+   "final": "https://kirchenjahr-evangelisch.de/ewigkeitssonntag/",
+   "predigttext": "Jes 65,17–19(20–22)23–25",
+   "reihe": "III",
+   "status": 200,
+   "title": "Letzter Sonntag des Kirchenjahres – Ewigkeitssonntag",
+   "url": "https://kirchenjahr-evangelisch.de/ewigkeitssonntag/2027/"
+  },
+  "2028": {
+   "date": "2028-11-26",
+   "predigttext": "Mk 13,28–37",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Letzter Sonntag des Kirchenjahres – Ewigkeitssonntag",
+   "url": "https://kirchenjahr-evangelisch.de/ewigkeitssonntag/2028/"
+  },
+  "2029": {
+   "date": "2029-11-25",
+   "predigttext": "2. Petr 3,(3–7)8–13",
+   "reihe": "V",
+   "status": 200,
+   "title": "Letzter Sonntag des Kirchenjahres – Ewigkeitssonntag",
+   "url": "https://kirchenjahr-evangelisch.de/ewigkeitssonntag/2029/"
+  }
+ },
+ "exaudi": {
+  "": {
+   "date": "2027-05-09",
+   "predigttext": "Joh 7,37–39",
+   "reihe": "III",
+   "status": 200,
+   "title": "6. Sonntag nach Ostern – Exaudi",
+   "url": "https://kirchenjahr-evangelisch.de/exaudi/"
+  },
+  "2027": {
+   "date": "2027-05-09",
+   "final": "https://kirchenjahr-evangelisch.de/exaudi/",
+   "predigttext": "Joh 7,37–39",
+   "reihe": "III",
+   "status": 200,
+   "title": "6. Sonntag nach Ostern – Exaudi",
+   "url": "https://kirchenjahr-evangelisch.de/exaudi/2027/"
+  },
+  "2028": {
+   "date": "2028-05-28",
+   "predigttext": "Röm 8,26–30",
+   "reihe": "IV",
+   "status": 200,
+   "title": "6. Sonntag nach Ostern – Exaudi",
+   "url": "https://kirchenjahr-evangelisch.de/exaudi/2028/"
+  },
+  "2029": {
+   "date": "2029-05-13",
+   "predigttext": "1. Sam 3,1–10",
+   "reihe": "V",
+   "status": 200,
+   "title": "6. Sonntag nach Ostern – Exaudi",
+   "url": "https://kirchenjahr-evangelisch.de/exaudi/2029/"
+  }
+ },
+ "gedenktag-der-heiligen": {
+  "": {
+   "date": "2027-11-01",
+   "predigttext": "Mt 5,1–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Gedenktag der Heiligen",
+   "url": "https://kirchenjahr-evangelisch.de/gedenktag-der-heiligen/"
+  },
+  "2027": {
+   "date": "2027-11-01",
+   "final": "https://kirchenjahr-evangelisch.de/gedenktag-der-heiligen/",
+   "predigttext": "Mt 5,1–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Gedenktag der Heiligen",
+   "url": "https://kirchenjahr-evangelisch.de/gedenktag-der-heiligen/2027/"
+  },
+  "2028": {
+   "date": "2028-11-01",
+   "predigttext": "Offb 7,9–12",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Gedenktag der Heiligen",
+   "url": "https://kirchenjahr-evangelisch.de/gedenktag-der-heiligen/2028/"
+  },
+  "2029": {
+   "date": "2029-11-01",
+   "predigttext": "Dan 7,1–3.13–18.27",
+   "reihe": "V",
+   "status": 200,
+   "title": "Gedenktag der Heiligen",
+   "url": "https://kirchenjahr-evangelisch.de/gedenktag-der-heiligen/2029/"
+  }
+ },
+ "gedenktag-der-kirchweihe": {
+  "": {
+   "status": 404,
+   "url": "https://kirchenjahr-evangelisch.de/gedenktag-der-kirchweihe/"
+  }
+ },
+ "gedenktag-des-augsburger-bekenntnisses": {
+  "": {
+   "date": "2027-06-25",
+   "predigttext": "Neh 8,1–3.5–6.8–12",
+   "reihe": "III",
+   "status": 200,
+   "title": "Gedenktag des Augsburger Bekenntnisses",
+   "url": "https://kirchenjahr-evangelisch.de/gedenktag-des-augsburger-bekenntnisses/"
+  },
+  "2027": {
+   "date": "2027-06-25",
+   "final": "https://kirchenjahr-evangelisch.de/gedenktag-des-augsburger-bekenntnisses/",
+   "predigttext": "Neh 8,1–3.5–6.8–12",
+   "reihe": "III",
+   "status": 200,
+   "title": "Gedenktag des Augsburger Bekenntnisses",
+   "url": "https://kirchenjahr-evangelisch.de/gedenktag-des-augsburger-bekenntnisses/2027/"
+  },
+  "2028": {
+   "date": "2028-06-25",
+   "predigttext": "Mt 10,26b–33",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Gedenktag des Augsburger Bekenntnisses",
+   "url": "https://kirchenjahr-evangelisch.de/gedenktag-des-augsburger-bekenntnisses/2028/"
+  },
+  "2029": {
+   "date": "2029-06-25",
+   "predigttext": "1. Tim 6,11–16",
+   "reihe": "V",
+   "status": 200,
+   "title": "Gedenktag des Augsburger Bekenntnisses",
+   "url": "https://kirchenjahr-evangelisch.de/gedenktag-des-augsburger-bekenntnisses/2029/"
+  }
+ },
+ "gruendonnerstag": {
+  "": {
+   "date": "2027-03-25",
+   "predigttext": "Mt 26,17–30",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Einsetzung des Heiligen Abendmahls – Gründonnerstag",
+   "url": "https://kirchenjahr-evangelisch.de/gruendonnerstag/"
+  },
+  "2027": {
+   "date": "2027-03-25",
+   "final": "https://kirchenjahr-evangelisch.de/gruendonnerstag/",
+   "predigttext": "Mt 26,17–30",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Einsetzung des Heiligen Abendmahls – Gründonnerstag",
+   "url": "https://kirchenjahr-evangelisch.de/gruendonnerstag/2027/"
+  },
+  "2028": {
+   "date": "2028-04-13",
+   "predigttext": "1. Kor 10,16–17",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Einsetzung des Heiligen Abendmahls – Gründonnerstag",
+   "url": "https://kirchenjahr-evangelisch.de/gruendonnerstag/2028/"
+  },
+  "2029": {
+   "date": "2029-03-29",
+   "predigttext": "Lk 22,39–46",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Einsetzung des Heiligen Abendmahls – Gründonnerstag",
+   "url": "https://kirchenjahr-evangelisch.de/gruendonnerstag/2029/"
+  }
+ },
+ "invokavit": {
+  "": {
+   "date": "2027-02-14",
+   "predigttext": "Joh 13,21–30 [+]",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag der Passionszeit – Invokavit",
+   "url": "https://kirchenjahr-evangelisch.de/invokavit/"
+  },
+  "2027": {
+   "date": "2027-02-14",
+   "final": "https://kirchenjahr-evangelisch.de/invokavit/",
+   "predigttext": "Joh 13,21–30 [+]",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag der Passionszeit – Invokavit",
+   "url": "https://kirchenjahr-evangelisch.de/invokavit/2027/"
+  },
+  "2028": {
+   "date": "2028-03-05",
+   "predigttext": "2. Kor 6,1–10",
+   "reihe": "IV",
+   "status": 200,
+   "title": "1. Sonntag der Passionszeit – Invokavit",
+   "url": "https://kirchenjahr-evangelisch.de/invokavit/2028/"
+  },
+  "2029": {
+   "date": "2029-02-18",
+   "predigttext": "Hiob 2,1–13",
+   "reihe": "V",
+   "status": 200,
+   "title": "1. Sonntag der Passionszeit – Invokavit",
+   "url": "https://kirchenjahr-evangelisch.de/invokavit/2029/"
+  }
+ },
+ "jubilate": {
+  "": {
+   "date": "2027-04-18",
+   "predigttext": "Apg 17,22–34",
+   "reihe": "III",
+   "status": 200,
+   "title": "3. Sonntag nach Ostern – Jubilate",
+   "url": "https://kirchenjahr-evangelisch.de/jubilate/"
+  },
+  "2027": {
+   "date": "2027-04-18",
+   "final": "https://kirchenjahr-evangelisch.de/jubilate/",
+   "predigttext": "Apg 17,22–34",
+   "reihe": "III",
+   "status": 200,
+   "title": "3. Sonntag nach Ostern – Jubilate",
+   "url": "https://kirchenjahr-evangelisch.de/jubilate/2027/"
+  },
+  "2028": {
+   "date": "2028-05-07",
+   "predigttext": "1. Mose 1,1–4a(4b–25)26–28(29–30)31a(31b); 2,1–4a",
+   "reihe": "IV",
+   "status": 200,
+   "title": "3. Sonntag nach Ostern – Jubilate",
+   "url": "https://kirchenjahr-evangelisch.de/jubilate/2028/"
+  },
+  "2029": {
+   "date": "2029-04-22",
+   "predigttext": "Joh 16,16–23a",
+   "reihe": "V",
+   "status": 200,
+   "title": "3. Sonntag nach Ostern – Jubilate",
+   "url": "https://kirchenjahr-evangelisch.de/jubilate/2029/"
+  }
+ },
+ "judika": {
+  "": {
+   "date": "2027-03-14",
+   "predigttext": "Hiob 19,19–27",
+   "reihe": "III",
+   "status": 200,
+   "title": "5. Sonntag der Passionszeit – Judika",
+   "url": "https://kirchenjahr-evangelisch.de/judika/"
+  },
+  "2027": {
+   "date": "2027-03-14",
+   "final": "https://kirchenjahr-evangelisch.de/judika/",
+   "predigttext": "Hiob 19,19–27",
+   "reihe": "III",
+   "status": 200,
+   "title": "5. Sonntag der Passionszeit – Judika",
+   "url": "https://kirchenjahr-evangelisch.de/judika/2027/"
+  },
+  "2028": {
+   "date": "2028-04-02",
+   "predigttext": "Mk 10,35–45",
+   "reihe": "IV",
+   "status": 200,
+   "title": "5. Sonntag der Passionszeit – Judika",
+   "url": "https://kirchenjahr-evangelisch.de/judika/2028/"
+  },
+  "2029": {
+   "date": "2029-03-18",
+   "predigttext": "Hebr 5,(1–6)7–9(10)",
+   "reihe": "V",
+   "status": 200,
+   "title": "5. Sonntag der Passionszeit – Judika",
+   "url": "https://kirchenjahr-evangelisch.de/judika/2029/"
+  }
+ },
+ "kantate": {
+  "": {
+   "date": "2027-04-25",
+   "predigttext": "Lk 19,37–40",
+   "reihe": "III",
+   "status": 200,
+   "title": "4. Sonntag nach Ostern – Kantate",
+   "url": "https://kirchenjahr-evangelisch.de/kantate/"
+  },
+  "2027": {
+   "date": "2027-04-25",
+   "final": "https://kirchenjahr-evangelisch.de/kantate/",
+   "predigttext": "Lk 19,37–40",
+   "reihe": "III",
+   "status": 200,
+   "title": "4. Sonntag nach Ostern – Kantate",
+   "url": "https://kirchenjahr-evangelisch.de/kantate/2027/"
+  },
+  "2028": {
+   "date": "2028-05-14",
+   "predigttext": "Kol 3,12–17",
+   "reihe": "IV",
+   "status": 200,
+   "title": "4. Sonntag nach Ostern – Kantate",
+   "url": "https://kirchenjahr-evangelisch.de/kantate/2028/"
+  },
+  "2029": {
+   "date": "2029-04-29",
+   "predigttext": "1. Sam 16,14–23",
+   "reihe": "V",
+   "status": 200,
+   "title": "4. Sonntag nach Ostern – Kantate",
+   "url": "https://kirchenjahr-evangelisch.de/kantate/2029/"
+  }
+ },
+ "karfreitag": {
+  "": {
+   "date": "2027-03-26",
+   "predigttext": "Jes 52,13–15; 53,1–12",
+   "reihe": "III",
+   "status": 200,
+   "title": "Karfreitag",
+   "url": "https://kirchenjahr-evangelisch.de/karfreitag/"
+  },
+  "2027": {
+   "date": "2027-03-26",
+   "final": "https://kirchenjahr-evangelisch.de/karfreitag/",
+   "predigttext": "Jes 52,13–15; 53,1–12",
+   "reihe": "III",
+   "status": 200,
+   "title": "Karfreitag",
+   "url": "https://kirchenjahr-evangelisch.de/karfreitag/2027/"
+  },
+  "2028": {
+   "date": "2028-04-14",
+   "predigttext": "Lk 23,32–49",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Karfreitag",
+   "url": "https://kirchenjahr-evangelisch.de/karfreitag/2028/"
+  },
+  "2029": {
+   "date": "2029-03-30",
+   "predigttext": "Kol 1,13–20",
+   "reihe": "V",
+   "status": 200,
+   "title": "Karfreitag",
+   "url": "https://kirchenjahr-evangelisch.de/karfreitag/2029/"
+  }
+ },
+ "karsamstag": {
+  "": {
+   "date": "2027-03-27",
+   "predigttext": "1. Petr 3,18–22",
+   "reihe": "III",
+   "status": 200,
+   "title": "Karsamstag",
+   "url": "https://kirchenjahr-evangelisch.de/karsamstag/"
+  },
+  "2027": {
+   "date": "2027-03-27",
+   "final": "https://kirchenjahr-evangelisch.de/karsamstag/",
+   "predigttext": "1. Petr 3,18–22",
+   "reihe": "III",
+   "status": 200,
+   "title": "Karsamstag",
+   "url": "https://kirchenjahr-evangelisch.de/karsamstag/2027/"
+  },
+  "2028": {
+   "date": "2028-04-15",
+   "predigttext": "Hes 37,1–14",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Karsamstag",
+   "url": "https://kirchenjahr-evangelisch.de/karsamstag/2028/"
+  },
+  "2029": {
+   "date": "2029-03-31",
+   "predigttext": "Joh 19,(31–37)38–42",
+   "reihe": "V",
+   "status": 200,
+   "title": "Karsamstag",
+   "url": "https://kirchenjahr-evangelisch.de/karsamstag/2029/"
+  }
+ },
+ "kirchweih": {
+  "": {
+   "predigttext": "Offb 21,1-5a",
+   "reihe": "III",
+   "status": 200,
+   "title": "Kirchweih",
+   "url": "https://kirchenjahr-evangelisch.de/kirchweih/"
+  }
+ },
+ "kirchweihfest": {
+  "": {
+   "status": 404,
+   "url": "https://kirchenjahr-evangelisch.de/kirchweihfest/"
+  }
+ },
+ "kirchweihtag": {
+  "": {
+   "status": 404,
+   "url": "https://kirchenjahr-evangelisch.de/kirchweihtag/"
+  }
+ },
+ "laetare": {
+  "": {
+   "date": "2027-03-07",
+   "predigttext": "Joh 12,20–24",
+   "reihe": "III",
+   "status": 200,
+   "title": "4. Sonntag der Passionszeit – Lätare",
+   "url": "https://kirchenjahr-evangelisch.de/laetare/"
+  },
+  "2027": {
+   "date": "2027-03-07",
+   "final": "https://kirchenjahr-evangelisch.de/laetare/",
+   "predigttext": "Joh 12,20–24",
+   "reihe": "III",
+   "status": 200,
+   "title": "4. Sonntag der Passionszeit – Lätare",
+   "url": "https://kirchenjahr-evangelisch.de/laetare/2027/"
+  },
+  "2028": {
+   "date": "2028-03-26",
+   "predigttext": "2. Kor 1,3–7",
+   "reihe": "IV",
+   "status": 200,
+   "title": "4. Sonntag der Passionszeit – Lätare",
+   "url": "https://kirchenjahr-evangelisch.de/laetare/2028/"
+  },
+  "2029": {
+   "date": "2029-03-11",
+   "predigttext": "Jes 54,7–10",
+   "reihe": "V",
+   "status": 200,
+   "title": "4. Sonntag der Passionszeit – Lätare",
+   "url": "https://kirchenjahr-evangelisch.de/laetare/2029/"
+  }
+ },
+ "letzter-sonntag-nach-epiphanias": {
+  "": {
+   "date": "2027-01-31",
+   "predigttext": "2. Petr 1,16–19(20–21)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Letzter Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/letzter-sonntag-nach-epiphanias/"
+  },
+  "2027": {
+   "date": "2027-01-31",
+   "final": "https://kirchenjahr-evangelisch.de/letzter-sonntag-nach-epiphanias/",
+   "predigttext": "2. Petr 1,16–19(20–21)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Letzter Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/letzter-sonntag-nach-epiphanias/2027/"
+  },
+  "2028": {
+   "date": "2028-01-30",
+   "predigttext": "2. Mose 34,29–35",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Letzter Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/letzter-sonntag-nach-epiphanias/2028/"
+  },
+  "2029": {
+   "date": "2029-01-28",
+   "predigttext": "Mt 17,1–9",
+   "reihe": "V",
+   "status": 200,
+   "title": "Letzter Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/letzter-sonntag-nach-epiphanias/2029/"
+  },
+  "2030": {
+   "date": "2030-01-27",
+   "predigttext": "2. Kor 4,6–10",
+   "reihe": "VI",
+   "status": 200,
+   "title": "Letzter Sonntag nach Epiphanias",
+   "url": "https://kirchenjahr-evangelisch.de/letzter-sonntag-nach-epiphanias/2030/"
+  }
+ },
+ "martinstag": {
+  "": {
+   "date": "2027-11-11",
+   "predigttext": "2. Kor 8,7–9",
+   "reihe": "III",
+   "status": 200,
+   "title": "Martinstag (Bischof Martin von Tours)",
+   "url": "https://kirchenjahr-evangelisch.de/martinstag/"
+  },
+  "2027": {
+   "date": "2027-11-11",
+   "final": "https://kirchenjahr-evangelisch.de/martinstag/",
+   "predigttext": "2. Kor 8,7–9",
+   "reihe": "III",
+   "status": 200,
+   "title": "Martinstag (Bischof Martin von Tours)",
+   "url": "https://kirchenjahr-evangelisch.de/martinstag/2027/"
+  },
+  "2028": {
+   "date": "2028-11-11",
+   "predigttext": "Jes 58,6–11",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Martinstag (Bischof Martin von Tours)",
+   "url": "https://kirchenjahr-evangelisch.de/martinstag/2028/"
+  },
+  "2029": {
+   "date": "2029-11-11",
+   "predigttext": "Mt 25,31–40",
+   "reihe": "V",
+   "status": 200,
+   "title": "Martinstag (Bischof Martin von Tours)",
+   "url": "https://kirchenjahr-evangelisch.de/martinstag/2029/"
+  }
+ },
+ "miserikordias-domini": {
+  "": {
+   "date": "2027-04-11",
+   "predigttext": "Hes 34,1–2(3–9)10–16.31",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag nach Ostern – Miserikordias Domini",
+   "url": "https://kirchenjahr-evangelisch.de/miserikordias-domini/"
+  },
+  "2027": {
+   "date": "2027-04-11",
+   "final": "https://kirchenjahr-evangelisch.de/miserikordias-domini/",
+   "predigttext": "Hes 34,1–2(3–9)10–16.31",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag nach Ostern – Miserikordias Domini",
+   "url": "https://kirchenjahr-evangelisch.de/miserikordias-domini/2027/"
+  },
+  "2028": {
+   "date": "2028-04-30",
+   "predigttext": "Joh 21,15–19",
+   "reihe": "IV",
+   "status": 200,
+   "title": "2. Sonntag nach Ostern – Miserikordias Domini",
+   "url": "https://kirchenjahr-evangelisch.de/miserikordias-domini/2028/"
+  },
+  "2029": {
+   "date": "2029-04-15",
+   "predigttext": "1. Petr 5,1–4",
+   "reihe": "V",
+   "status": 200,
+   "title": "2. Sonntag nach Ostern – Miserikordias Domini",
+   "url": "https://kirchenjahr-evangelisch.de/miserikordias-domini/2029/"
+  }
+ },
+ "neujahrstag": {
+  "": {
+   "date": "2027-01-01",
+   "predigttext": "Phil 4,10–13(14–20)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Neujahrstag",
+   "url": "https://kirchenjahr-evangelisch.de/neujahrstag/"
+  },
+  "2027": {
+   "date": "2027-01-01",
+   "final": "https://kirchenjahr-evangelisch.de/neujahrstag/",
+   "predigttext": "Phil 4,10–13(14–20)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Neujahrstag",
+   "url": "https://kirchenjahr-evangelisch.de/neujahrstag/2027/"
+  },
+  "2028": {
+   "date": "2028-01-01",
+   "predigttext": "Spr 16,(1–8)9",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Neujahrstag",
+   "url": "https://kirchenjahr-evangelisch.de/neujahrstag/2028/"
+  },
+  "2029": {
+   "date": "2029-01-01",
+   "predigttext": "Lk 4,16–21",
+   "reihe": "V",
+   "status": 200,
+   "title": "Neujahrstag",
+   "url": "https://kirchenjahr-evangelisch.de/neujahrstag/2029/"
+  }
+ },
+ "nikolaustag": {
+  "": {
+   "date": "2026-12-06",
+   "predigttext": "Jes 61,1–2.10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Nikolaustag (Bischof Nikolaus von Myra)",
+   "url": "https://kirchenjahr-evangelisch.de/nikolaustag/"
+  },
+  "2027": {
+   "date": "2027-12-06",
+   "predigttext": "Mt 6,1–4",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Nikolaustag (Bischof Nikolaus von Myra)",
+   "url": "https://kirchenjahr-evangelisch.de/nikolaustag/2027/"
+  },
+  "2028": {
+   "date": "2028-12-06",
+   "predigttext": "Eph 2,1–10",
+   "reihe": "V",
+   "status": 200,
+   "title": "Nikolaustag (Bischof Nikolaus von Myra)",
+   "url": "https://kirchenjahr-evangelisch.de/nikolaustag/2028/"
+  },
+  "2029": {
+   "date": "2029-12-06",
+   "predigttext": "Jes 61,1–2.10",
+   "reihe": "VI",
+   "status": 200,
+   "title": "Nikolaustag (Bischof Nikolaus von Myra)",
+   "url": "https://kirchenjahr-evangelisch.de/nikolaustag/2029/"
+  }
+ },
+ "okuli": {
+  "": {
+   "date": "2027-02-28",
+   "predigttext": "Eph 5,1–2(3–7)8–9",
+   "reihe": "III",
+   "status": 200,
+   "title": "3. Sonntag der Passionszeit – Okuli",
+   "url": "https://kirchenjahr-evangelisch.de/okuli/"
+  },
+  "2027": {
+   "date": "2027-02-28",
+   "final": "https://kirchenjahr-evangelisch.de/okuli/",
+   "predigttext": "Eph 5,1–2(3–7)8–9",
+   "reihe": "III",
+   "status": 200,
+   "title": "3. Sonntag der Passionszeit – Okuli",
+   "url": "https://kirchenjahr-evangelisch.de/okuli/2027/"
+  },
+  "2028": {
+   "date": "2028-03-19",
+   "predigttext": "1. Kön 19,1–8(9–13a)",
+   "reihe": "IV",
+   "status": 200,
+   "title": "3. Sonntag der Passionszeit – Okuli",
+   "url": "https://kirchenjahr-evangelisch.de/okuli/2028/"
+  },
+  "2029": {
+   "date": "2029-03-04",
+   "predigttext": "Lk 22,47–53 [+]",
+   "reihe": "V",
+   "status": 200,
+   "title": "3. Sonntag der Passionszeit – Okuli",
+   "url": "https://kirchenjahr-evangelisch.de/okuli/2029/"
+  }
+ },
+ "ostermontag": {
+  "": {
+   "date": "2027-03-29",
+   "predigttext": "Offb 5,6–14",
+   "reihe": "III",
+   "status": 200,
+   "title": "Ostermontag",
+   "url": "https://kirchenjahr-evangelisch.de/ostermontag/"
+  },
+  "2027": {
+   "date": "2027-03-29",
+   "final": "https://kirchenjahr-evangelisch.de/ostermontag/",
+   "predigttext": "Offb 5,6–14",
+   "reihe": "III",
+   "status": 200,
+   "title": "Ostermontag",
+   "url": "https://kirchenjahr-evangelisch.de/ostermontag/2027/"
+  },
+  "2028": {
+   "date": "2028-04-17",
+   "predigttext": "Jona 2,(1–2)3–10(11)",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Ostermontag",
+   "url": "https://kirchenjahr-evangelisch.de/ostermontag/2028/"
+  },
+  "2029": {
+   "date": "2029-04-02",
+   "predigttext": "Lk 24,13–35",
+   "reihe": "V",
+   "status": 200,
+   "title": "Ostermontag",
+   "url": "https://kirchenjahr-evangelisch.de/ostermontag/2029/"
+  }
+ },
+ "osternacht": {
+  "": {
+   "date": "2027-03-27",
+   "predigttext": "Mt 28,1–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Osternacht",
+   "url": "https://kirchenjahr-evangelisch.de/osternacht/"
+  },
+  "2027": {
+   "date": "2027-03-27",
+   "final": "https://kirchenjahr-evangelisch.de/osternacht/",
+   "predigttext": "Mt 28,1–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Osternacht",
+   "url": "https://kirchenjahr-evangelisch.de/osternacht/2027/"
+  },
+  "2028": {
+   "date": "2028-04-15",
+   "predigttext": "Kol 3,1–4",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Osternacht",
+   "url": "https://kirchenjahr-evangelisch.de/osternacht/2028/"
+  },
+  "2029": {
+   "date": "2029-03-31",
+   "predigttext": "Jes 26,13–14(15–18)19",
+   "reihe": "V",
+   "status": 200,
+   "title": "Osternacht",
+   "url": "https://kirchenjahr-evangelisch.de/osternacht/2029/"
+  }
+ },
+ "ostersonntag": {
+  "": {
+   "date": "2027-03-28",
+   "predigttext": "2. Mose 14,8–14.19–23.28–30a;15,20f.",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Auferstehung des Herrn – Ostersonntag",
+   "url": "https://kirchenjahr-evangelisch.de/ostersonntag/"
+  },
+  "2027": {
+   "date": "2027-03-28",
+   "final": "https://kirchenjahr-evangelisch.de/ostersonntag/",
+   "predigttext": "2. Mose 14,8–14.19–23.28–30a;15,20f.",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Auferstehung des Herrn – Ostersonntag",
+   "url": "https://kirchenjahr-evangelisch.de/ostersonntag/2027/"
+  },
+  "2028": {
+   "date": "2028-04-16",
+   "predigttext": "Mk 16,1–8",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Auferstehung des Herrn – Ostersonntag",
+   "url": "https://kirchenjahr-evangelisch.de/ostersonntag/2028/"
+  },
+  "2029": {
+   "date": "2029-04-01",
+   "predigttext": "1. Kor 15,1–11",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Auferstehung des Herrn – Ostersonntag",
+   "url": "https://kirchenjahr-evangelisch.de/ostersonntag/2029/"
+  }
+ },
+ "palmsonntag": {
+  "": {
+   "date": "2027-03-21",
+   "predigttext": "Hebr 11,1–2(8–12.39–40); 12,1–3",
+   "reihe": "III",
+   "status": 200,
+   "title": "6. Sonntag der Passionszeit – Palmsonntag",
+   "url": "https://kirchenjahr-evangelisch.de/palmsonntag/"
+  },
+  "2027": {
+   "date": "2027-03-21",
+   "final": "https://kirchenjahr-evangelisch.de/palmsonntag/",
+   "predigttext": "Hebr 11,1–2(8–12.39–40); 12,1–3",
+   "reihe": "III",
+   "status": 200,
+   "title": "6. Sonntag der Passionszeit – Palmsonntag",
+   "url": "https://kirchenjahr-evangelisch.de/palmsonntag/2027/"
+  },
+  "2028": {
+   "date": "2028-04-09",
+   "predigttext": "Joh 17,1–8",
+   "reihe": "IV",
+   "status": 200,
+   "title": "6. Sonntag der Passionszeit – Palmsonntag",
+   "url": "https://kirchenjahr-evangelisch.de/palmsonntag/2028/"
+  },
+  "2029": {
+   "date": "2029-03-25",
+   "predigttext": "Joh 12,12–19",
+   "reihe": "V",
+   "status": 200,
+   "title": "6. Sonntag der Passionszeit – Palmsonntag",
+   "url": "https://kirchenjahr-evangelisch.de/palmsonntag/2029/"
+  }
+ },
+ "pfingstmontag": {
+  "": {
+   "date": "2027-05-17",
+   "predigttext": "1. Kor 12,4–11",
+   "reihe": "III",
+   "status": 200,
+   "title": "Pfingstmontag",
+   "url": "https://kirchenjahr-evangelisch.de/pfingstmontag/"
+  },
+  "2027": {
+   "date": "2027-05-17",
+   "final": "https://kirchenjahr-evangelisch.de/pfingstmontag/",
+   "predigttext": "1. Kor 12,4–11",
+   "reihe": "III",
+   "status": 200,
+   "title": "Pfingstmontag",
+   "url": "https://kirchenjahr-evangelisch.de/pfingstmontag/2027/"
+  },
+  "2028": {
+   "date": "2028-06-05",
+   "predigttext": "4. Mose 11,11–12.14–17.24–25(26–30)",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Pfingstmontag",
+   "url": "https://kirchenjahr-evangelisch.de/pfingstmontag/2028/"
+  },
+  "2029": {
+   "date": "2029-05-21",
+   "predigttext": "Joh 4,19–26",
+   "reihe": "V",
+   "status": 200,
+   "title": "Pfingstmontag",
+   "url": "https://kirchenjahr-evangelisch.de/pfingstmontag/2029/"
+  }
+ },
+ "pfingstsonntag": {
+  "": {
+   "date": "2027-05-16",
+   "predigttext": "1. Mose 11,1–9",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Ausgießung des Heiligen Geistes – Pfingstsonntag",
+   "url": "https://kirchenjahr-evangelisch.de/pfingstsonntag/"
+  },
+  "2027": {
+   "date": "2027-05-16",
+   "final": "https://kirchenjahr-evangelisch.de/pfingstsonntag/",
+   "predigttext": "1. Mose 11,1–9",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Ausgießung des Heiligen Geistes – Pfingstsonntag",
+   "url": "https://kirchenjahr-evangelisch.de/pfingstsonntag/2027/"
+  },
+  "2028": {
+   "date": "2028-06-04",
+   "predigttext": "Röm 8,1–2(3–9)10–11",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Ausgießung des Heiligen Geistes – Pfingstsonntag",
+   "url": "https://kirchenjahr-evangelisch.de/pfingstsonntag/2028/"
+  },
+  "2029": {
+   "date": "2029-05-20",
+   "predigttext": "1. Kor 2,12–16",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Ausgießung des Heiligen Geistes – Pfingstsonntag",
+   "url": "https://kirchenjahr-evangelisch.de/pfingstsonntag/2029/"
+  }
+ },
+ "quasimodogeniti": {
+  "": {
+   "date": "2027-04-04",
+   "predigttext": "Joh 21,1–14",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag nach Ostern – Quasimodogeniti",
+   "url": "https://kirchenjahr-evangelisch.de/quasimodogeniti/"
+  },
+  "2027": {
+   "date": "2027-04-04",
+   "final": "https://kirchenjahr-evangelisch.de/quasimodogeniti/",
+   "predigttext": "Joh 21,1–14",
+   "reihe": "III",
+   "status": 200,
+   "title": "1. Sonntag nach Ostern – Quasimodogeniti",
+   "url": "https://kirchenjahr-evangelisch.de/quasimodogeniti/2027/"
+  },
+  "2028": {
+   "date": "2028-04-23",
+   "predigttext": "Kol 2,12–15",
+   "reihe": "IV",
+   "status": 200,
+   "title": "1. Sonntag nach Ostern – Quasimodogeniti",
+   "url": "https://kirchenjahr-evangelisch.de/quasimodogeniti/2028/"
+  },
+  "2029": {
+   "date": "2029-04-08",
+   "predigttext": "1. Mose 32,23–32",
+   "reihe": "V",
+   "status": 200,
+   "title": "1. Sonntag nach Ostern – Quasimodogeniti",
+   "url": "https://kirchenjahr-evangelisch.de/quasimodogeniti/2029/"
+  }
+ },
+ "reformationsfest": {
+  "": {
+   "date": "2027-10-31",
+   "predigttext": "Gal 5,1–6",
+   "reihe": "III",
+   "status": 200,
+   "title": "Gedenktag der Reformation (Reformationsfest)",
+   "url": "https://kirchenjahr-evangelisch.de/reformationsfest/"
+  },
+  "2027": {
+   "date": "2027-10-31",
+   "final": "https://kirchenjahr-evangelisch.de/reformationsfest/",
+   "predigttext": "Gal 5,1–6",
+   "reihe": "III",
+   "status": 200,
+   "title": "Gedenktag der Reformation (Reformationsfest)",
+   "url": "https://kirchenjahr-evangelisch.de/reformationsfest/2027/"
+  },
+  "2028": {
+   "date": "2028-10-31",
+   "predigttext": "Ps 46",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Gedenktag der Reformation (Reformationsfest)",
+   "url": "https://kirchenjahr-evangelisch.de/reformationsfest/2028/"
+  },
+  "2029": {
+   "date": "2029-10-31",
+   "predigttext": "Mt 5,1–10(11–12)",
+   "reihe": "V",
+   "status": 200,
+   "title": "Gedenktag der Reformation (Reformationsfest)",
+   "url": "https://kirchenjahr-evangelisch.de/reformationsfest/2029/"
+  }
+ },
+ "reminiszere": {
+  "": {
+   "date": "2027-02-21",
+   "predigttext": "Jes 5,1–7",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag der Passionszeit – Reminiszere",
+   "url": "https://kirchenjahr-evangelisch.de/reminiszere/"
+  },
+  "2027": {
+   "date": "2027-02-21",
+   "final": "https://kirchenjahr-evangelisch.de/reminiszere/",
+   "predigttext": "Jes 5,1–7",
+   "reihe": "III",
+   "status": 200,
+   "title": "2. Sonntag der Passionszeit – Reminiszere",
+   "url": "https://kirchenjahr-evangelisch.de/reminiszere/2027/"
+  },
+  "2028": {
+   "date": "2028-03-12",
+   "predigttext": "Mt 26,36–46 [+]",
+   "reihe": "IV",
+   "status": 200,
+   "title": "2. Sonntag der Passionszeit – Reminiszere",
+   "url": "https://kirchenjahr-evangelisch.de/reminiszere/2028/"
+  },
+  "2029": {
+   "date": "2029-02-25",
+   "predigttext": "Mk 12,1–12",
+   "reihe": "V",
+   "status": 200,
+   "title": "2. Sonntag der Passionszeit – Reminiszere",
+   "url": "https://kirchenjahr-evangelisch.de/reminiszere/2029/"
+  }
+ },
+ "rogate": {
+  "": {
+   "date": "2027-05-02",
+   "predigttext": "Sir 35,16–22a; Daniel 9,4-5.16-19",
+   "reihe": "III",
+   "status": 200,
+   "title": "5. Sonntag nach Ostern – Rogate",
+   "url": "https://kirchenjahr-evangelisch.de/rogate/"
+  },
+  "2027": {
+   "date": "2027-05-02",
+   "final": "https://kirchenjahr-evangelisch.de/rogate/",
+   "predigttext": "Sir 35,16–22a; Daniel 9,4-5.16-19",
+   "reihe": "III",
+   "status": 200,
+   "title": "5. Sonntag nach Ostern – Rogate",
+   "url": "https://kirchenjahr-evangelisch.de/rogate/2027/"
+  },
+  "2028": {
+   "date": "2028-05-21",
+   "predigttext": "Lk 11,(1–4)5–13",
+   "reihe": "IV",
+   "status": 200,
+   "title": "5. Sonntag nach Ostern – Rogate",
+   "url": "https://kirchenjahr-evangelisch.de/rogate/2028/"
+  },
+  "2029": {
+   "date": "2029-05-06",
+   "predigttext": "1. Tim 2,1–6a",
+   "reihe": "V",
+   "status": 200,
+   "title": "5. Sonntag nach Ostern – Rogate",
+   "url": "https://kirchenjahr-evangelisch.de/rogate/2029/"
+  }
+ },
+ "septuagesimae": {
+  "": {
+   "date": "2025-02-16",
+   "predigttext": "Pred 7,15–18",
+   "reihe": "I",
+   "status": 200,
+   "title": "3. Sonntag vor der Passionszeit – Septuagesimä",
+   "url": "https://kirchenjahr-evangelisch.de/septuagesimae/"
+  },
+  "2027": {
+   "date": "2025-02-16",
+   "final": "https://kirchenjahr-evangelisch.de/septuagesimae/",
+   "predigttext": "Pred 7,15–18",
+   "reihe": "I",
+   "status": 200,
+   "title": "3. Sonntag vor der Passionszeit – Septuagesimä",
+   "url": "https://kirchenjahr-evangelisch.de/septuagesimae/2027/"
+  },
+  "2028": {
+   "date": "2028-02-13",
+   "predigttext": "Jer 9,22–23",
+   "reihe": "IV",
+   "status": 200,
+   "title": "3. Sonntag vor der Passionszeit – Septuagesimä",
+   "url": "https://kirchenjahr-evangelisch.de/septuagesimae/2028/"
+  },
+  "2029": {
+   "date": "2025-02-16",
+   "final": "https://kirchenjahr-evangelisch.de/septuagesimae/",
+   "predigttext": "Pred 7,15–18",
+   "reihe": "I",
+   "status": 200,
+   "title": "3. Sonntag vor der Passionszeit – Septuagesimä",
+   "url": "https://kirchenjahr-evangelisch.de/septuagesimae/2029/"
+  },
+  "2030": {
+   "date": "2030-02-17",
+   "predigttext": "1. Kor 9,19–27",
+   "reihe": "VI",
+   "status": 200,
+   "title": "3. Sonntag vor der Passionszeit – Septuagesimä",
+   "url": "https://kirchenjahr-evangelisch.de/septuagesimae/2030/"
+  }
+ },
+ "sexagesimae": {
+  "": {
+   "date": "2026-02-08",
+   "predigttext": "Hes 2,1–5(6–7)8–10; 3,1–3",
+   "reihe": "II",
+   "status": 200,
+   "title": "2. Sonntag vor der Passionszeit – Sexagesimä",
+   "url": "https://kirchenjahr-evangelisch.de/sexagesimae/"
+  },
+  "2027": {
+   "date": "2026-02-08",
+   "final": "https://kirchenjahr-evangelisch.de/sexagesimae/",
+   "predigttext": "Hes 2,1–5(6–7)8–10; 3,1–3",
+   "reihe": "II",
+   "status": 200,
+   "title": "2. Sonntag vor der Passionszeit – Sexagesimä",
+   "url": "https://kirchenjahr-evangelisch.de/sexagesimae/2027/"
+  },
+  "2028": {
+   "date": "2028-02-20",
+   "predigttext": "Hebr 4,12–13",
+   "reihe": "IV",
+   "status": 200,
+   "title": "2. Sonntag vor der Passionszeit – Sexagesimä",
+   "url": "https://kirchenjahr-evangelisch.de/sexagesimae/2028/"
+  },
+  "2029": {
+   "date": "2029-02-04",
+   "predigttext": "Jes 55,(6–7)8–12a",
+   "reihe": "V",
+   "status": 200,
+   "title": "2. Sonntag vor der Passionszeit – Sexagesimä",
+   "url": "https://kirchenjahr-evangelisch.de/sexagesimae/2029/"
+  }
+ },
+ "tag-der-ankuendigung-der-geburt-jesu-mariae-verkuendigung": {
+  "": {
+   "date": "2027-03-25",
+   "predigttext": "Lk 1,26–38",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Ankündigung der Geburt Jesu (Mariä Verkündigung)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-ankuendigung-der-geburt-jesu-mariae-verkuendigung/"
+  },
+  "2027": {
+   "date": "2027-03-25",
+   "final": "https://kirchenjahr-evangelisch.de/tag-der-ankuendigung-der-geburt-jesu-mariae-verkuendigung/",
+   "predigttext": "Lk 1,26–38",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Ankündigung der Geburt Jesu (Mariä Verkündigung)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-ankuendigung-der-geburt-jesu-mariae-verkuendigung/2027/"
+  },
+  "2028": {
+   "date": "2028-03-25",
+   "predigttext": "Gal 4,4–7",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Ankündigung der Geburt Jesu (Mariä Verkündigung)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-ankuendigung-der-geburt-jesu-mariae-verkuendigung/2028/"
+  },
+  "2029": {
+   "date": "2029-03-25",
+   "predigttext": "Jes 7,10–14",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Ankündigung der Geburt Jesu (Mariä Verkündigung)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-ankuendigung-der-geburt-jesu-mariae-verkuendigung/2029/"
+  }
+ },
+ "tag-der-apostel-petrus-und-paulus": {
+  "": {
+   "date": "2027-06-29",
+   "predigttext": "Gal 2,2–10(11–21)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Apostel Petrus und Paulus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-petrus-und-paulus/"
+  },
+  "2027": {
+   "date": "2027-06-29",
+   "final": "https://kirchenjahr-evangelisch.de/tag-der-apostel-petrus-und-paulus/",
+   "predigttext": "Gal 2,2–10(11–21)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Apostel Petrus und Paulus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-petrus-und-paulus/2027/"
+  },
+  "2028": {
+   "date": "2028-06-29",
+   "predigttext": "Jer 16,16–21",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Apostel Petrus und Paulus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-petrus-und-paulus/2028/"
+  },
+  "2029": {
+   "date": "2029-06-29",
+   "predigttext": "Mt 16,13–19",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Apostel Petrus und Paulus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-petrus-und-paulus/2029/"
+  }
+ },
+ "tag-der-apostel-philippus-und-jakobus-des-juengeren": {
+  "": {
+   "date": "2027-05-03",
+   "predigttext": "1. Kor 4,9–15",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Apostel Philippus und Jakobus des Jüngeren",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-philippus-und-jakobus-des-juengeren/"
+  },
+  "2027": {
+   "date": "2027-05-03",
+   "final": "https://kirchenjahr-evangelisch.de/tag-der-apostel-philippus-und-jakobus-des-juengeren/",
+   "predigttext": "1. Kor 4,9–15",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Apostel Philippus und Jakobus des Jüngeren",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-philippus-und-jakobus-des-juengeren/2027/"
+  },
+  "2028": {
+   "date": "2028-05-03",
+   "predigttext": "Jes 30,15–22",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Apostel Philippus und Jakobus des Jüngeren",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-philippus-und-jakobus-des-juengeren/2028/"
+  },
+  "2029": {
+   "date": "2029-05-03",
+   "predigttext": "Joh 14,(1–7)8–13",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Apostel Philippus und Jakobus des Jüngeren",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-philippus-und-jakobus-des-juengeren/2029/"
+  }
+ },
+ "tag-der-apostel-simon-und-judas": {
+  "": {
+   "date": "2027-10-28",
+   "predigttext": "5. Mose 32,1–4",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Apostel Simon und Judas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-simon-und-judas/"
+  },
+  "2027": {
+   "date": "2027-10-28",
+   "final": "https://kirchenjahr-evangelisch.de/tag-der-apostel-simon-und-judas/",
+   "predigttext": "5. Mose 32,1–4",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Apostel Simon und Judas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-simon-und-judas/2027/"
+  },
+  "2028": {
+   "date": "2028-10-28",
+   "predigttext": "Joh 15,17–25",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Apostel Simon und Judas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-simon-und-judas/2028/"
+  },
+  "2029": {
+   "date": "2029-10-28",
+   "predigttext": "Apg 1,12–14",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Apostel Simon und Judas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-apostel-simon-und-judas/2029/"
+  }
+ },
+ "tag-der-berufung-des-apostels-paulus": {
+  "": {
+   "date": "2027-01-25",
+   "predigttext": "Apg 26,4–20(21–23)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Berufung des Apostels Paulus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-berufung-des-apostels-paulus/"
+  },
+  "2027": {
+   "date": "2027-01-25",
+   "final": "https://kirchenjahr-evangelisch.de/tag-der-berufung-des-apostels-paulus/",
+   "predigttext": "Apg 26,4–20(21–23)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Berufung des Apostels Paulus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-berufung-des-apostels-paulus/2027/"
+  },
+  "2028": {
+   "date": "2028-01-25",
+   "predigttext": "Jes 45,22–25",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Berufung des Apostels Paulus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-berufung-des-apostels-paulus/2028/"
+  },
+  "2029": {
+   "date": "2029-01-25",
+   "predigttext": "Mt 19,27–30",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Berufung des Apostels Paulus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-berufung-des-apostels-paulus/2029/"
+  }
+ },
+ "tag-der-beschneidung-und-namengebung-jesu": {
+  "": {
+   "date": "2027-01-01",
+   "predigttext": "1. Mose 17,1–5(6–8)9–13(23–27)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Beschneidung und Namengebung Jesu",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-beschneidung-und-namengebung-jesu/"
+  },
+  "2027": {
+   "date": "2027-01-01",
+   "final": "https://kirchenjahr-evangelisch.de/tag-der-beschneidung-und-namengebung-jesu/",
+   "predigttext": "1. Mose 17,1–5(6–8)9–13(23–27)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Beschneidung und Namengebung Jesu",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-beschneidung-und-namengebung-jesu/2027/"
+  },
+  "2028": {
+   "date": "2028-01-01",
+   "predigttext": "Apg 4,8–12",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Beschneidung und Namengebung Jesu",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-beschneidung-und-namengebung-jesu/2028/"
+  },
+  "2029": {
+   "date": "2029-01-01",
+   "predigttext": "Kol 2,6–13",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Beschneidung und Namengebung Jesu",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-beschneidung-und-namengebung-jesu/2029/"
+  }
+ },
+ "tag-der-darstellung-jesu-im-tempel-lichtmess": {
+  "": {
+   "date": "2027-02-02",
+   "predigttext": "Jes 49,1–6",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Darstellung Jesu im Tempel (Lichtmess)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-darstellung-jesu-im-tempel-lichtmess/"
+  },
+  "2027": {
+   "date": "2027-02-02",
+   "final": "https://kirchenjahr-evangelisch.de/tag-der-darstellung-jesu-im-tempel-lichtmess/",
+   "predigttext": "Jes 49,1–6",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Darstellung Jesu im Tempel (Lichtmess)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-darstellung-jesu-im-tempel-lichtmess/2027/"
+  },
+  "2028": {
+   "date": "2028-02-02",
+   "predigttext": "Lk 2,22–35(36–40)",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Darstellung Jesu im Tempel (Lichtmess)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-darstellung-jesu-im-tempel-lichtmess/2028/"
+  },
+  "2029": {
+   "date": "2029-02-02",
+   "predigttext": "Hebr 2,14–18",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Darstellung Jesu im Tempel (Lichtmess)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-darstellung-jesu-im-tempel-lichtmess/2029/"
+  }
+ },
+ "tag-der-enthauptung-johannes-des-taeufers": {
+  "": {
+   "date": "2027-08-29",
+   "predigttext": "2. Tim 2,8–13",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Enthauptung Johannes des Täufers",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-enthauptung-johannes-des-taeufers/"
+  },
+  "2027": {
+   "date": "2027-08-29",
+   "final": "https://kirchenjahr-evangelisch.de/tag-der-enthauptung-johannes-des-taeufers/",
+   "predigttext": "2. Tim 2,8–13",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Enthauptung Johannes des Täufers",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-enthauptung-johannes-des-taeufers/2027/"
+  },
+  "2028": {
+   "date": "2028-08-29",
+   "predigttext": "Pred 8,2–13",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Enthauptung Johannes des Täufers",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-enthauptung-johannes-des-taeufers/2028/"
+  },
+  "2029": {
+   "date": "2029-08-29",
+   "predigttext": "Mk 6,14–29",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Enthauptung Johannes des Täufers",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-enthauptung-johannes-des-taeufers/2029/"
+  }
+ },
+ "tag-der-geburt-johannes-des-taeufers-johannis": {
+  "": {
+   "date": "2027-06-24",
+   "predigttext": "Lk 1,(5–25)57–66.80",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Geburt Johannes des Täufers (Johannis)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-geburt-johannes-des-taeufers-johannis/"
+  },
+  "2027": {
+   "date": "2027-06-24",
+   "final": "https://kirchenjahr-evangelisch.de/tag-der-geburt-johannes-des-taeufers-johannis/",
+   "predigttext": "Lk 1,(5–25)57–66.80",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Geburt Johannes des Täufers (Johannis)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-geburt-johannes-des-taeufers-johannis/2027/"
+  },
+  "2028": {
+   "date": "2028-06-24",
+   "predigttext": "Apg 19,1–7",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Geburt Johannes des Täufers (Johannis)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-geburt-johannes-des-taeufers-johannis/2028/"
+  },
+  "2029": {
+   "date": "2029-06-24",
+   "predigttext": "Jes 40,1–8(9–11)",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Geburt Johannes des Täufers (Johannis)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-geburt-johannes-des-taeufers-johannis/2029/"
+  }
+ },
+ "tag-der-kirchweihe": {
+  "": {
+   "status": 404,
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-kirchweihe/"
+  }
+ },
+ "tag-der-maria-magdalena": {
+  "": {
+   "date": "2027-07-22",
+   "predigttext": "2. Kor 5,14–18",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Maria Magdalena",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-maria-magdalena/"
+  },
+  "2027": {
+   "date": "2027-07-22",
+   "final": "https://kirchenjahr-evangelisch.de/tag-der-maria-magdalena/",
+   "predigttext": "2. Kor 5,14–18",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Maria Magdalena",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-maria-magdalena/2027/"
+  },
+  "2028": {
+   "date": "2028-07-22",
+   "predigttext": "Hld 3,1–5",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Maria Magdalena",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-maria-magdalena/2028/"
+  },
+  "2029": {
+   "date": "2029-07-22",
+   "predigttext": "Joh 20,11–18",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Maria Magdalena",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-maria-magdalena/2029/"
+  }
+ },
+ "tag-der-unschuldigen-kinder": {
+  "": {
+   "date": "2026-12-28",
+   "predigttext": "Jer 31,15–17",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der unschuldigen Kinder",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-unschuldigen-kinder/"
+  },
+  "2027": {
+   "date": "2027-12-28",
+   "predigttext": "Mt 2,13–18",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der unschuldigen Kinder",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-unschuldigen-kinder/2027/"
+  },
+  "2028": {
+   "date": "2028-12-28",
+   "predigttext": "Offb 12,1–6(13–17)",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der unschuldigen Kinder",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-unschuldigen-kinder/2028/"
+  },
+  "2029": {
+   "date": "2029-12-28",
+   "predigttext": "Jer 31,15–17",
+   "reihe": "VI",
+   "status": 200,
+   "title": "Tag der unschuldigen Kinder",
+   "url": "https://kirchenjahr-evangelisch.de/tag-der-unschuldigen-kinder/2029/"
+  }
+ },
+ "tag-des-apostels-andreas": {
+  "": {
+   "date": "2026-11-30",
+   "predigttext": "Joh 1,35–42",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels Andreas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-andreas/"
+  },
+  "2027": {
+   "date": "2027-11-30",
+   "predigttext": "Röm 10,9–18",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Apostels Andreas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-andreas/2027/"
+  },
+  "2028": {
+   "date": "2028-11-30",
+   "predigttext": "Röm 10,9–18",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Apostels Andreas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-andreas/2028/"
+  },
+  "2029": {
+   "date": "2029-11-30",
+   "predigttext": "5. Mose 30,11–14",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Apostels Andreas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-andreas/2029/"
+  }
+ },
+ "tag-des-apostels-bartholomaeus": {
+  "": {
+   "date": "2027-08-24",
+   "predigttext": "Jes 61,8–11",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels Bartholomäus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-bartholomaeus/"
+  },
+  "2027": {
+   "date": "2027-08-24",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-apostels-bartholomaeus/",
+   "predigttext": "Jes 61,8–11",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels Bartholomäus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-bartholomaeus/2027/"
+  },
+  "2028": {
+   "date": "2028-08-24",
+   "predigttext": "Mk 3,13–19",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Apostels Bartholomäus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-bartholomaeus/2028/"
+  },
+  "2029": {
+   "date": "2029-08-24",
+   "predigttext": "2. Kor 4,7–10",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Apostels Bartholomäus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-bartholomaeus/2029/"
+  }
+ },
+ "tag-des-apostels-jakobus-des-aelteren": {
+  "": {
+   "date": "2027-07-25",
+   "predigttext": "Mt 20,20–23",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels Jakobus des Älteren",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-jakobus-des-aelteren/"
+  },
+  "2027": {
+   "date": "2027-07-25",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-apostels-jakobus-des-aelteren/",
+   "predigttext": "Mt 20,20–23",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels Jakobus des Älteren",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-jakobus-des-aelteren/2027/"
+  },
+  "2028": {
+   "date": "2028-07-25",
+   "predigttext": "Apg 11,27–12,5",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Apostels Jakobus des Älteren",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-jakobus-des-aelteren/2028/"
+  },
+  "2029": {
+   "date": "2029-07-25",
+   "predigttext": "Jes 45,4–7",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Apostels Jakobus des Älteren",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-jakobus-des-aelteren/2029/"
+  }
+ },
+ "tag-des-apostels-matthias": {
+  "": {
+   "date": "2027-02-24",
+   "predigttext": "Apg 1,15–26",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels Matthias",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-matthias/"
+  },
+  "2027": {
+   "date": "2027-02-24",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-apostels-matthias/",
+   "predigttext": "Apg 1,15–26",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels Matthias",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-matthias/2027/"
+  },
+  "2028": {
+   "date": "2028-02-24",
+   "predigttext": "Mt 11,25–30",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Apostels Matthias",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-matthias/2028/"
+  },
+  "2029": {
+   "date": "2029-02-24",
+   "predigttext": "1. Sam 3,1-18",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Apostels Matthias",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-matthias/2029/"
+  }
+ },
+ "tag-des-apostels-thomas": {
+  "": {
+   "date": "2027-07-03",
+   "predigttext": "Ri 6,36–40",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels Thomas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-thomas/"
+  },
+  "2027": {
+   "date": "2027-07-03",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-apostels-thomas/",
+   "predigttext": "Ri 6,36–40",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels Thomas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-thomas/2027/"
+  },
+  "2028": {
+   "date": "2028-07-03",
+   "predigttext": "Joh 20,(19–20)24–29",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Apostels Thomas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-thomas/2028/"
+  },
+  "2029": {
+   "date": "2029-07-03",
+   "predigttext": "2. Kor 5,1–10",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Apostels Thomas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-thomas/2029/"
+  }
+ },
+ "tag-des-apostels-und-evangelisten-johannes": {
+  "": {
+   "date": "2026-12-27",
+   "predigttext": "Joh 21,20–24",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels und Evangelisten Johannes",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-johannes/"
+  },
+  "2027": {
+   "date": "2027-12-27",
+   "predigttext": "1. Joh 1,1–4",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Apostels und Evangelisten Johannes",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-johannes/2027/"
+  },
+  "2028": {
+   "date": "2028-12-27",
+   "predigttext": "Spr 8,22–36",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Apostels und Evangelisten Johannes",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-johannes/2028/"
+  },
+  "2029": {
+   "date": "2029-12-27",
+   "predigttext": "Joh 21,20–24",
+   "reihe": "VI",
+   "status": 200,
+   "title": "Tag des Apostels und Evangelisten Johannes",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-johannes/2029/"
+  }
+ },
+ "tag-des-apostels-und-evangelisten-matthaeus": {
+  "": {
+   "date": "2027-09-21",
+   "predigttext": "Mt 9,9–13",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels und Evangelisten Matthäus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-matthaeus/"
+  },
+  "2027": {
+   "date": "2027-09-21",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-matthaeus/",
+   "predigttext": "Mt 9,9–13",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Apostels und Evangelisten Matthäus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-matthaeus/2027/"
+  },
+  "2028": {
+   "date": "2028-09-21",
+   "predigttext": "1. Kor 12,27–31a",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Apostels und Evangelisten Matthäus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-matthaeus/2028/"
+  },
+  "2029": {
+   "date": "2029-09-21",
+   "predigttext": "Hes 3,4–6(7–9)10–11",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Apostels und Evangelisten Matthäus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-apostels-und-evangelisten-matthaeus/2029/"
+  }
+ },
+ "tag-des-besuchs-marias-bei-elisabeth-heimsuchung": {
+  "": {
+   "date": "2027-07-02",
+   "predigttext": "Lk 1,39–48(49–55)56",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Besuchs Marias bei Elisabeth (Heimsuchung)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-besuchs-marias-bei-elisabeth-heimsuchung/"
+  },
+  "2027": {
+   "date": "2027-07-02",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-besuchs-marias-bei-elisabeth-heimsuchung/",
+   "predigttext": "Lk 1,39–48(49–55)56",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Besuchs Marias bei Elisabeth (Heimsuchung)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-besuchs-marias-bei-elisabeth-heimsuchung/2027/"
+  },
+  "2028": {
+   "date": "2028-07-02",
+   "predigttext": "1. Tim 3,16",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Besuchs Marias bei Elisabeth (Heimsuchung)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-besuchs-marias-bei-elisabeth-heimsuchung/2028/"
+  },
+  "2029": {
+   "date": "2029-07-02",
+   "predigttext": "Jes 11,1–5",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Besuchs Marias bei Elisabeth (Heimsuchung)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-besuchs-marias-bei-elisabeth-heimsuchung/2029/"
+  }
+ },
+ "tag-des-erzengels-michael-und-aller-engel-michaelis": {
+  "": {
+   "date": "2027-09-29",
+   "predigttext": "1. Mose 21,8–21",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Erzengels Michael und aller Engel (Michaelis)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-erzengels-michael-und-aller-engel-michaelis/"
+  },
+  "2027": {
+   "date": "2027-09-29",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-erzengels-michael-und-aller-engel-michaelis/",
+   "predigttext": "1. Mose 21,8–21",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Erzengels Michael und aller Engel (Michaelis)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-erzengels-michael-und-aller-engel-michaelis/2027/"
+  },
+  "2028": {
+   "date": "2028-09-29",
+   "predigttext": "Mt 18,1–6.10",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Erzengels Michael und aller Engel (Michaelis)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-erzengels-michael-und-aller-engel-michaelis/2028/"
+  },
+  "2029": {
+   "date": "2029-09-29",
+   "predigttext": "Apg 5,12.17–21(22–27a)27b–29",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Erzengels Michael und aller Engel (Michaelis)",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-erzengels-michael-und-aller-engel-michaelis/2029/"
+  }
+ },
+ "tag-des-erzmaertyrers-stephanus": {
+  "": {
+   "date": "2026-12-26",
+   "predigttext": "Offb 7,9–12(13–17)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Erzmärtyrers Stephanus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-erzmaertyrers-stephanus/"
+  },
+  "2027": {
+   "date": "2027-12-26",
+   "predigttext": "Jer 26,1–13",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Erzmärtyrers Stephanus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-erzmaertyrers-stephanus/2027/"
+  },
+  "2028": {
+   "date": "2028-12-26",
+   "predigttext": "Mt 10,16–22",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Erzmärtyrers Stephanus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-erzmaertyrers-stephanus/2028/"
+  },
+  "2029": {
+   "date": "2029-12-26",
+   "predigttext": "Apg 6,8–15; 7,(1–54)55–60",
+   "reihe": "VI",
+   "status": 200,
+   "title": "Tag des Erzmärtyrers Stephanus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-erzmaertyrers-stephanus/2029/"
+  }
+ },
+ "tag-des-evangelisten-lukas": {
+  "": {
+   "date": "2027-10-18",
+   "predigttext": "Lk 1,1–4",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Evangelisten Lukas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-lukas/"
+  },
+  "2027": {
+   "date": "2027-10-18",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-lukas/",
+   "predigttext": "Lk 1,1–4",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Evangelisten Lukas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-lukas/2027/"
+  },
+  "2028": {
+   "date": "2028-10-18",
+   "predigttext": "2. Tim 4,5–11",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Evangelisten Lukas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-lukas/2028/"
+  },
+  "2029": {
+   "date": "2029-10-18",
+   "predigttext": "Jes 43,8–13",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Evangelisten Lukas",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-lukas/2029/"
+  }
+ },
+ "tag-des-evangelisten-markus": {
+  "": {
+   "date": "2027-04-25",
+   "predigttext": "Jes 52,7–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Evangelisten Markus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-markus/"
+  },
+  "2027": {
+   "date": "2027-04-25",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-markus/",
+   "predigttext": "Jes 52,7–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Evangelisten Markus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-markus/2027/"
+  },
+  "2028": {
+   "date": "2028-04-25",
+   "predigttext": "Mk 1,1–4.14–15",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Evangelisten Markus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-markus/2028/"
+  },
+  "2029": {
+   "date": "2029-04-25",
+   "predigttext": "Apg 15,36–41",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Evangelisten Markus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-evangelisten-markus/2029/"
+  }
+ },
+ "tag-des-gedenkens-an-die-novemberpogrome": {
+  "": {
+   "date": "2027-11-09",
+   "predigttext": "Spr 24,10–12",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Gedenkens an die Novemberpogrome",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-novemberpogrome/"
+  },
+  "2027": {
+   "date": "2027-11-09",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-novemberpogrome/",
+   "predigttext": "Spr 24,10–12",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Gedenkens an die Novemberpogrome",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-novemberpogrome/2027/"
+  },
+  "2028": {
+   "date": "2028-11-09",
+   "predigttext": "Lk 22,31–34",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Gedenkens an die Novemberpogrome",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-novemberpogrome/2028/"
+  },
+  "2029": {
+   "date": "2029-11-09",
+   "predigttext": "Mt 24,23–27",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Gedenkens an die Novemberpogrome",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-novemberpogrome/2029/"
+  }
+ },
+ "tag-des-gedenkens-an-die-opfer-des-nationalsozialismus": {
+  "": {
+   "date": "2027-01-27",
+   "predigttext": "Mt 10,26b–28(29–31)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Gedenkens an die Opfer des Nationalsozialismus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-opfer-des-nationalsozialismus/"
+  },
+  "2027": {
+   "date": "2027-01-27",
+   "final": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-opfer-des-nationalsozialismus/",
+   "predigttext": "Mt 10,26b–28(29–31)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag des Gedenkens an die Opfer des Nationalsozialismus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-opfer-des-nationalsozialismus/2027/"
+  },
+  "2028": {
+   "date": "2028-01-27",
+   "predigttext": "1. Joh 2,7–11",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag des Gedenkens an die Opfer des Nationalsozialismus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-opfer-des-nationalsozialismus/2028/"
+  },
+  "2029": {
+   "date": "2029-01-27",
+   "predigttext": "1. Mose 4,1–10",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag des Gedenkens an die Opfer des Nationalsozialismus",
+   "url": "https://kirchenjahr-evangelisch.de/tag-des-gedenkens-an-die-opfer-des-nationalsozialismus/2029/"
+  }
+ },
+ "totensonntag": {
+  "": {
+   "date": "2027-11-21",
+   "predigttext": "5. Mose 34,1–8",
+   "reihe": "III",
+   "status": 200,
+   "title": "Letzter Sonntag des Kirchenjahres – Totensonntag",
+   "url": "https://kirchenjahr-evangelisch.de/totensonntag/"
+  },
+  "2027": {
+   "date": "2027-11-21",
+   "final": "https://kirchenjahr-evangelisch.de/totensonntag/",
+   "predigttext": "5. Mose 34,1–8",
+   "reihe": "III",
+   "status": 200,
+   "title": "Letzter Sonntag des Kirchenjahres – Totensonntag",
+   "url": "https://kirchenjahr-evangelisch.de/totensonntag/2027/"
+  },
+  "2028": {
+   "date": "2028-11-26",
+   "predigttext": "Joh 6,37–40",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Letzter Sonntag des Kirchenjahres – Totensonntag",
+   "url": "https://kirchenjahr-evangelisch.de/totensonntag/2028/"
+  },
+  "2029": {
+   "date": "2029-11-25",
+   "predigttext": "Dan 12,1b–3",
+   "reihe": "V",
+   "status": 200,
+   "title": "Letzter Sonntag des Kirchenjahres – Totensonntag",
+   "url": "https://kirchenjahr-evangelisch.de/totensonntag/2029/"
+  }
+ },
+ "trinitatis": {
+  "": {
+   "date": "2027-05-23",
+   "predigttext": "Joh 3,1–8(9–13)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Heiligen Dreifaltigkeit – Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/trinitatis/"
+  },
+  "2027": {
+   "date": "2027-05-23",
+   "final": "https://kirchenjahr-evangelisch.de/trinitatis/",
+   "predigttext": "Joh 3,1–8(9–13)",
+   "reihe": "III",
+   "status": 200,
+   "title": "Tag der Heiligen Dreifaltigkeit – Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/trinitatis/2027/"
+  },
+  "2028": {
+   "date": "2028-06-11",
+   "predigttext": "Röm 11,(32)33–36",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Tag der Heiligen Dreifaltigkeit – Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/trinitatis/2028/"
+  },
+  "2029": {
+   "date": "2029-05-27",
+   "predigttext": "Jes 6,1–8(9–13)",
+   "reihe": "V",
+   "status": 200,
+   "title": "Tag der Heiligen Dreifaltigkeit – Trinitatis",
+   "url": "https://kirchenjahr-evangelisch.de/trinitatis/2029/"
+  }
+ },
+ "vesper-am-karfreitag": {
+  "": {
+   "date": "2027-03-26",
+   "status": 200,
+   "title": "Vesper am Karfreitag",
+   "url": "https://kirchenjahr-evangelisch.de/vesper-am-karfreitag/"
+  },
+  "2027": {
+   "date": "2027-03-26",
+   "final": "https://kirchenjahr-evangelisch.de/vesper-am-karfreitag/",
+   "status": 200,
+   "title": "Vesper am Karfreitag",
+   "url": "https://kirchenjahr-evangelisch.de/vesper-am-karfreitag/2027/"
+  },
+  "2028": {
+   "date": "2028-04-14",
+   "status": 200,
+   "title": "Vesper am Karfreitag",
+   "url": "https://kirchenjahr-evangelisch.de/vesper-am-karfreitag/2028/"
+  },
+  "2029": {
+   "date": "2029-03-30",
+   "status": 200,
+   "title": "Vesper am Karfreitag",
+   "url": "https://kirchenjahr-evangelisch.de/vesper-am-karfreitag/2029/"
+  }
+ },
+ "vorletzter-sonntag-des-kirchenjahres": {
+  "": {
+   "date": "2027-11-14",
+   "predigttext": "2. Kor 5,1–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Vorletzter Sonntag des Kirchenjahres",
+   "url": "https://kirchenjahr-evangelisch.de/vorletzter-sonntag-des-kirchenjahres/"
+  },
+  "2027": {
+   "date": "2027-11-14",
+   "final": "https://kirchenjahr-evangelisch.de/vorletzter-sonntag-des-kirchenjahres/",
+   "predigttext": "2. Kor 5,1–10",
+   "reihe": "III",
+   "status": 200,
+   "title": "Vorletzter Sonntag des Kirchenjahres",
+   "url": "https://kirchenjahr-evangelisch.de/vorletzter-sonntag-des-kirchenjahres/2027/"
+  },
+  "2028": {
+   "date": "2028-11-19",
+   "predigttext": "Lk 18,1–8",
+   "reihe": "IV",
+   "status": 200,
+   "title": "Vorletzter Sonntag des Kirchenjahres",
+   "url": "https://kirchenjahr-evangelisch.de/vorletzter-sonntag-des-kirchenjahres/2028/"
+  },
+  "2029": {
+   "date": "2029-11-18",
+   "predigttext": "Mt 25,31–46",
+   "reihe": "V",
+   "status": 200,
+   "title": "Vorletzter Sonntag des Kirchenjahres",
+   "url": "https://kirchenjahr-evangelisch.de/vorletzter-sonntag-des-kirchenjahres/2029/"
+  }
+ }
+}

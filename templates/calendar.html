@@ -5,7 +5,7 @@
 <div class="page-header">
   <h1>{{ advent_year }}–{{ advent_year+1 }} Church Year Calendar</h1>
   <p class="page-sub">
-    {% if lectionary == 'three_year' %}Three-Year Series <strong>{{ cal.series }}</strong>{% else %}One-Year (Historic) Series{% endif %}
+    {% if lectionary == 'three_year' %}Three-Year Series <strong>{{ cal.series }}</strong>{% elif lectionary in german_labels %}{{ german_labels[lectionary] }} &middot; Predigtreihe <strong>{{ german_reihe(advent_year) }}</strong>{% else %}One-Year (Historic) Series{% endif %}
     &nbsp;|&nbsp;
     {{ cal.advent_1.strftime('%-d %b %Y') }} &ndash; {{ cal.last_sunday.strftime('%-d %b %Y') }}
   </p>
@@ -101,12 +101,12 @@
         <a href="{{ r.url }}" class="reading-ref scripture-link"
            data-ref="{{ r.ref }}" data-url="{{ r.url }}"
            title="Click to preview {{ r.ref }}"
-           onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'); return false;">{{ r.ref }}</a>
+           onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'{% if r.api_ref %}, '{{ r.api_ref|e }}'{% endif %}); return false;">{{ r.ref }}</a>
         {% for i, alt in enumerate(r.alts) %}
         <span class="reading-alt">
           / <a href="{{ r.alt_urls[i] }}" class="reading-ref scripture-link"
                data-ref="{{ alt }}" data-url="{{ r.alt_urls[i] }}"
-               onclick="showScripture(event, '{{ alt|e }}', '{{ r.alt_urls[i]|e }}'); return false;">{{ alt }}</a>
+               onclick="showScripture(event, '{{ alt|e }}', '{{ r.alt_urls[i]|e }}'{% if r.alt_api_refs %}, '{{ r.alt_api_refs[i]|e }}'{% endif %}); return false;">{{ alt }}</a>
         </span>
         {% endfor %}
       </td>

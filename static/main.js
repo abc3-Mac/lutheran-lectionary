@@ -18,7 +18,9 @@ function normalizeRef(ref) {
   return ref.replace(/(\d)[a-z]\b/g, '$1');
 }
 
-function showScripture(event, ref, bgUrl) {
+// apiRef: the English form of a German reference ("Jes 63,15–64,3" -> "Isaiah 63:15-64:3"),
+// passed for the German orders; the popup still shows the German reference.
+function showScripture(event, ref, bgUrl, apiRef) {
   if (event) event.preventDefault();
   const modal   = document.getElementById('scripture-modal');
   const refEl   = document.getElementById('modal-ref');
@@ -33,7 +35,7 @@ function showScripture(event, ref, bgUrl) {
   linkEl.href        = bgUrl;
   modal.style.display = 'flex';
 
-  const apiRef = normalizeRef(ref);
+  apiRef = normalizeRef(apiRef || ref);
 
   if (trans === 'KJV' || trans === 'ASV') {
     // Public-domain translations — bible-api.com serves them without a key

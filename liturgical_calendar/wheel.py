@@ -72,7 +72,14 @@ _SEASON_BAND = {
     "Pentecost":     "#b23a2e",
     "Trinity":       "#2e7d32",
     "Ordinary Time": "#2e7d32",
+    # German orders: the last three Sundays, Buß- und Bettag and Ewigkeitssonntag.
+    "End of the Church Year": "#55506e",
 }
+
+# The German orders keep the Epiphany time white (gold band, as for the other white seasons)
+# and the Sundays before the Passiontide green.  Passed to the renderers as ``season_bands``.
+GERMAN_SEASON_BAND = dict(_SEASON_BAND, **{"Epiphany": GOLD, "Pre-Lent": "#2e7d32",
+                                            "Advent": "#5b2a86"})   # Advent is violet, not blue
 
 # Season → the wording shown on the outer band (defaults to the season name).
 # The long green stretch is the Time after Pentecost / Trinity, so it is named
@@ -140,6 +147,18 @@ def _text_on(fill: str) -> str:
     return INK if _luminance(fill) > 0.6 else "#ffffff"
 
 
+def lectionary_footer(cal, lectionary: str) -> str:
+    """The lectionary line under a wheel."""
+    from liturgical_calendar.german import LECTIONARY_LABELS, is_german, reihe_for
+    if is_german(lectionary):
+        yr = getattr(cal, "advent_year", None)
+        reihe = f" \u2014 Predigtreihe {reihe_for(yr)}" if yr is not None else ""
+        return f"{LECTIONARY_LABELS[lectionary]}{reihe}"
+    series = getattr(cal, "series", "")
+    return "One-Year Historic Lectionary" if lectionary == "one_year" \
+        else f"Three-Year Lectionary — Series {series}" if series else "Three-Year Lectionary"
+
+
 def _shorten(name: str, limit: int = 52) -> str:
     if len(name) <= limit:
         return name
@@ -189,6 +208,7 @@ def build_wheel_svg(
     include_minor: bool = False,
     emblem_href: str | None = None,
     dates: str = DEFAULT_DATE_STYLE,
+    season_bands: dict | None = None,
 ) -> str:
     """
     Build the wheel as an SVG string.
@@ -212,6 +232,8 @@ def build_wheel_svg(
         One of ``DATE_STYLES`` (see above); anything else falls back to
         ``DEFAULT_DATE_STYLE``.  Event dicts need ``date`` for any style but
         ``none``.
+    season_bands : dict, optional
+        Season → colour of the outer band; defaults to the LSB palette.
     """
     # Weekdays with their own propers are never drawn: the wheel is a wheel of
     # Sundays and festivals.
@@ -321,7 +343,7 @@ def build_wheel_svg(
             season = evs[seg_start].get("season", "")
             a0 = start + seg_start * step
             a1 = start + i * step
-            band = _SEASON_BAND.get(season, "#6b6b6b")
+            band = (season_bands or _SEASON_BAND).get(season, "#6b6b6b")
             parts.append(
                 f'<path d="{_annular_sector(cx, cy, R_band_in, R_band_out, a0, a1)}" '
                 f'fill="{band}" stroke="{CREAM}" stroke-width="1.4"/>'
@@ -456,9 +478,7 @@ def build_wheel_svg(
         subtitle = f"{yr}–{yr + 1} Calendar of the Christian Year"
     else:
         subtitle = "Calendar of the Christian Year"
-    series = getattr(cal, "series", "")
-    lect_lbl = "One-Year Historic Lectionary" if lectionary == "one_year" \
-        else f"Three-Year Lectionary — Series {series}" if series else "Three-Year Lectionary"
+    lect_lbl = lectionary_footer(cal, lectionary)
 
     parts.append(
         f'<text x="{_fmt(cx)}" y="66" text-anchor="middle" '

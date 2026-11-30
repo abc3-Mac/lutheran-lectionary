@@ -7,7 +7,7 @@ import os
 import sys
 from datetime import date, datetime, timedelta
 from functools import lru_cache
-from flask import Flask, render_template, request, send_file, jsonify, abort
+from flask import Flask, render_template, request, send_file, jsonify, abort, redirect
 import io
 
 # When launched from inside a macOS .app bundle, __file__ is inside Resources/.
@@ -23,11 +23,16 @@ from liturgical_calendar.data.hymn_of_the_day import hymn_of_the_day
 from liturgical_calendar.data.civil_holidays import civil_holidays_for
 from liturgical_calendar.data.commemorations import commemoration_for_date, format_commemoration
 from liturgical_calendar.utils import parse_readings, file_label, season_color_class, bg_url
+from liturgical_calendar.german import (GERMAN_LECTIONARIES, LECTIONARY_LABELS, parse_german_readings, reihe_for,
+                                        search_haystack, search_matches, weekday_name)
+from liturgical_calendar.german_names import short_name as short_german_name
+from liturgical_calendar.german_refs import to_english
 
 app = Flask(__name__, template_folder=os.path.join(_HERE, "templates"),
             static_folder=os.path.join(_HERE, "static"))
 app.jinja_env.globals.update(
-    enumerate=enumerate, bg_url=bg_url, format_commemoration=format_commemoration
+    enumerate=enumerate, bg_url=bg_url, format_commemoration=format_commemoration,
+    german_labels=LECTIONARY_LABELS, german_reihe=reihe_for, german_ref=to_english,
 )
 
 
@@ -76,6 +81,9 @@ SERIES_CHOICES = [
     ("one_year",   "One-Year (Historic) Series"),
 ]
 
+# Every lectionary the selectors offer: the two LSB series plus the German orders.
+ALL_SERIES_CHOICES = SERIES_CHOICES + [(k, LECTIONARY_LABELS[k]) for k in GERMAN_LECTIONARIES]
+
 MIN_YEAR = 1583
 MAX_YEAR = 2299
 
@@ -115,6 +123,10 @@ def _events_for_display(cal: LiturgicalCalendar, lectionary: str, include_minor:
         ev["date_str"]    = ev["date"].strftime("%b %-d, %Y")
         ev["day_of_week"] = ev["date"].strftime("%A")
         readings_raw = ev.get("readings")
+        if lectionary in GERMAN_LECTIONARIES:
+            ev["readings_parsed"] = parse_german_readings(readings_raw)
+            ev["hymn"] = ev.get("wochenlied")
+            continue
 
         # One-Year series: readings come from one_year data
         if lectionary == "one_year":
@@ -235,7 +247,7 @@ def index():
         current_advent_year=current_advent_year,
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
-        series_choices=SERIES_CHOICES,
+        series_choices=ALL_SERIES_CHOICES,
         show_commemorations=_show_commemorations(),
     )
 
@@ -269,7 +281,7 @@ def calendar_view():
         show_commemorations=show_comm,
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
-        series_choices=SERIES_CHOICES,
+        series_choices=ALL_SERIES_CHOICES,
     )
 
 
@@ -312,6 +324,9 @@ def _lookup_result(d: date, lectionary: str):
             "source":        mf.get("source"),
         }
 
+    if lectionary in GERMAN_LECTIONARIES:
+        return _german_lookup_result(cal, d, info, lectionary), None
+
     result = {
         "date":            d,
         "date_str":        d.strftime("%A, %B %-d, %Y"),
@@ -346,6 +361,86 @@ def _lookup_result(d: date, lectionary: str):
         "alternate":       None if is_weekday else _alternate_for_display(cal, d, slot, lectionary),
     }
     return result, None
+
+
+_GERMAN_FIELDS = ("lectionary", "farbe", "festzeit", "wochenspruch", "wochenpsalm", "wochenlied",
+                  "hallelujavers", "reihe", "predigttext", "predigtreihen", "single_source",
+                  "selk_rulings", "selk_note")
+
+
+def _german_lookup_result(cal, d: date, info: dict, lectionary: str) -> dict:
+    """The lookup display dict for the German orders (ogtl / selk): the LSB keys where they
+    apply, plus the German fields (Wochenspruch, Wochenlied, Predigttext, SELK rulings ...)."""
+    is_weekday = info.get("is_weekday", False)
+    gov_date = info.get("governing_date")
+    sun_name = info.get("name", info["slot"])
+    mf = info.get("minor_feast")
+    minor_feast = None
+    if mf:
+        minor_feast = {
+            "slot":            mf.get("slot"),
+            "name":            mf.get("name", ""),
+            "also":            mf.get("also") or [],
+            "color":           mf.get("color") or "",
+            "color_class":     season_color_class(mf.get("color") or ""),
+            "readings_parsed": parse_german_readings(mf.get("readings")),
+            "collect": None, "introit_text": None, "gradual": None, "source": mf.get("source"),
+            **{k: mf.get(k) for k in _GERMAN_FIELDS if k in mf},
+        }
+    alts = info.get("alternatives") or []
+    alternate = None
+    if alts and not is_weekday:
+        a = alts[0]
+        alternate = {
+            "slot":            a["slot"],
+            "name":            a["name"],
+            "note":            f"Also appointed for this day: {a['name']}.",
+            "readings_parsed": parse_german_readings(a.get("readings")),
+            "hymn_of_the_day": a.get("wochenlied"),
+            "collect": None, "introit": None, "gradual": None,
+        }
+    result = {
+        "date":            d,
+        "date_str":        d.strftime("%A, %B %-d, %Y"),
+        "slot":            info["slot"],
+        "church_year":     info["church_year"],
+        "series":          info["series"],
+        "name":            weekday_name(sun_name) if is_weekday else sun_name,
+        "sun_name":        sun_name,
+        "short_name":      short_german_name(sun_name),
+        "governing_date":  gov_date,
+        "is_weekday":      is_weekday,
+        "eve_of":          None,
+        "other_services":  [
+            {"slot": o["slot"], "name": o["name"],
+             "readings_parsed": parse_german_readings(o["readings"]),
+             "hymn_of_the_day": o.get("wochenlied")}
+            for o in info.get("other_services", [])
+        ],
+        "alternatives":    [{"slot": a["slot"], "name": a["name"], "readings": a["readings"],
+                             "wochenlied": a.get("wochenlied")} for a in alts],
+        "season":          info.get("season") or "",
+        "color":           info.get("color") or "",
+        "color_class":     season_color_class(info.get("color") or ""),
+        "readings_parsed": parse_german_readings(info.get("readings")),
+        "readings":        info.get("readings"),
+        "file_label":      cal.file_label(gov_date or d, lectionary=lectionary),
+        "minor_feast":     minor_feast,
+        "commemoration":   None,
+        "civil_holidays":  civil_holidays_for(d),
+        "collect":         None,
+        "introit":         None,
+        "gradual":         None,
+        "source":          info.get("source"),
+        "daily":           None,
+        "hymn_of_the_day": info.get("wochenlied"),
+        "alternate":       alternate,
+        "german":          True,
+    }
+    for k in _GERMAN_FIELDS:
+        if k in info:
+            result[k] = info[k]
+    return result
 
 
 def _alternate_for_display(cal, d, slot, lectionary):
@@ -410,7 +505,7 @@ def lookup():
         error=error,
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
-        series_choices=SERIES_CHOICES,
+        series_choices=ALL_SERIES_CHOICES,
         today=date.today().strftime("%Y-%m-%d"),
         show_commemorations=_show_commemorations(),
     )
@@ -435,7 +530,7 @@ def day_permalink(date_str):
         error=error,
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
-        series_choices=SERIES_CHOICES,
+        series_choices=ALL_SERIES_CHOICES,
         today=date.today().strftime("%Y-%m-%d"),
         permalink=True,
         show_commemorations=_show_commemorations(),
@@ -464,7 +559,7 @@ def day_pdf(date_str):
         from pdf_gen import build_day_card_pdf   # card is the default style
         buf = build_day_card_pdf(result, lectionary, violet_advent=violet)
         style_tag = ""
-    lect_tag = "1yr" if lectionary == "one_year" else "3yr"
+    lect_tag = "1yr" if lectionary == "one_year" else lectionary if lectionary in GERMAN_LECTIONARIES else "3yr"
     filename = f"Propers_{date_str}_{lect_tag}{style_tag}.pdf"
     return send_file(buf, mimetype="application/pdf",
                      as_attachment=True, download_name=filename)
@@ -480,9 +575,17 @@ def search():
         advent_year = _current_advent_year()
     advent_year = max(MIN_YEAR, min(MAX_YEAR, advent_year))
 
+    # The selected lectionary: a German order searches that order alone (German day names with
+    # or without umlauts, Latin Sunday names, German or English references); anything else
+    # searches both LSB series as before.
+    search_lect = request.args.get("lectionary", "")
+    if search_lect not in GERMAN_LECTIONARIES:
+        search_lect = ""
     show_comm = _show_commemorations()
     results = []
-    if len(q) >= 2:
+    if len(q) >= 2 and search_lect:
+        results = _german_search(q, advent_year, search_lect)
+    elif len(q) >= 2:
         needle = q.lower()
         cal = get_calendar(advent_year)
         seen = set()
@@ -541,11 +644,38 @@ def search():
         q=q,
         advent_year=advent_year,
         results=results,
+        search_lect=search_lect,
         show_commemorations=show_comm,
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
-        series_choices=SERIES_CHOICES,
+        series_choices=ALL_SERIES_CHOICES,
     )
+
+
+def _german_search(q: str, advent_year: int, lectionary: str) -> list[dict]:
+    """Search one German order's church year (every placed day: leading, alternative, other
+    services and lesser feasts) by day name, Latin Sunday name or reference."""
+    cal = get_calendar(advent_year)
+    results, seen = [], set()
+    for ev in cal.all_events(include_minor=True, lectionary=lectionary):
+        if not search_matches(q, search_haystack(ev)):
+            continue
+        key = (ev["date"], ev["name"])
+        if key in seen:
+            continue
+        seen.add(key)
+        results.append({
+            "date":        ev["date"],
+            "date_str":    ev["date"].strftime("%a, %b %-d, %Y"),
+            "name":        ev["name"],
+            "season":      ev.get("season") or "",
+            "color_class": season_color_class(ev.get("color") or "Green"),
+            "lectionary":  lectionary,
+            "lect_label":  LECTIONARY_LABELS[lectionary],
+            "introit":     None,
+            "form":        ev.get("form"),
+        })
+    return results
 
 
 @app.route("/pdf")
@@ -591,7 +721,9 @@ def _wheel_params():
     style = request.args.get("style", DEFAULT_WHEEL_STYLE)
     if style not in WHEEL_STYLES:
         style = DEFAULT_WHEEL_STYLE
-    include_commemorations = _show_commemorations() if style == "weeks" else False
+    # LSB commemorations belong to the LSB series; the German orders do not show them.
+    include_commemorations = (_show_commemorations() if style == "weeks"
+                              and lectionary not in GERMAN_LECTIONARIES else False)
     return advent_year, lectionary, include_minor, dates, style, include_commemorations
 
 
@@ -600,16 +732,26 @@ def _build_wheel(advent_year, lectionary, include_minor, dates="range",
                  include_commemorations=False):
     cal    = get_calendar(advent_year)
     events = _events_for_display(cal, lectionary, include_minor)
+    extra = {}
+    if lectionary in GERMAN_LECTIONARIES:
+        # One wedge per day: the leading day and (under the minor-feasts switch) the lesser
+        # feasts; alternatives and other services of the same date are not drawn.
+        from liturgical_calendar.wheel import GERMAN_SEASON_BAND
+        events = [ev for ev in events if ev.get("form") in ("main", "lesser")]
+        # Little room on a wheel: the short German forms ("1. So. n. Trinitatis", "Pfingstsonntag").
+        from liturgical_calendar.german_names import short_name
+        events = [dict(ev, name=short_name(ev["name"])) for ev in events]
+        extra["season_bands"] = GERMAN_SEASON_BAND
     if style == "weeks":
         from liturgical_calendar.wheel_weeks import build_weeks_wheel_svg
         svg = build_weeks_wheel_svg(cal, events, lectionary,
                                     include_minor=include_minor,
                                     commemorations=include_commemorations,
-                                    include_links=include_links)
+                                    include_links=include_links, **extra)
     else:
         from liturgical_calendar.wheel import build_wheel_svg
         svg = build_wheel_svg(cal, events, lectionary,
-                              include_minor=include_minor, dates=dates)
+                              include_minor=include_minor, dates=dates, **extra)
     return cal, svg
 
 
@@ -632,7 +774,7 @@ def wheel_view():
         date_style_choices=DATE_STYLE_CHOICES,
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
-        series_choices=SERIES_CHOICES,
+        series_choices=ALL_SERIES_CHOICES,
     )
 
 
@@ -712,7 +854,11 @@ def api_today():
     # Use calendar's file_label for correct ordinal naming of Proper/Trinity Sundays
     lbl = cal.file_label(gov_date or today, lectionary=lectionary)
 
-    display_name = f"Week of {sun_name}" if is_weekday else sun_name
+    german = lectionary in GERMAN_LECTIONARIES
+    if german:
+        display_name = weekday_name(sun_name) if is_weekday else sun_name
+    else:
+        display_name = f"Week of {sun_name}" if is_weekday else sun_name
 
     mf = info.get("minor_feast")
     minor_feast = None
@@ -733,8 +879,9 @@ def api_today():
         "minor_feast":  minor_feast,
         "commemoration": info.get("commemoration"),
         "civil_holidays": civil_holidays_for(today),
-        "daily":        _daily_for_display(today),
-        "hymn_of_the_day": hymn_of_the_day(info["slot"], lectionary, info.get("series")),
+        "daily":        None if german else _daily_for_display(today),
+        "hymn_of_the_day": (info.get("wochenlied") if lectionary in GERMAN_LECTIONARIES
+                            else hymn_of_the_day(info["slot"], lectionary, info.get("series"))),
     })
 
 
@@ -823,14 +970,41 @@ def _occasions_section():
     return {"season": "Occasions", "events": occasions}
 
 
+def _german_propers_sections(advent_year: int, lectionary: str):
+    """Every placed day of a German order's church year (leading days, alternatives, other
+    services and lesser feasts), in date order and grouped by season: readings, Wochenspruch,
+    Wochenlied and the sermon text of the year's Predigtreihe."""
+    cal = get_calendar(advent_year)
+    events = _events_for_display(cal, lectionary, include_minor=True)
+    for ev in events:
+        ev["date_str"] = ev["date"].strftime("%a, %b %-d, %Y")
+        ev["season"] = ev.get("season") or ""
+    return _group_by_season(events)
+
+
 @app.route("/propers")
 def propers():
-    """One-year propers reference page — all Sundays with introit + collect."""
+    """One-year propers reference page — all Sundays with introit + collect.
+    For a German order (?lectionary=ogtl|selk): its year table instead."""
     try:
         advent_year = int(request.args.get("year", _current_advent_year()))
     except ValueError:
         advent_year = _current_advent_year()
     advent_year = max(MIN_YEAR, min(MAX_YEAR, advent_year))
+    lectionary = request.args.get("lectionary", "one_year")
+    if lectionary in GERMAN_LECTIONARIES:
+        sections = _german_propers_sections(advent_year, lectionary)
+        return render_template(
+            "propers_german.html",
+            advent_year=advent_year,
+            sections=sections,
+            n_days=sum(len(s["events"]) for s in sections),
+            reihe=reihe_for(advent_year),
+            min_year=MIN_YEAR,
+            max_year=MAX_YEAR,
+            series_choices=ALL_SERIES_CHOICES,
+            lectionary=lectionary,
+        )
     sections = _propers_sections(advent_year) + [_occasions_section()]
 
     return render_template(
@@ -839,7 +1013,7 @@ def propers():
         sections=sections,
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
-        series_choices=SERIES_CHOICES,
+        series_choices=ALL_SERIES_CHOICES,
         lectionary="one_year",
     )
 
@@ -852,6 +1026,14 @@ def propers_pdf():
     except ValueError:
         advent_year = _current_advent_year()
     advent_year = max(MIN_YEAR, min(MAX_YEAR, advent_year))
+    lectionary = request.args.get("lectionary", "one_year")
+    if lectionary in GERMAN_LECTIONARIES:
+        from pdf_gen import build_german_propers_pdf
+        sections = _german_propers_sections(advent_year, lectionary)
+        buf = build_german_propers_pdf(advent_year, lectionary, sections)
+        filename = f"German_Propers_{advent_year}-{advent_year+1}_{lectionary}.pdf"
+        return send_file(buf, mimetype="application/pdf",
+                         as_attachment=True, download_name=filename)
     sections = _propers_sections(advent_year) + [_occasions_section()]
 
     from pdf_gen import build_propers_pdf
@@ -929,7 +1111,7 @@ def settings():
     """Browser-stored preferences page (no server state)."""
     return render_template("settings.html",
                            min_year=MIN_YEAR, max_year=MAX_YEAR,
-                           series_choices=SERIES_CHOICES)
+                           series_choices=ALL_SERIES_CHOICES)
 
 
 @app.route("/daily")
@@ -949,7 +1131,7 @@ def daily_page():
         show_commemorations=_show_commemorations(),
         min_year=MIN_YEAR,
         max_year=MAX_YEAR,
-        series_choices=SERIES_CHOICES,
+        series_choices=ALL_SERIES_CHOICES,
     )
 
 
@@ -981,12 +1163,17 @@ def export_ical():
     lectionary    = request.args.get("lectionary", "three_year")
     include_daily = request.args.get("daily", "0") == "1"
     include_civil = request.args.get("civil", "0") == "1"
+    include_minor = request.args.get("minor", "1") == "1"   # German orders only
 
     ics_bytes = build_ical_year(advent_year, lectionary,
                                 include_daily=include_daily,
-                                include_civil=include_civil)
-    lect_tag  = "3yr" if lectionary == "three_year" else "1yr"
-    filename  = f"LCMS_Lectionary_{advent_year}-{advent_year+1}_{lect_tag}.ics"
+                                include_civil=include_civil,
+                                include_minor=include_minor)
+    if lectionary in GERMAN_LECTIONARIES:
+        filename = f"German_Lectionary_{advent_year}-{advent_year+1}_{lectionary}.ics"
+    else:
+        lect_tag  = "3yr" if lectionary == "three_year" else "1yr"
+        filename  = f"LCMS_Lectionary_{advent_year}-{advent_year+1}_{lect_tag}.ics"
     return send_file(
         io.BytesIO(ics_bytes),
         mimetype="text/calendar",
@@ -1006,8 +1193,10 @@ def export_ical_subscribe():
     lectionary    = request.args.get("lectionary", "three_year")
     include_daily = request.args.get("daily", "0") == "1"
     include_civil = request.args.get("civil", "0") == "1"
+    include_minor = request.args.get("minor", "1") == "1"   # German orders only
     ics_bytes  = build_ical_subscription(lectionary, include_daily=include_daily,
-                                         include_civil=include_civil)
+                                         include_civil=include_civil,
+                                         include_minor=include_minor)
     response   = app.response_class(
         ics_bytes,
         mimetype="text/calendar",
@@ -1673,8 +1862,17 @@ def lent_ferial_day_pdf(date_str):
 
 @app.route("/lent/passion")
 def lent_passion():
-    """The CSB 1917 Passion History — seven Parts, with a schedule toggle."""
+    """The CSB 1917 Passion History — seven Parts, with a schedule toggle.
+
+    Under a German order (?lectionary=ogtl|selk) the Passion page is the 1888 Kirchen-Gesangbuch
+    harmony instead; ?view=csb keeps the CSB page reachable there too, with a link back."""
     from liturgical_calendar.data import passion_history as PH
+    lectionary = request.args.get("lectionary", "")
+    german = lectionary if lectionary in GERMAN_PASSION_LECTIONARIES else ""
+    if german and request.args.get("view") != "csb":
+        return redirect(f"/lent/passionsharmonie?lectionary={german}")
+    # Extra query string for the German view's own links; empty (no bytes) for the LSB series.
+    lect_qs = f"&lectionary={german}&view=csb" if german else ""
     schedule = request.args.get("schedule", "wednesdays")
     if schedule not in PH.SCHEDULES:
         schedule = "wednesdays"
@@ -1691,6 +1889,8 @@ def lent_passion():
         })
     return render_template(
         "passion_history.html",
+        german=german,
+        lect_qs=lect_qs,
         year=year,
         schedule=schedule,
         schedules=PH.SCHEDULES,
@@ -1704,6 +1904,47 @@ def lent_passion():
         min_year=MIN_YEAR + 1,
         max_year=MAX_YEAR,
     )
+
+
+GERMAN_PASSION_LECTIONARIES = ("ogtl", "selk")
+
+
+def _passionsharmonie_data():
+    """The 1888 Kirchen-Gesangbuch Passion harmony as one plain structure (page + API)."""
+    from liturgical_calendar.data import passionsharmonie_1888 as PHG
+    return {
+        "title": PHG.TITLE,
+        "title_fraktur": PHG.TITLE_FRAKTUR,
+        "edition": PHG.EDITION,
+        "citation": PHG.SOURCE_CITATION,
+        "scan_url": PHG.SCAN_URL,
+        "public_domain": True,
+        "schedule": None,
+        "schedule_note": "The source prints five Lectionen without assigning them to days.",
+        "word_count": PHG.WORD_COUNT,
+        "lectionen": [
+            {"n": L["n"], "anchor": L["anchor"], "heading": L["heading"],
+             "paragraphs": list(L["paragraphs"]),
+             # the same text with the long s (ſ) of the 1888 print, for a Fraktur display
+             "heading_fraktur": L["heading_fraktur"],
+             "paragraphs_fraktur": list(L["paragraphs_fraktur"])}
+            for L in PHG.LECTIONEN
+        ],
+    }
+
+
+@app.route("/lent/passionsharmonie")
+def lent_passionsharmonie():
+    """The German Passion harmony of the Kirchen-Gesangbuch (St. Louis, 1888), five Lectionen."""
+    lectionary = request.args.get("lectionary", "")
+    german = lectionary if lectionary in GERMAN_PASSION_LECTIONARIES else ""
+    return render_template("passionsharmonie.html", ph=_passionsharmonie_data(), german=german)
+
+
+@app.route("/api/passionsharmonie")
+def api_passionsharmonie():
+    """The 1888 Passion harmony as JSON: title, edition, citation, five Lectionen with paragraphs."""
+    return jsonify(_passionsharmonie_data())
 
 
 @app.route("/lent/sources")

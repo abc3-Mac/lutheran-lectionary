@@ -13,6 +13,14 @@
       <input type="number" name="year" value="{{ advent_year }}"
              min="{{ min_year }}" max="{{ max_year }}" style="width:5rem;">
     </label>
+    <label>Lectionary
+      <select name="lectionary">
+        <option value="one_year" selected>One-Year (Historic) Series</option>
+        {% for val, label in german_labels.items() %}
+        <option value="{{ val }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
     <button type="submit" class="btn btn-sm">Go</button>
     <a href="/calendar?year={{ advent_year }}&lectionary=one_year" class="btn btn-sm btn-outline">← Calendar</a>
     <button class="btn btn-sm btn-outline" onclick="window.print();return false;" type="button">🖨 Print</button>

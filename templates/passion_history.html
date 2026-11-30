@@ -36,19 +36,23 @@
 
 <div class="toolbar" style="gap:0.75rem; flex-wrap:wrap;">
   <div class="ph-toggle">
-    <a href="/lent/passion?schedule=wednesdays&year={{ year }}" class="{{ 'active' if schedule == 'wednesdays' }}">Wednesdays of Lent</a>
-    <a href="/lent/passion?schedule=holy_week&year={{ year }}" class="{{ 'active' if schedule == 'holy_week' }}">Holy Week</a>
+    <a href="/lent/passion?schedule=wednesdays&year={{ year }}{{ lect_qs }}" class="{{ 'active' if schedule == 'wednesdays' }}">Wednesdays of Lent</a>
+    <a href="/lent/passion?schedule=holy_week&year={{ year }}{{ lect_qs }}" class="{{ 'active' if schedule == 'holy_week' }}">Holy Week</a>
   </div>
   <form action="/lent/passion" method="get" class="toolbar-form">
-    <input type="hidden" name="schedule" value="{{ schedule }}">
-    <a href="/lent/passion?schedule={{ schedule }}&year={{ prev_year }}" class="btn btn-sm btn-outline" title="Previous year">←</a>
+    <input type="hidden" name="schedule" value="{{ schedule }}">{% if german %}<input type="hidden" name="lectionary" value="{{ german }}"><input type="hidden" name="view" value="csb">{% endif %}
+    <a href="/lent/passion?schedule={{ schedule }}&year={{ prev_year }}{{ lect_qs }}" class="btn btn-sm btn-outline" title="Previous year">←</a>
     <label>Year <input type="number" name="year" value="{{ year }}" min="{{ min_year }}" max="{{ max_year }}" style="width:5.5rem;"></label>
     <button type="submit" class="btn btn-sm">Go</button>
-    <a href="/lent/passion?schedule={{ schedule }}&year={{ next_year }}" class="btn btn-sm btn-outline" title="Next year">→</a>
+    <a href="/lent/passion?schedule={{ schedule }}&year={{ next_year }}{{ lect_qs }}" class="btn btn-sm btn-outline" title="Next year">→</a>
     <a href="/lent" class="btn btn-sm btn-outline">← Historic Lent</a>
   </form>
 </div>
-
+{% if german %}<p class="ph-rubrics" style="border-left-color:#c9a44c;">For the German orders the Passion page is the
+  <a href="/lent/passionsharmonie?lectionary={{ german }}"><em>Geschichte des Leidens und Sterbens</em></a> in five Lectionen
+  from the Missouri Synod's <em>Kirchen-Gesangbuch</em> (St. Louis, 1888), in German. This page is the
+  CSB's seven-Part arrangement, with English (KJV) passages.</p>
+{% endif %}
 <p style="font-size:0.9rem;max-width:52rem;">{{ schedules[schedule].blurb }}
   The seven Parts and their rubrics are those of the CSB; the text of each Part is the
   <strong>{{ bible_version }}</strong> the arrangement follows — tap any reference to read it, or see the
