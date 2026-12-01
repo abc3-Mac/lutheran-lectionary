@@ -32,7 +32,7 @@ _RULES = [
     (r"^Tag des Evangelisten ", "Evangelist "),
     (r"^Tag des Erzmärtyrers ", "Erzmärtyrer "),
     (r"^Tag der unschuldigen Kinder$", "Unschuldige Kinder"),
-    (r"^Tag der ", ""),
+    (r"^Tag der (?=[A-ZÄÖÜ])", ""),          # not before an adjective ("Tag der deutschen Einheit")
     (r" des Jüngeren$", " d. J."),
     (r" des Älteren$", " d. Ä."),
 ]

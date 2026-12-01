@@ -50,7 +50,7 @@
 (function () {
   let saved = null;
   try { saved = localStorage.getItem('lcms_lectionary'); } catch (e) {}
-  if (saved === 'ogtl' || saved === 'selk') {
+  if (saved === 'ogtl' || saved === 'selk' || saved === 'wue') {
     document.getElementById('lent-passion-card').href = '/lent/passion?lectionary=' + saved;
   }
 })();

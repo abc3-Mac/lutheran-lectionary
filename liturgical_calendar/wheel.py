@@ -149,11 +149,11 @@ def _text_on(fill: str) -> str:
 
 def lectionary_footer(cal, lectionary: str) -> str:
     """The lectionary line under a wheel."""
-    from liturgical_calendar.german import LECTIONARY_LABELS, is_german, reihe_for
+    from liturgical_calendar.german import WHEEL_LABELS, is_german, reihe_for
     if is_german(lectionary):
         yr = getattr(cal, "advent_year", None)
         reihe = f" \u2014 Predigtreihe {reihe_for(yr)}" if yr is not None else ""
-        return f"{LECTIONARY_LABELS[lectionary]}{reihe}"
+        return f"{WHEEL_LABELS[lectionary]}{reihe}"
     series = getattr(cal, "series", "")
     return "One-Year Historic Lectionary" if lectionary == "one_year" \
         else f"Three-Year Lectionary — Series {series}" if series else "Three-Year Lectionary"

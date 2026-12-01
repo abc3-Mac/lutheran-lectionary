@@ -286,6 +286,8 @@ def _german_week_cell(ev: dict) -> str:
         bits.append(f"<b>Wochenspruch</b> {_x(ev['wochenspruch'])}")
     if ev.get("predigttext"):
         bits.append(f"<b>Predigtreihe {_x(ev.get('reihe'))}</b> {_x(ev['predigttext'])}")
+    if ev.get("wue_reihe"):
+        bits.append(f"<b>W</b> {_x(ev['wue_reihe'])}")
     if ev.get("wochenlied"):
         bits.append(_x(ev["wochenlied"][0]))
     for r in ev.get("selk_rulings") or []:
@@ -482,6 +484,12 @@ def build_german_propers_pdf(advent_year: int, lectionary: str, sections: list) 
                "Wochenlied", f"Sermon text (Predigtreihe {reihe})"]
     col_widths = [0.62 * inch, 1.55 * inch, 1.10 * inch, 0.95 * inch, 1.10 * inch, 1.10 * inch,
                   0.80 * inch, 1.70 * inch, 1.18 * inch]
+    wue = lectionary == "wue"
+    if wue:   # Württemberg: a W column; the other columns give up the room
+        from liturgical_calendar.german import WUE_W_LABEL
+        headers.append(WUE_W_LABEL)
+        col_widths = [0.58 * inch, 1.40 * inch, 1.00 * inch, 0.85 * inch, 1.00 * inch, 1.00 * inch,
+                      0.75 * inch, 1.55 * inch, 1.00 * inch, 1.07 * inch]
     rows = [[Paragraph(h, HEAD_STYLE) for h in headers]]
     styles = []
     for sec in sections:
@@ -503,7 +511,7 @@ def build_german_propers_pdf(advent_year: int, lectionary: str, sections: list) 
             if notes:
                 name += "<br/>" + "<br/>".join(notes)
             rows.append([
-                _cell(ev["date"].strftime("%a %b %-d")),
+                _cell(ev["date"].strftime("%a %b %-d") if ev.get("date") else _x(ev.get("date_str"))),
                 _cell(name, bold=form == "main"),
                 _cell(_x(_ref_text(rp, "First Reading"))),
                 _cell(_x(_ref_text(rp, "Psalm"))),
@@ -512,7 +520,7 @@ def build_german_propers_pdf(advent_year: int, lectionary: str, sections: list) 
                 _cell(_x(ev.get("wochenspruch"))),
                 _cell("<br/>".join(_x(h) for h in ev.get("wochenlied") or [])),
                 _cell(_x(ev.get("predigttext"))),
-            ])
+            ] + ([_cell(_x(ev.get("wue_reihe")))] if wue else []))
             color = ev.get("color") or ""
             bg = COLOR_OVERRIDES.get(color, SEASON_COLORS["Christmas"])[0]
             styles.append(("LINEBEFORE", (0, len(rows) - 1), (0, len(rows) - 1), 3, bg))
@@ -529,7 +537,9 @@ def build_german_propers_pdf(advent_year: int, lectionary: str, sections: list) 
         "Ordnung gottesdienstlicher Texte und Lieder (EKD/VELKD/UEK, 2018)"
         + (" with the exceptions of SELK synod paper 203 (2018); Wochenlied omitted (SELK hymnal "
            "numbers differ)" if lectionary == "selk" else "")
-        + "; references via kirchenjahr-evangelisch.de. References and hymn numbers only.",
+        + "; references via kirchenjahr-evangelisch.de"
+        + (f"; {_wue_source()} (W text, theme titles, colours, hymns)" if wue else "")
+        + ". References and hymn numbers only.",
         _style("Normal", fontSize=7, textColor=colors.HexColor("#888888"), spaceBefore=8)))
     doc.build(story)
     buf.seek(0)
@@ -545,7 +555,13 @@ def _reihe(advent_year: int) -> str:
     return reihe_for(advent_year)
 
 
-_GERMAN_PDF_LABELS = {"ogtl": "German Order (OGTL, EKD 2018)", "selk": "German Order — SELK"}
+_GERMAN_PDF_LABELS = {"ogtl": "German Order (OGTL, EKD 2018)", "selk": "German Order — SELK",
+                      "wue": "German Order — Württemberg"}
+
+
+def _wue_source() -> str:
+    from liturgical_calendar.german import WUE_SOURCE
+    return WUE_SOURCE
 _GERMAN_RULING_LABELS = {"ot": "First Reading", "ep": "Epistle", "go": "Gospel"}
 
 
@@ -573,9 +589,14 @@ def _german_blocks(result: dict) -> list:
         pairs.append(("Hallelujavers", _x(result["hallelujavers"])))
     if result.get("predigttext"):
         pairs.append((f"Sermon text (Predigtreihe {_x(result.get('reihe'))})", _x(result["predigttext"])))
+    if result.get("wue_reihe"):
+        from liturgical_calendar.german import WUE_W_LABEL
+        pairs.append((WUE_W_LABEL, _x(result["wue_reihe"])))
     lines = []
     if result.get("wochenlied"):
         lines.append("<b>Wochenlied:</b> " + " <i>or</i> ".join(_x(h) for h in result["wochenlied"]))
+    if result.get("wue_wochenpsalm"):
+        lines.append("<b>Wochenpsalm:</b> " + " <i>or</i> ".join(_x(h) for h in result["wue_wochenpsalm"]))
     if result.get("predigtreihen"):
         lines.append("<b>Predigtreihen:</b> " + " &nbsp;·&nbsp; ".join(
             (f"<b>{_x(r)}: {_x(ref)}</b>" if r == result.get("reihe") else f"{_x(r)}: {_x(ref)}")
@@ -592,6 +613,8 @@ def _german_blocks(result: dict) -> list:
         selk.append(f"<b>SELK {lbl}:</b> {txt}")
     if selk:
         blocks.append(("SELK Rulings", "lines", selk))
+    if result.get("wue_notes") and not result.get("is_weekday"):
+        blocks.append(("Württemberg Rubrics", "lines", [_x(n) for n in result["wue_notes"]]))
 
     def reading_pairs(readings):
         return [(r["label"], " <i>or</i> ".join(_x(x) for x in [r["ref"]] + list(r.get("alts") or [])))
@@ -606,9 +629,13 @@ def _german_blocks(result: dict) -> list:
         blocks.append((f"Also Appointed: {_x(alt['name'])}", "pairs+lines",
                        (reading_pairs(alt.get("readings")), extra)))
     for svc in result.get("other_services") or []:
-        blocks.append((f"Also Appointed: {_x(svc['name'])}", "pairs+lines",
-                       ([(r["label"], " <i>or</i> ".join(_x(x) for x in [r["ref"]] + list(r.get("alts") or [])))
-                         for r in svc.get("readings_parsed") or []], [])))
+        svc_pairs = [(r["label"], " <i>or</i> ".join(_x(x) for x in [r["ref"]] + list(r.get("alts") or [])))
+                     for r in svc.get("readings_parsed") or []]
+        if svc.get("wue_reihe"):
+            from liturgical_calendar.german import WUE_W_LABEL
+            svc_pairs.append((WUE_W_LABEL, _x(svc["wue_reihe"])))
+        title = f" — {_x(svc['title'])}" if svc.get("title") else ""
+        blocks.append((f"Also Appointed: {_x(svc['name'])}{title}", "pairs+lines", (svc_pairs, [])))
     mf = result.get("minor_feast")
     if mf:
         names = ", ".join(_x(n) for n in [mf.get("name")] + list(mf.get("also") or []))
@@ -641,7 +668,9 @@ def _day_citation(result: dict, lectionary: str) -> str:
     if lectionary in _GERMAN_PDF_LABELS:
         return ("Readings per the Ordnung gottesdienstlicher Texte und Lieder (EKD/VELKD/UEK, 2018)"
                 + (" with the exceptions of SELK synod paper 203 (2018)" if lectionary == "selk" else "")
-                + "; references via kirchenjahr-evangelisch.de. References and hymn numbers only.")
+                + "; references via kirchenjahr-evangelisch.de"
+                + (f"; {_wue_source()} (W text, theme titles, colours, hymns)" if lectionary == "wue" else "")
+                + ". References and hymn numbers only.")
     has_csb = lectionary == "one_year" and (
         result.get("introit") or result.get("collect") or result.get("gradual"))
     if has_csb:
@@ -695,6 +724,7 @@ def build_day_pdf(result: dict, lectionary: str, violet_advent: bool = True) -> 
 
     story = [
         Paragraph(result.get("name", ""), title_style),
+    ] + ([Paragraph(f"<i>{_x(result['title'])}</i>", sub_style)] if result.get("title") else []) + [
         Paragraph(f"{result.get('date_str', '')} &nbsp;·&nbsp; {result.get('season', '')} "
                   f"&nbsp;·&nbsp; {result.get('church_year', '')} Church Year "
                   f"&nbsp;·&nbsp; {series_label}", sub_style),
@@ -839,6 +869,7 @@ def build_day_card_pdf(result: dict, lectionary: str, violet_advent: bool = True
     header = [
         Paragraph(result.get("date_str", ""), s_date),
         Paragraph(result.get("name", ""), s_title),
+    ] + ([Paragraph(f"<i>{_x(result['title'])}</i>", s_date)] if result.get("title") else []) + [
         Paragraph("&nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp;".join(meta_bits), s_meta),
     ]
 

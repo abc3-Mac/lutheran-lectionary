@@ -38,6 +38,23 @@
       {% for r, ref in result.predigtreihen.items() %}<span{% if r == result.reihe %} style="font-weight:bold"{% endif %}>{{ r }}: {{ ref }}</span>{% if not loop.last %} · {% endif %}{% endfor %}
     </p>
     {% endif %}
+    {% if result.wue_reihe %}
+    <div class="readings-grid">
+      <div class="reading-item">
+        <div class="reading-label">{{ wue_w_label }}</div>
+        <div class="reading-refs">{% set _en = german_ref(result.wue_reihe) %}
+          <a href="{{ bg_url(_en or result.wue_reihe) }}" class="reading-ref scripture-link"
+             onclick="showScripture(event, '{{ result.wue_reihe|e }}', '{{ bg_url(_en or result.wue_reihe)|e }}', '{{ (_en or result.wue_reihe)|e }}'); return false;"
+             title="Click to preview">{{ result.wue_reihe }}</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    {% if result.wue_notes and not result.is_weekday %}
+    {% for n in result.wue_notes %}
+    <p class="muted" style="font-size:0.85rem;">Württemberg: {{ n }}</p>
+    {% endfor %}
+    {% endif %}
     {% if result.selk_note %}
     <p class="muted" style="font-size:0.85rem;">SELK: {{ result.selk_note.text }}</p>
     {% endif %}
@@ -47,6 +64,9 @@
     {% endfor %}
     {% if result.single_source %}
     <p class="muted" style="font-size:0.78rem;">Single source: SELK synod paper 203 only (not cross-checked).</p>
+    {% endif %}
+    {% if result.lectionary == 'wue' %}
+    <p class="muted" style="font-size:0.78rem;"><a href="{{ wue_source_url }}" rel="noopener">{{ wue_source }}</a>{% if result.wue_reihe_corrected %}; W printed “{{ result.wue_reihe_corrected.printed }}”, corrected to “{{ result.wue_reihe_corrected.corrected }}” (p. {{ result.wue_reihe_corrected.page }}){% endif %}.</p>
     {% endif %}
     <p class="muted" style="font-size:0.78rem;">{% if result.lectionary == 'selk' %}SELK: Ordnung gottesdienstlicher Texte und Lieder with the exceptions of SELK synod paper 203 (2018). Wochenlied omitted (SELK hymnal numbers differ).{% else %}Ordnung gottesdienstlicher Texte und Lieder (EKD/VELKD/UEK, 2018); references from kirchenjahr-evangelisch.de and SELK synod paper 203.{% endif %} References only; Bible texts open in the popup.</p>
   </div>

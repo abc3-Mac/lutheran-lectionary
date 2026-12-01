@@ -44,9 +44,11 @@ def extract(page):
             j = k
             break
     if j >= 0:
-        for x in L[j + 1:j + 6]:
-            if re.match(r"^EG(\.E)? ?\d+", x):
-                lied.append(x)
+        for x in L[j + 1:j + 8]:
+            if x == "©":  # the site marks a copyrighted hymn; the next line may be a second hymn
+                continue
+            if re.match(r"^EG(\.?E)? ?\d+", x):
+                lied.append(re.sub(r"^EGE ", "EG.E ", x))  # the site writes "EGE" on four Sundays
             else:
                 break
     d["lied"] = lied

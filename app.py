@@ -23,8 +23,9 @@ from liturgical_calendar.data.hymn_of_the_day import hymn_of_the_day
 from liturgical_calendar.data.civil_holidays import civil_holidays_for
 from liturgical_calendar.data.commemorations import commemoration_for_date, format_commemoration
 from liturgical_calendar.utils import parse_readings, file_label, season_color_class, bg_url
-from liturgical_calendar.german import (GERMAN_LECTIONARIES, LECTIONARY_LABELS, parse_german_readings, reihe_for,
-                                        search_haystack, search_matches, weekday_name)
+from liturgical_calendar.german import (GERMAN_LECTIONARIES, LECTIONARY_LABELS, LECTIONARY_SUBTITLES,
+                                        WUE_SOURCE, WUE_SOURCE_URL, WUE_W_LABEL, parse_german_readings,
+                                        reihe_for, search_haystack, search_matches, weekday_name)
 from liturgical_calendar.german_names import short_name as short_german_name
 from liturgical_calendar.german_refs import to_english
 
@@ -33,6 +34,8 @@ app = Flask(__name__, template_folder=os.path.join(_HERE, "templates"),
 app.jinja_env.globals.update(
     enumerate=enumerate, bg_url=bg_url, format_commemoration=format_commemoration,
     german_labels=LECTIONARY_LABELS, german_reihe=reihe_for, german_ref=to_english,
+    german_subtitles=LECTIONARY_SUBTITLES, wue_source=WUE_SOURCE, wue_source_url=WUE_SOURCE_URL,
+    wue_w_label=WUE_W_LABEL,
 )
 
 
@@ -365,7 +368,13 @@ def _lookup_result(d: date, lectionary: str):
 
 _GERMAN_FIELDS = ("lectionary", "farbe", "festzeit", "wochenspruch", "wochenpsalm", "wochenlied",
                   "hallelujavers", "reihe", "predigttext", "predigtreihen", "single_source",
-                  "selk_rulings", "selk_note")
+                  "selk_rulings", "selk_note",
+                  # Württemberg ("wue") only: theme title, W text, Wochenpsalm with hymnal number,
+                  # rubrics; absent from the ogtl / selk records
+                  "title", "wue_reihe", "wue_reihe_printed", "wue_reihe_corrected", "wue_wochenpsalm",
+                  "wue_notes", "wue_only")
+# Fields of a further service / alternative that the Württemberg order adds.
+_WUE_BRIEF_FIELDS = ("title", "wue_reihe", "wue_wochenpsalm")
 
 
 def _german_lookup_result(cal, d: date, info: dict, lectionary: str) -> dict:
@@ -398,6 +407,7 @@ def _german_lookup_result(cal, d: date, info: dict, lectionary: str) -> dict:
             "readings_parsed": parse_german_readings(a.get("readings")),
             "hymn_of_the_day": a.get("wochenlied"),
             "collect": None, "introit": None, "gradual": None,
+            **{k: a[k] for k in _WUE_BRIEF_FIELDS if k in a},
         }
     result = {
         "date":            d,
@@ -414,11 +424,13 @@ def _german_lookup_result(cal, d: date, info: dict, lectionary: str) -> dict:
         "other_services":  [
             {"slot": o["slot"], "name": o["name"],
              "readings_parsed": parse_german_readings(o["readings"]),
-             "hymn_of_the_day": o.get("wochenlied")}
+             "hymn_of_the_day": o.get("wochenlied"),
+             **{k: o[k] for k in _WUE_BRIEF_FIELDS if k in o}}
             for o in info.get("other_services", [])
         ],
         "alternatives":    [{"slot": a["slot"], "name": a["name"], "readings": a["readings"],
-                             "wochenlied": a.get("wochenlied")} for a in alts],
+                             "wochenlied": a.get("wochenlied"),
+                             **{k: a[k] for k in _WUE_BRIEF_FIELDS if k in a}} for a in alts],
         "season":          info.get("season") or "",
         "color":           info.get("color") or "",
         "color_class":     season_color_class(info.get("color") or ""),
@@ -979,7 +991,18 @@ def _german_propers_sections(advent_year: int, lectionary: str):
     for ev in events:
         ev["date_str"] = ev["date"].strftime("%a, %b %-d, %Y")
         ev["season"] = ev.get("season") or ""
-    return _group_by_season(events)
+    sections = _group_by_season(events)
+    if lectionary == "wue":
+        # Württemberg appoints the Konfirmation without a date: listed here only.
+        from liturgical_calendar.german import undated_records
+        undated = [dict(rec, date=None, date_str="No fixed date", form="undated",
+                        color_class=season_color_class(rec.get("color") or ""),
+                        readings_parsed=parse_german_readings(rec.get("readings")),
+                        hymn=rec.get("wochenlied"))
+                   for rec in undated_records(lectionary, advent_year)]
+        if undated:
+            sections.append({"season": "Without a date", "events": undated})
+    return sections
 
 
 @app.route("/propers")
@@ -1906,7 +1929,7 @@ def lent_passion():
     )
 
 
-GERMAN_PASSION_LECTIONARIES = ("ogtl", "selk")
+GERMAN_PASSION_LECTIONARIES = ("ogtl", "selk", "wue")
 
 
 def _passionsharmonie_data():

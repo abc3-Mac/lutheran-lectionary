@@ -7,7 +7,7 @@ from datetime import date, timedelta
 import re as _re
 
 # German lectionaries are computed by liturgical_calendar/german.py.
-_GERMAN = ("ogtl", "selk")
+_GERMAN = ("ogtl", "selk", "wue")
 
 
 # ---------------------------------------------------------------------------

@@ -111,3 +111,59 @@ def is_reference(cell: str) -> bool:
     """True when every "oder" alternative in the cell parses as a Bible reference."""
     parts = alternatives(cell)
     return bool(parts) and all(to_english(p) for p in parts)
+
+
+# ----------------------------------------------------------------------------------------------
+# Written-out German book names (as the Württemberg Amtsblatt prints them) -> the abbreviations
+# above, so such references can be shown in the site's abbreviated form ("Hebräer 10,19-25" ->
+# "Hebr 10,19–25"). An ordinal stays in front ("1. Korinther" -> "1. Kor"); "Mose" keeps its name.
+FULL_BOOKS = {
+    "Mose": "Mose", "Josua": "Jos", "Richter": "Ri", "Rut": "Rut", "Samuel": "Sam", "Könige": "Kön",
+    "Chronik": "Chr", "Esra": "Esr", "Nehemia": "Neh", "Ester": "Est", "Hiob": "Hiob",
+    "Psalm": "Ps", "Psalmen": "Ps", "Sprüche": "Spr", "Prediger Salomo": "Pred", "Prediger": "Pred",
+    "Hoheslied": "Hld", "Jesaja": "Jes", "Jeremia": "Jer", "Klagelieder": "Klgl",
+    "Hesekiel": "Hes", "Daniel": "Dan", "Hosea": "Hos", "Joel": "Joel", "Amos": "Am",
+    "Obadja": "Obd", "Jona": "Jona", "Micha": "Mi", "Nahum": "Nah", "Habakuk": "Hab",
+    "Zefanja": "Zef", "Haggai": "Hag", "Sacharja": "Sach", "Maleachi": "Mal",
+    "Matthäus": "Mt", "Markus": "Mk", "Lukas": "Lk", "Johannes": "Joh",
+    "Apostelgeschichte": "Apg", "Römer": "Röm", "Korinther": "Kor", "Galater": "Gal",
+    "Epheser": "Eph", "Philipper": "Phil", "Kolosser": "Kol", "Thessalonicher": "Thess",
+    "Timotheus": "Tim", "Titus": "Tit", "Philemon": "Phlm", "Hebräer": "Hebr",
+    "Jakobus": "Jak", "Petrus": "Petr", "Judas": "Jud", "Offenbarung": "Offb",
+    "Offenbarung an Johannes": "Offb", "Jesus Sirach": "Sir", "Weisheit": "Weish", "Tobias": "Tob", "Baruch": "Bar",
+}
+_FULL_RE = re.compile(r"^\s*(?:([1-5])\.\s*)?(" + "|".join(sorted(map(re.escape, FULL_BOOKS), key=len, reverse=True))
+                      + r")\s+(?=[\d(])")
+
+
+def site_form(ref: str) -> str | None:
+    """A reference with written-out book names in the site's abbreviated notation:
+    book abbreviated, ranges with "–", "+" (Württemberg's "and") as ".", no "." next to a bracket,
+    no final full stop. Returns None when a part is not a reference to a known book.
+    Notation only: verse numbers are never changed."""
+    if not ref or not ref.strip():
+        return None
+    alts = alternatives(ref)
+    if len(alts) > 1:
+        forms = [site_form(a) for a in alts]
+        return None if None in forms else " oder ".join(forms)
+    out = []
+    for part in ref.split(";"):
+        part = part.strip()
+        m = _FULL_RE.match(part)
+        if m:
+            num, name = m.group(1), m.group(2)
+            abbr = FULL_BOOKS[name]
+            book = f"{num}. {abbr}" if num else abbr
+            spec = part[m.end():]
+        elif out:
+            book, spec = None, part
+        else:
+            return None
+        if re.search(r"\d\s+\d", spec):            # "11,1 2": not a clean reference
+            return None
+        spec = re.sub(r"\s+", "", spec)
+        spec = spec.replace("+", ".").replace(".(", "(").replace(".)", ")").rstrip(".")
+        spec = re.sub(r"(?<=[\dabcf)])[-–](?=[\d(])", "–", spec)
+        out.append(f"{book} {spec}" if book else spec)
+    return "; ".join(out)

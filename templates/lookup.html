@@ -34,7 +34,8 @@
 <div class="lookup-result">
   <div class="result-header {{ result.color_class }}">
     <div class="result-date">{{ result.date_str }}</div>
-    <div class="result-name">{{ result.name }}</div>{% if show_commemorations and result.commemoration %}
+    <div class="result-name">{{ result.name }}</div>{% if result.title %}
+    <div class="result-week-note result-title"><em>{{ result.title }}</em></div>{% endif %}{% if show_commemorations and result.commemoration %}
     <div class="result-commemoration">Commemoration: {{ format_commemoration(result.commemoration) }}</div>{% endif %}
     {% if result.is_weekday %}
     <div class="result-week-note">Readings appointed for {{ result.governing_date.strftime('%A, %B %-d') }}</div>
@@ -57,14 +58,17 @@
   {% for svc in result.other_services %}
   <div class="minor-feast-banner">
     <span class="minor-feast-label">Also appointed:</span>
-    <span class="minor-feast-name {{ result.color_class }}">{{ svc.name }}</span>
+    <span class="minor-feast-name {{ result.color_class }}">{{ svc.name }}</span>{% if svc.title %} <em>{{ svc.title }}</em>{% endif %}
     <span class="minor-feast-readings">
       —
       {% for r in svc.readings_parsed %}
       <a href="{{ r.url }}" class="reading-ref scripture-link"
          onclick="showScripture(event, '{{ r.ref|e }}', '{{ r.url|e }}'{% if r.api_ref %}, '{{ r.api_ref|e }}'{% endif %}); return false;"
          title="Click to preview {{ r.ref }}">{{ r.ref }}</a>{% if not loop.last %} <span class="reading-or">·</span> {% endif %}
-      {% endfor %}
+      {% endfor %}{% if svc.wue_reihe %}{% set _en = german_ref(svc.wue_reihe) %}{% if svc.readings_parsed %} <span class="reading-or">·</span> {% endif %}W:
+      <a href="{{ bg_url(_en or svc.wue_reihe) }}" class="reading-ref scripture-link"
+         onclick="showScripture(event, '{{ svc.wue_reihe|e }}', '{{ bg_url(_en or svc.wue_reihe)|e }}', '{{ (_en or svc.wue_reihe)|e }}'); return false;"
+         title="Click to preview {{ svc.wue_reihe }}">{{ svc.wue_reihe }}</a>{% endif %}
     </span>
   </div>
   {% endfor %}
@@ -201,7 +205,13 @@
       {% for h in result.hymn_of_the_day %}
       <span class="hymn-entry">🎵 {{ h }}</span>{% if not loop.last %}<span class="reading-or"> or </span>{% endif %}
       {% endfor %}
-    </p>
+    </p>{% if result.wue_wochenpsalm %}
+    <p class="hymn-of-day">
+      <span class="proper-inline-label">Wochenpsalm.</span>
+      {% for h in result.wue_wochenpsalm %}
+      <span class="hymn-entry">🎵 {{ h }}</span>{% if not loop.last %}<span class="reading-or"> or </span>{% endif %}
+      {% endfor %}
+    </p>{% endif %}
   </div>
   {% endif %}
 

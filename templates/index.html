@@ -13,6 +13,8 @@
     <button id="toggle-ogtl" class="lect-toggle" onclick="setLectionary('ogtl')">{{ german_labels['ogtl'] }}</button>
     &amp;
     <button id="toggle-selk" class="lect-toggle" onclick="setLectionary('selk')">{{ german_labels['selk'] }}</button>
+    &amp;
+    <button id="toggle-wue" class="lect-toggle" onclick="setLectionary('wue')" title="{{ german_subtitles['wue'] }}">{{ german_labels['wue'] }}</button>
   </p>
 
   <div id="today-card" class="today-card loading">
@@ -277,7 +279,7 @@ function setLectionary(lect) {
   loadTodayCard(lect);
 }
 
-const LECT_TOGGLES = {three_year: 'toggle-3yr', one_year: 'toggle-1yr', ogtl: 'toggle-ogtl', selk: 'toggle-selk'};
+const LECT_TOGGLES = {three_year: 'toggle-3yr', one_year: 'toggle-1yr', ogtl: 'toggle-ogtl', selk: 'toggle-selk', wue: 'toggle-wue'};
 function markToggles(lect) {
   Object.entries(LECT_TOGGLES).forEach(([key, id]) => {
     const el = document.getElementById(id);
@@ -311,7 +313,7 @@ function updateSubscribeLinks(lect) {
   const civilCb  = document.getElementById('ical-civil');
   const civil    = civilCb && civilCb.checked ? '&civil=1' : '';
   const minorCb  = document.getElementById('ical-minor');
-  const isGerman = lect === 'ogtl' || lect === 'selk';
+  const isGerman = lect === 'ogtl' || lect === 'selk' || lect === 'wue';
   const minor    = isGerman && minorCb && !minorCb.checked ? '&minor=0' : '';
   const minorLbl = document.getElementById('ical-minor-label');
   if (minorLbl) minorLbl.style.display = isGerman ? '' : 'none';
@@ -400,7 +402,7 @@ function loadTodayCard(lect) {
       }{% endif %}
       let metaParts = [data.season];
       if (!data.is_weekday) metaParts.push(
-        (_currentLect === 'ogtl' || _currentLect === 'selk' ? 'Predigtreihe ' : 'Series ') + data.series);
+        (_currentLect === 'ogtl' || _currentLect === 'selk' || _currentLect === 'wue' ? 'Predigtreihe ' : 'Series ') + data.series);
       metaParts.push(data.church_year + ' Church Year');
       if (data.minor_feast) metaParts.push(data.minor_feast.name);
       document.getElementById('today-meta').textContent = metaParts.join(' • ');
