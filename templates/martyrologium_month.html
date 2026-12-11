@@ -1,0 +1,44 @@
+{% extends "martyrologium_base.html" %}
+{% import "_martyrologium.html" as mt %}
+{% block title %}{{ month_en }} — Löhe's Martyrologium{% endblock %}
+
+{% block mt_content %}
+<style>
+  .mt-days { list-style:none; margin:0 0 1.5rem; padding:0; max-width:52rem; }
+  .mt-days li { display:grid; grid-template-columns:2.6rem 1fr; gap:0 0.75rem; padding:0.6rem 0;
+    border-bottom:1px solid var(--border,#e2e2e2); }
+  .mt-days .mt-dnum { font-family:Georgia, serif; font-size:1.35rem; color:var(--mt-gold); text-align:right; line-height:1.3; }
+  .mt-days a.mt-dtitle { font-family:Georgia, serif; font-size:1.05rem; font-weight:bold; color:var(--accent-text); }
+  .mt-days .mt-dtitle-de { font-family:Georgia, serif; font-size:0.9rem; color:var(--text-soft); margin-left:0.4rem; }
+  .mt-days .mt-teaser { font-family:Georgia, serif; font-size:0.9rem; color:var(--text-soft); margin:0.15rem 0 0; line-height:1.45; }
+  .mt-leap { font-family:Arial, sans-serif; font-size:0.85rem; color:var(--muted); }
+</style>
+
+<div class="page-header">
+  <h1><span class="mt-kicker">Löhe's Martyrologium</span>{{ M.heading_en }}
+    <span class="mt-title-de" lang="de">{{ M.heading_de }}</span></h1>
+</div>
+
+<nav class="mt-nav" aria-label="Months">
+  <a href="/martyrologium/{{ prev_m.n }}" rel="prev">← {{ prev_m.name }}</a>
+  <a href="/martyrologium">All months</a>
+  <a href="/martyrologium/{{ next_m.n }}" rel="next">{{ next_m.name }} →</a>
+</nav>
+
+<ol class="mt-days">
+  {% for d in days %}
+  <li>
+    <span class="mt-dnum">{{ d.day }}</span>
+    <div>
+      <a class="mt-dtitle" href="{{ d.url }}">{{ d.title_en }}</a><span class="mt-dtitle-de" lang="de">{{ d.title_de }}</span>
+      <p class="mt-teaser">{{ d.teaser }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% if has_leap %}<p class="mt-leap">The 1868 book has no entry for 29 February (<a href="/martyrologium/2/29">29 February</a>).</p>{% endif %}
+
+{{ mt.source_box() }}
+
+<p class="mt-out">JSON: <a href="/api/martyrologium/{{ M.month }}">/api/martyrologium/{{ M.month }}</a></p>
+{% endblock %}

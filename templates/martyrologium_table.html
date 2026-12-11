@@ -1,0 +1,60 @@
+{% extends "martyrologium_base.html" %}
+{% import "_martyrologium.html" as mt %}
+{% set mt_controls = true %}
+{% block title %}Chronological table (Zeit-Tafel) — Löhe's Martyrologium{% endblock %}
+
+{% macro row(r) -%}
+{% set pfx = "zt" ~ r.n ~ "-" %}
+<div class="mt-trow{% if r.kind == 'heading' %} mt-thead{% endif %}{% if r.indent %} mt-indent-{{ r.indent }}{% endif %}">
+  {{ mt.pair(r, pfx) }}
+  {{ mt.notes(r, pfx) }}
+</div>
+{%- endmacro %}
+
+{% block mt_content %}
+<style>
+  .mt-table { max-width:76rem; }
+  .mt-trow .mt-pair { margin:0; }
+  .mt-trow .mt-text p { margin:0 0 0.25rem; text-align:left !important; }
+  .mt-trow { border-bottom:1px solid var(--border,#eee); padding:0.25rem 0 0; }
+  .mt-trow.mt-thead .mt-text p { font-weight:bold; text-align:center !important; margin-top:0.6rem; }
+  .mt-indent-1 { padding-left:1.5rem; }
+  .mt-indent-2 { padding-left:3rem; }
+  .mt-trow .mt-notes { margin:0 0 0.35rem; }
+  .mt-cols { margin:0.5rem 0; }
+  .mt-col { min-width:0; }
+  /* In the two-column stretch each column carries German and English stacked. */
+  .mt-lang-both .mt-cols .mt-pair { display:block; }
+  .mt-lang-both .mt-cols .mt-en { border-top:0; padding-top:0; color:var(--text-soft); }
+  @media (min-width: 900px) {
+    .mt-cols { display:grid; grid-template-columns:1fr 1fr; gap:0 2.25rem;
+      border:1px solid var(--border,#e2e2e2); border-radius:6px; padding:0 0.75rem; }
+  }
+</style>
+
+<div class="page-header">
+  <h1><span class="mt-kicker">Löhe's Martyrologium</span>Chronological Table
+    <span class="mt-title-de" lang="de">Zeit-Tafel</span></h1>
+</div>
+
+<nav class="mt-nav" aria-label="Book"><a href="/martyrologium/namen">← List of names</a>
+  <a href="/martyrologium">Löhe's Martyrologium</a>
+  <a href="/martyrologium/vorwort">Preface →</a></nav>
+
+{{ mt.controls("Löhe's table has no long-s form here: Fraktur changes the typeface only.") }}
+
+<div class="mt-table">
+  {% for b in blocks %}
+  {% if b.kind == "cols" %}
+  <div class="mt-cols">
+    <div class="mt-col">{% for r in b.left %}{{ row(r) }}{% endfor %}</div>
+    <div class="mt-col">{% for r in b.right %}{{ row(r) }}{% endfor %}</div>
+  </div>
+  {% else %}
+  {{ row(b.row) }}
+  {% endif %}
+  {% endfor %}
+</div>
+
+{{ mt.source_box() }}
+{% endblock %}

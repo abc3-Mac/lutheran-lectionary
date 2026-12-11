@@ -56,6 +56,13 @@
   </div>
 
   <div class="card settings-card">
+    <h2>✠ Löhe's Martyrologium</h2>
+    <p>Show the day's entry in Wilhelm Löhe's <em>Martyrologium</em> (1868) as a secondary line on the home page and in the date lookup — a short reading on the name the old calendars set against each day, in German with an English translation. It shows under every lectionary, and never changes the name, colour or readings of the day. <a href="/martyrologium">About the book →</a></p>
+    <label class="settings-radio"><input type="radio" name="set-martyrologium" value="1"> Show Löhe's Martyrologium</label>
+    <label class="settings-radio"><input type="radio" name="set-martyrologium" value="0"> Hide Löhe's Martyrologium (default)</label>
+  </div>
+
+  <div class="card settings-card">
     <h2>🎡 Wheel Dates</h2>
     <p>How dates appear on the Liturgical Year Wheel (also in its PNG and SVG downloads).</p>
     <label class="settings-radio"><input type="radio" name="set-wheeldates" value="range"> Season date ranges — e.g. <em>Lent · 18 Feb – 28 Mar</em> (default)</label>
@@ -101,6 +108,7 @@
     font:        { store: 'lcms_font',            def: 'sans' },
     minor:          { store: 'lcms_minor_feasts',    def: '1' },
     commemorations: { store: 'lcms_commemorations',  def: '0', cookie: true },
+    martyrologium:  { store: 'lcms_martyrologium',   def: '0', cookie: true },
     civil:          { store: 'lcms_civil_holidays',  def: '1' },
     translation:    { store: 'lcms_translation',     def: 'ESV' },
     'translation-german': { store: 'lcms_translation_german', def: 'LUT1912' },

@@ -1,0 +1,49 @@
+{% extends "martyrologium_base.html" %}
+{% import "_martyrologium.html" as mt %}
+{% set mt_controls = e is not none %}
+{% block title %}{% if e %}{{ e.title_en }} ({{ label }}){% else %}{{ label }}{% endif %} — Löhe's Martyrologium{% endblock %}
+
+{% block mt_content %}
+<div class="page-header">
+  <h1>
+    <span class="mt-kicker">Löhe's Martyrologium &middot; {{ label }}</span>
+    {% if e %}{{ e.title_en }}
+    <span class="mt-title-de mt-de fk-text" lang="de">{{ e.title_de }}</span>
+    {% else %}{{ label }}{% endif %}
+  </h1>
+</div>
+
+<nav class="mt-nav" aria-label="Days">
+  <a href="{{ prev.url }}" rel="prev">← {{ prev.label }}{% if prev.title_en %} · {{ prev.title_en }}{% endif %}</a>
+  <a href="/martyrologium/{{ month }}">{{ month_en }}</a>
+  <a href="{{ next.url }}" rel="next">{{ next.label }}{% if next.title_en %} · {{ next.title_en }}{% endif %} →</a>
+</nav>
+
+{% if e %}
+{{ mt.controls() }}
+
+<article class="mt-day">
+  {{ mt.pair(e, "") }}
+  {{ mt.notes(e, "") }}
+</article>
+
+<p class="mt-scan">Printed page {{ e.page }} —
+  <a href="{{ scan_url }}" target="_blank" rel="noopener">see the scan</a>
+  (Bayerische Staatsbibliothek, image {{ e.scan }}).</p>
+{% else %}
+<div class="mt-src">
+  <p>The 1868 <em lang="de">Martyrologium</em> has no entry for 29 February. Löhe follows the days of a
+    common year, 365 in all.</p>
+  <p>See <a href="{{ prev.url }}">{{ prev.label }}</a> and <a href="{{ next.url }}">{{ next.label }}</a>.</p>
+</div>
+{% endif %}
+
+{{ mt.source_box() }}
+
+<p class="mt-out"><a href="/martyrologium">Löhe's Martyrologium</a> &middot;
+  <a href="/martyrologium/{{ month }}">{{ month_en }}</a> &middot;
+  <a href="/martyrologium/vorwort">Preface</a> &middot;
+  <a href="/martyrologium/namen">List of names</a> &middot;
+  <a href="/martyrologium/zeittafel">Chronological table</a>{% if e %} &middot;
+  JSON: <a href="/api/martyrologium/{{ month }}/{{ day }}">/api/martyrologium/{{ month }}/{{ day }}</a>{% endif %}</p>
+{% endblock %}

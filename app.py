@@ -28,6 +28,7 @@ from liturgical_calendar.german import (GERMAN_LECTIONARIES, LECTIONARY_LABELS, 
                                         reihe_for, search_haystack, search_matches, weekday_name)
 from liturgical_calendar.german_names import short_name as short_german_name
 from liturgical_calendar.german_refs import to_english
+from liturgical_calendar import martyrologium as MT
 
 app = Flask(__name__, template_folder=os.path.join(_HERE, "templates"),
             static_folder=os.path.join(_HERE, "static"))
@@ -35,7 +36,7 @@ app.jinja_env.globals.update(
     enumerate=enumerate, bg_url=bg_url, format_commemoration=format_commemoration,
     german_labels=LECTIONARY_LABELS, german_reihe=reihe_for, german_ref=to_english,
     german_subtitles=LECTIONARY_SUBTITLES, wue_source=WUE_SOURCE, wue_source_url=WUE_SOURCE_URL,
-    wue_w_label=WUE_W_LABEL,
+    wue_w_label=WUE_W_LABEL, mt_render=MT.render_html,
 )
 
 
@@ -174,6 +175,30 @@ def _show_commemorations() -> bool:
     return request.cookies.get("lcms_commemorations") == "1"
 
 
+def _show_martyrologium() -> bool:
+    """Whether the Löhe's Martyrologium line should be displayed on this request (default off).
+
+    Explicit ?martyrologium=1|0 wins; otherwise honors the browser preference
+    cookie set by the Settings page.
+    """
+    vals = request.args.getlist("martyrologium")
+    if vals:
+        return "1" in vals
+    return request.cookies.get("lcms_martyrologium") == "1"
+
+
+def _martyrologium_line(d) -> dict | None:
+    """The secondary "Löhe's Martyrologium: <title> →" line for a day view, or None (setting off,
+    no date, or 29 February). Informational only: never changes the name, colour or readings."""
+    if d is None or not _show_martyrologium():
+        return None
+    e = MT.for_date(d)
+    if e is None:
+        return None
+    return {"title_en": e["title_en"], "title_de": e["title_de"],
+            "url": f"/martyrologium/{e['month']}/{e['day']}"}
+
+
 def _day_season_and_color(cal: LiturgicalCalendar, d: date, lectionary: str,
                           sunday_by_date: dict[date, dict]) -> tuple[str, str]:
     """Seasonal name and liturgical colour for a weekday (no feast colour bleed)."""
@@ -252,6 +277,7 @@ def index():
         max_year=MAX_YEAR,
         series_choices=ALL_SERIES_CHOICES,
         show_commemorations=_show_commemorations(),
+        show_martyrologium=_show_martyrologium(),
     )
 
 
@@ -501,6 +527,7 @@ def lookup():
     lectionary = request.args.get("lectionary", "three_year")
     result     = None
     error      = None
+    d          = None
 
     if date_str:
         try:
@@ -520,6 +547,7 @@ def lookup():
         series_choices=ALL_SERIES_CHOICES,
         today=date.today().strftime("%Y-%m-%d"),
         show_commemorations=_show_commemorations(),
+        martyrologium_line=_martyrologium_line(d if result else None),
     )
 
 
@@ -546,6 +574,7 @@ def day_permalink(date_str):
         today=date.today().strftime("%Y-%m-%d"),
         permalink=True,
         show_commemorations=_show_commemorations(),
+        martyrologium_line=_martyrologium_line(d),
         og_title=f"{result['name']} — {result['date_str']}",
         og_description=f"Appointed readings and liturgical information for {result['date_str']} ({result['season']}).",
     )
@@ -1980,6 +2009,157 @@ def lent_sources():
         origin_labels=LF.ORIGIN_LABELS,
         holy_week_note=LF.HOLY_WEEK_NOTE,
     )
+
+
+# ---------------------------------------------------------------------------
+# Löhe's Martyrologium (Nürnberg, 1868): a reading for every day of the year
+# ---------------------------------------------------------------------------
+
+MT_MONTHS_EN = ["", "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"]
+MT_DAYS_IN_MONTH = [0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]   # 29 Feb: a page, no entry
+
+
+def _mt_label(m: int, d: int) -> str:
+    """"25 December"."""
+    return f"{d} {MT_MONTHS_EN[m]}"
+
+
+def _mt_teaser(en: str, words: int = 30) -> str:
+    """The first ~30 words of the English, plain text (for the month page)."""
+    ws = MT.plain(en).replace(" / ", " ").split()
+    return " ".join(ws) if len(ws) <= words else " ".join(ws[:words]) + " …"
+
+
+def _mt_neighbour(md) -> dict:
+    m, d = md
+    e = MT.entry(m, d)
+    return {"month": m, "day": d, "label": _mt_label(m, d), "url": f"/martyrologium/{m}/{d}",
+            "title_en": e["title_en"] if e else "", "title_de": e["title_de"] if e else ""}
+
+
+def _mt_entry_json(e: dict) -> dict:
+    """One day as JSON: the stored entry plus plain-text forms, the scan link and neighbours."""
+    out = dict(e)
+    out["scan_url"] = MT.scan_url(e["scan"])
+    out["de_plain"] = MT.plain(e["de"])
+    out["en_plain"] = MT.plain(e["en"])
+    out["url"] = f"/martyrologium/{e['month']}/{e['day']}"
+    prev, nxt = MT.neighbours(e["month"], e["day"])
+    out["prev"] = {"month": prev[0], "day": prev[1]}
+    out["next"] = {"month": nxt[0], "day": nxt[1]}
+    return out
+
+
+@app.route("/martyrologium")
+def martyrologium_hub():
+    """Löhe's Martyrologium: what the book is, today's reading, the twelve months, the extra pages."""
+    today = date.today()
+    e = MT.for_date(today)
+    return render_template("martyrologium_hub.html", meta=MT.meta(), months=MT.months(),
+                           months_en=MT_MONTHS_EN, today_entry=e, today_label=_mt_label(today.month, today.day),
+                           today_url=f"/martyrologium/{today.month}/{today.day}")
+
+
+@app.route("/martyrologium/today")
+def martyrologium_today():
+    """Redirect to today's day page (29 February lands on the page that says the book has none)."""
+    today = date.today()
+    return redirect(f"/martyrologium/{today.month}/{today.day}")
+
+
+@app.route("/martyrologium/vorwort")
+def martyrologium_preface():
+    """Löhe's preface, headed by the title page and the Hebrews 12 page of the 1868 book."""
+    return render_template("martyrologium_preface.html", meta=MT.meta(), front=MT.front(),
+                           preface=MT.preface(), scan_url=MT.scan_url)
+
+
+@app.route("/martyrologium/namen")
+def martyrologium_names():
+    """Löhe's list of the calendar names, one line per day, each linking to its day page."""
+    lines = MT.names()
+    return render_template("martyrologium_names.html", meta=MT.meta(), lines=lines,
+                           heading_de=lines[0].get("title_de", ""), heading_en=lines[0].get("title_en", ""),
+                           months_en=MT_MONTHS_EN, scan_url=MT.scan_url)
+
+
+@app.route("/martyrologium/zeittafel")
+def martyrologium_table():
+    """Löhe's chronological table; the two-column Occident/Orient stretch is grouped side by side."""
+    blocks = []                      # {"kind": "line", "row": …} or {"kind": "cols", "left": […], "right": […]}
+    for row in MT.table():
+        col = row.get("col")
+        if col:
+            if not blocks or blocks[-1]["kind"] != "cols":
+                blocks.append({"kind": "cols", "left": [], "right": []})
+            blocks[-1][col].append(row)
+        else:
+            blocks.append({"kind": "line", "row": row})
+    return render_template("martyrologium_table.html", meta=MT.meta(), blocks=blocks, scan_url=MT.scan_url)
+
+
+@app.route("/martyrologium/<int:month>")
+def martyrologium_month(month):
+    """One month: Löhe's heading, then every day (number, title, a short English teaser)."""
+    M = MT.month(month)
+    if M is None:
+        abort(404)
+    days = [{"day": e["day"], "title_en": e["title_en"], "title_de": e["title_de"],
+             "teaser": _mt_teaser(e["en"]), "url": f"/martyrologium/{month}/{e['day']}"}
+            for e in M["entries"]]
+    prev_m, next_m = (month - 2) % 12 + 1, month % 12 + 1
+    return render_template("martyrologium_month.html", meta=MT.meta(), M=M, days=days,
+                           month_en=MT_MONTHS_EN[month], has_leap=(month == 2),
+                           prev_m={"n": prev_m, "name": MT_MONTHS_EN[prev_m]},
+                           next_m={"n": next_m, "name": MT_MONTHS_EN[next_m]})
+
+
+@app.route("/martyrologium/<int:month>/<int:day>")
+def martyrologium_day(month, day):
+    """One day: date and title, previous/next, Löhe's text with the English, the notes, the scan.
+    29 February: a short page (the 1868 book has no entry). Invalid dates: 404."""
+    if not (1 <= month <= 12 and 1 <= day <= MT_DAYS_IN_MONTH[month]):
+        abort(404)
+    prev, nxt = MT.neighbours(month, day)
+    e = MT.entry(month, day)
+    return render_template("martyrologium_day.html", meta=MT.meta(), e=e, month=month, day=day,
+                           label=_mt_label(month, day), month_en=MT_MONTHS_EN[month],
+                           prev=_mt_neighbour(prev), next=_mt_neighbour(nxt),
+                           scan_url=MT.scan_url(e["scan"]) if e else None)
+
+
+@app.route("/api/martyrologium")
+def api_martyrologium():
+    """Löhe's Martyrologium as JSON: meta, the month headings and the title of every day."""
+    return jsonify({
+        "meta": MT.meta(),
+        "months": [{"month": M["month"], "heading_de": M["heading_de"], "heading_en": M["heading_en"],
+                    "days": [{"day": e["day"], "title_de": e["title_de"], "title_en": e["title_en"]}
+                             for e in M["entries"]]}
+                   for M in MT.months()],
+    })
+
+
+@app.route("/api/martyrologium/<int:month>")
+def api_martyrologium_month(month):
+    """One month as JSON: heading and every day in full."""
+    M = MT.month(month)
+    if M is None:
+        return jsonify({"error": "Month must be 1–12."}), 404
+    return jsonify({"month": month, "heading_de": M["heading_de"], "heading_en": M["heading_en"],
+                    "entries": [_mt_entry_json(e) for e in M["entries"]]})
+
+
+@app.route("/api/martyrologium/<int:month>/<int:day>")
+def api_martyrologium_day(month, day):
+    """One day as JSON: titles, de, de_f, en, notes, page, scan_url, de_plain, en_plain."""
+    e = MT.entry(month, day)
+    if e is None:
+        if (month, day) == (2, 29):
+            return jsonify({"error": "The 1868 Martyrologium has no entry for 29 February."}), 404
+        return jsonify({"error": "No such date."}), 404
+    return jsonify(_mt_entry_json(e))
 
 
 def _event_to_json(ev: dict) -> dict:

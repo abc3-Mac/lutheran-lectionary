@@ -1,0 +1,72 @@
+{# Macros for the Martyrologium pages. Import with: {% import "_martyrologium.html" as mt %}
+
+   Every item is rendered three times on the page (German plain, German with long s for Fraktur,
+   English) — or twice where there is no long-s form — each with its own note-id prefix so that ids
+   never collide: <pfx>d- (German), <pfx>f- (German, Fraktur form), <pfx>e- (English). #}
+
+{% macro controls(fraktur_note="") -%}
+<div class="mt-toolbar">
+  <div class="mt-langs" role="group" aria-label="Language" hidden>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="de" aria-pressed="false" lang="de">Deutsch</button>
+    <button type="button" data-lang="both" aria-pressed="true">Both</button>
+  </div>
+  <label class="mt-fraktur" id="mt-fraktur-wrap" hidden{% if fraktur_note %} title="{{ fraktur_note }}"{% endif %}>
+    <input type="checkbox" id="mt-fraktur"> Fraktur typeface
+  </label>
+</div>
+{%- endmacro %}
+
+{% macro source_box(extra="") -%}
+<div class="mt-src">
+  <p><strong>Source:</strong> Wilhelm Löhe, <em lang="de">Martyrologium. Zur Erklärung der herkömmlichen
+    Kalendernamen</em> (Nürnberg, 1868), from the copy of the Bayerische Staatsbibliothek
+    (<a href="https://www.digitale-sammlungen.de/en/view/bsb10932554" target="_blank" rel="noopener">scan</a>).
+    Public domain. The German was transcribed from the page scans and proofread against them; spelling
+    and punctuation follow the 1868 print (for example “HErr”, “Theil”, “Martyrer”). Obvious misprints are
+    corrected and recorded in the notes. The English translation and the notes were made for this site in 2026.</p>
+  {% if extra %}<p>{{ extra }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{# The German (plain and, if the item has one, the long-s form) and the English of one item. #}
+{% macro pair(it, pfx) -%}
+{% set has_f = it.de_f is defined and it.de_f %}
+<div class="mt-pair">
+  <div class="mt-de" lang="de">
+    <div class="mt-text mt-de-plain fk-text">{{ mt_render(it.de, lang="de", note_prefix=pfx ~ "d-") }}</div>
+    {%- if has_f %}
+    <div class="mt-text mt-de-fraktur fk-text" hidden>{{ mt_render(it.de_f, lang="de", fraktur=True, note_prefix=pfx ~ "f-") }}</div>
+    {%- endif %}
+    {%- for fn in (it.footnotes or []) %}{% set L = "abcdefghij"[loop.index0] %}
+    <div class="mt-footnote fk-text" id="{{ pfx }}d-f{{ L }}"><a class="mt-back" href="#{{ pfx }}d-r{{ L }}" aria-label="Back to the text">{{ L }})</a>{{ mt_render(fn.de, lang="de") }}</div>
+    {%- endfor %}
+  </div>
+  <div class="mt-en" lang="en">
+    <div class="mt-text">{{ mt_render(it.en, lang="en", note_prefix=pfx ~ "e-") }}</div>
+    {%- for fn in (it.footnotes or []) %}{% set L = "abcdefghij"[loop.index0] %}
+    <div class="mt-footnote" id="{{ pfx }}e-f{{ L }}"><a class="mt-back" href="#{{ pfx }}e-r{{ L }}" aria-label="Back to the text">{{ L }})</a>{{ mt_render(fn.en, lang="en") }}</div>
+    {%- endfor %}
+  </div>
+</div>
+{%- endmacro %}
+
+{# The editor's notes of one item: numbered, each with a ↩ back to its marker; notes that refer to
+   the whole line (notes_unanchored) are shown beneath it without a marker. #}
+{% macro notes(it, pfx) -%}
+{% if it.notes %}
+{% set has_f = it.de_f is defined and it.de_f %}
+{% if it.notes_unanchored %}
+<ul class="mt-notes mt-notes-unanchored" lang="en">
+  {% for n in it.notes %}<li>{{ mt_render(n, lang="en") }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<ol class="mt-notes" lang="en">
+  {% for n in it.notes %}{% set k = loop.index %}<li><span id="{{ pfx }}d-n{{ k }}"></span>{% if has_f %}<span id="{{ pfx }}f-n{{ k }}"></span>{% endif %}<span id="{{ pfx }}e-n{{ k }}"></span>{{ mt_render(n, lang="en") }}
+    <a class="mt-back" href="#{{ pfx }}d-r{{ k }}" data-back="{{ pfx }}d-r{{ k }}{% if has_f %} {{ pfx }}f-r{{ k }}{% endif %} {{ pfx }}e-r{{ k }}" aria-label="Back to the text">↩</a></li>
+  {% endfor %}
+</ol>
+{% endif %}
+{% endif %}
+{%- endmacro %}

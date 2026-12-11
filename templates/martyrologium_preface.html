@@ -1,0 +1,55 @@
+{% extends "martyrologium_base.html" %}
+{% import "_martyrologium.html" as mt %}
+{% set mt_controls = true %}
+{% block title %}Preface (Vorwort) — Löhe's Martyrologium{% endblock %}
+
+{% block mt_content %}
+<style>
+  .mt-front { margin:0 0 2rem; padding:0 0 1rem; border-bottom:1px solid var(--border,#e2e2e2); }
+  .mt-front h2, .mt-preface h2 { font-family:Arial, sans-serif; font-size:0.75rem; font-weight:700;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--mt-gold); margin:0 0 0.6rem; }
+  .mt-titlepage .mt-text p { text-align:center !important; }
+  .mt-pageno { font-family:Arial, sans-serif; font-size:0.75rem; color:var(--muted); margin:0 0 0.3rem; }
+  .mt-pageno a { color:inherit; }
+</style>
+
+<div class="page-header">
+  <h1><span class="mt-kicker">Löhe's Martyrologium</span>Preface
+    <span class="mt-title-de" lang="de">Vorwort</span></h1>
+</div>
+
+<nav class="mt-nav" aria-label="Book"><a href="/martyrologium">← Löhe's Martyrologium</a>
+  <a href="/martyrologium/namen">List of names →</a></nav>
+
+{{ mt.controls("The title page and the Hebrews page have no long-s form here: Fraktur changes the typeface only.") }}
+
+<section class="mt-front mt-titlepage" aria-label="Title page">
+  <h2>Title page &middot; <a href="{{ scan_url(front.title.scan) }}" target="_blank" rel="noopener">scan</a></h2>
+  {{ mt.pair(front.title, "tp-") }}
+  {{ mt.notes(front.title, "tp-") }}
+  {% if front.imprint %}
+  <h2>Back of the title page &middot; <a href="{{ scan_url(front.imprint.scan) }}" target="_blank" rel="noopener">scan</a></h2>
+  {{ mt.pair(front.imprint, "im-") }}
+  {{ mt.notes(front.imprint, "im-") }}
+  {% endif %}
+</section>
+
+<section class="mt-front" aria-label="Hebrews 12">
+  <h2>Hebrews 12 &middot; <a href="{{ scan_url(front.hebrews.scan) }}" target="_blank" rel="noopener">scan</a></h2>
+  {{ mt.pair(front.hebrews, "hb-") }}
+  {{ mt.notes(front.hebrews, "hb-") }}
+</section>
+
+<section class="mt-preface" aria-label="Preface">
+  <h2>Preface</h2>
+  {% set ns = namespace(page=none) %}
+  {% for p in preface %}
+  {% if p.page != ns.page %}{% set ns.page = p.page %}<p class="mt-pageno">p. {{ p.page }} &middot;
+    <a href="{{ scan_url(p.scan) }}" target="_blank" rel="noopener">scan</a></p>{% endif %}
+  {{ mt.pair(p, "v" ~ p.n ~ "-") }}
+  {{ mt.notes(p, "v" ~ p.n ~ "-") }}
+  {% endfor %}
+</section>
+
+{{ mt.source_box() }}
+{% endblock %}

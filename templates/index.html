@@ -23,7 +23,8 @@
     <div id="today-content" style="display:none;">
       <div id="today-date" class="today-date"></div>
       <div id="today-name" class="today-name"></div>{% if show_commemorations %}
-      <div id="today-commemoration" class="today-commemoration" style="display:none;"></div>{% endif %}
+      <div id="today-commemoration" class="today-commemoration" style="display:none;"></div>{% endif %}{% if show_martyrologium %}
+      <div id="today-martyrologium" class="today-commemoration today-martyrologium" style="display:none;">Löhe's Martyrologium: <a id="today-martyrologium-link" href="/martyrologium/today"></a></div>{% endif %}
       <div id="today-meta" class="today-meta"></div>
       <div id="today-civil" class="today-civil" style="display:none;">
         <span class="today-civil-label">Civil calendar:</span>
@@ -399,6 +400,23 @@ function loadTodayCard(lect) {
         commBox.style.display = 'block';
       } else if (commBox) {
         commBox.style.display = 'none';
+      }{% endif %}{% if show_martyrologium %}
+      // Löhe's Martyrologium (informational): its own endpoint, so /api/today stays unchanged.
+      const mtBox = document.getElementById('today-martyrologium');
+      if (mtBox) {
+        mtBox.style.display = 'none';
+        const md = data.date.split('-').map(Number);
+        fetch('/api/martyrologium/' + md[1] + '/' + md[2])
+          .then(r => r.ok ? r.json() : null)
+          .then(e => {
+            if (!e || e.error) return;
+            const a = document.getElementById('today-martyrologium-link');
+            a.href = '/martyrologium/' + e.month + '/' + e.day;
+            a.title = e.title_de;
+            a.textContent = e.title_en + ' →';
+            mtBox.style.display = 'block';
+          })
+          .catch(() => {});
       }{% endif %}
       let metaParts = [data.season];
       if (!data.is_weekday) metaParts.push(

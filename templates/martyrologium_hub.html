@@ -1,0 +1,54 @@
+{% extends "martyrologium_base.html" %}
+{% import "_martyrologium.html" as mt %}
+{% block title %}Löhe's Martyrologium (1868){% endblock %}
+
+{% block mt_content %}
+<style>
+  .mt-intro { max-width:46rem; font-family:Georgia, serif; font-size:1.02rem; line-height:1.6; margin:0 0 1rem; }
+  .mt-today { font-family:Arial, sans-serif; font-size:1rem; margin:0 0 1.5rem; }
+  .mt-today a { color:var(--accent-text); font-weight:bold; }
+  .mt-months .card h2 { margin-bottom:0.1rem; }
+  .mt-months .mt-month-de { font-family:Georgia, serif; font-size:0.95rem; color:var(--text-soft); margin:0 0 0.4rem; }
+  .mt-extra { font-family:Arial, sans-serif; font-size:0.95rem; margin:1.5rem 0; padding:0; list-style:none;
+    display:flex; flex-wrap:wrap; gap:0.5rem 1.5rem; }
+  .mt-extra a { color:var(--accent-text); }
+</style>
+
+<div class="page-header">
+  <h1>✠ Löhe's Martyrologium (1868)</h1>
+  <p class="page-sub" lang="de"><em>{{ meta.title_de }}</em></p>
+</div>
+
+<p class="mt-intro">Wilhelm Löhe, pastor at Neuendettelsau in Franconia, wrote this book for the
+  deaconesses of Neuendettelsau. It gives a short reading for every day of the year, explaining the name
+  that the old calendars set against that day: a saint, a martyr, a feast or a figure of the Bible.
+  It was printed at Nürnberg in 1868. Here it is given in the German of the 1868 print with an English
+  translation, day by day, together with Löhe's preface, his list of the calendar names and his
+  chronological table.</p>
+
+<p class="mt-today">Today:
+  <a href="{{ today_url }}">{% if today_entry %}{{ today_entry.title_en }}{% else %}{{ today_label }} (no entry in the 1868 book){% endif %} →</a></p>
+
+<div class="cards mt-months">
+  {% for M in months %}
+  <a class="card almanac-card" href="/martyrologium/{{ M.month }}">
+    <h2>{{ M.heading_en }}</h2>
+    <p class="mt-month-de" lang="de">{{ M.heading_de }}</p>
+    <p>{{ M.entries|length }} days</p>
+    <span class="almanac-go">Open →</span>
+  </a>
+  {% endfor %}
+</div>
+
+<ul class="mt-extra">
+  <li><a href="/martyrologium/vorwort">Preface (Vorwort), with the title page and Hebrews 12 →</a></li>
+  <li><a href="/martyrologium/namen">List of the calendar names (Verzeichniß der Kalendernamen) →</a></li>
+  <li><a href="/martyrologium/zeittafel">Chronological table (Zeit-Tafel) →</a></li>
+</ul>
+
+{{ mt.source_box() }}
+
+<p class="mt-out">The day's entry can also be shown as a line under the day on the home page and in the
+  date lookup: see <a href="/settings">Settings</a>. It never changes the name, colour or readings of a day.
+  JSON: <a href="/api/martyrologium">/api/martyrologium</a>.</p>
+{% endblock %}

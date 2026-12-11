@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{# Shared frame of the Martyrologium pages: styles, the reading controls (language and Fraktur),
+   and their script. Child templates fill mt_content; pages with Löhe's text set mt_controls = true
+   (and mt_fraktur_note for the lists that have no long-s form). #}
+
+{% block content %}
+{% include "_fraktur.html" %}
+<style>
+  .mt-root { --mt-gold:#c9a44c; }
+  .mt-src { margin:0 0 1.25rem; padding:0.85rem 1rem; background:var(--card-bg,#fff);
+    border:1px solid var(--border,#e2e2e2); border-left:4px solid #1f3a5f; border-radius:0 8px 8px 0;
+    font-size:0.85rem; max-width:52rem; color:var(--text); }
+  .mt-src p { margin:0.3rem 0; }
+  .mt-toolbar { display:flex; gap:0.75rem 1rem; flex-wrap:wrap; align-items:center; margin:0 0 1.25rem;
+    font-family:Arial, sans-serif; font-size:0.85rem; }
+  .mt-langs { display:inline-flex; border:1px solid var(--border,#ccc); border-radius:6px; overflow:hidden; }
+  .mt-langs[hidden], .mt-fraktur[hidden] { display:none; }
+  .mt-langs button { background:var(--card-bg,#fff); color:var(--text); border:0; padding:0.3rem 0.7rem;
+    font:inherit; cursor:pointer; }
+  .mt-langs button + button { border-left:1px solid var(--border,#ccc); }
+  .mt-langs button[aria-pressed="true"] { background:var(--accent-text,#1A3A5C); color:var(--card-bg,#fff); }
+  .mt-fraktur { display:inline-flex; flex-direction:row; align-items:center; gap:0.4rem; cursor:pointer;
+    font-size:0.85rem; color:var(--text); }
+  .mt-fraktur input { margin:0; }
+  .mt-kicker { display:block; font-family:Arial, sans-serif; font-size:0.72rem; font-weight:700;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--mt-gold); }
+  .mt-title-de { display:block; font-family:Georgia, "Times New Roman", serif; font-size:1.05rem;
+    color:var(--text-soft); font-weight:normal; margin-top:0.2rem; }
+  .mt-nav { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin:0 0 1.25rem;
+    font-family:Arial, sans-serif; font-size:0.88rem; max-width:72rem; }
+  .mt-nav a { color:var(--accent-text); }
+
+  /* Text: as the Passion harmony (.phg-text). */
+  .mt-text p { font-family:Georgia, "Iowan Old Style", "Times New Roman", serif; font-size:1.08rem;
+    line-height:1.65; margin:0 0 0.9rem; color:var(--text); }
+  .mt-de .mt-text p { text-align:justify; hyphens:manual; }
+  .mt-text strong { font-weight:700; }
+  .mt-de .mt-sperr { letter-spacing:0.14em; font-style:normal; }
+  .mt-fn { font-size:0.7em; line-height:0; padding-left:0.05em; }
+  .mt-fn a { text-decoration:none; color:var(--accent-text); }
+  .mt-pair { margin:0 0 1rem; max-width:42rem; }
+  .mt-pair > div { min-width:0; }
+  .mt-lang-en .mt-de, .mt-lang-de .mt-en { display:none; }
+  .mt-lang-both .mt-pair { max-width:72rem; }
+  .mt-lang-both .mt-en { border-top:1px dotted var(--border,#ddd); padding-top:0.6rem; }
+  @media (min-width: 900px) {
+    .mt-lang-both .mt-pair { display:grid; grid-template-columns:1fr 1fr; gap:2.25rem; }
+    .mt-lang-both .mt-en { border-top:0; padding-top:0; }
+  }
+
+  /* Fraktur: the German only. Roman type inside it (.mt-antiqua) stays in the roman serif, as
+     the 1868 printer set it. */
+  .is-fraktur .mt-de .mt-text p, .is-fraktur .mt-de .mt-footnote p {
+    font-family:inherit; font-feature-settings:inherit; font-variant-ligatures:inherit; }
+  .is-fraktur .mt-de .mt-text p { font-size:1.22rem; line-height:1.55; }
+  .is-fraktur .mt-de .mt-antiqua, .is-fraktur .mt-de .mt-fn {
+    font-family:Georgia, "Iowan Old Style", "Times New Roman", serif; font-size:0.9em;
+    font-feature-settings:normal; font-variant-ligatures:normal; }
+
+  /* Notes */
+  .mt-notes { margin:0.25rem 0 1.25rem; padding-left:1.6rem; max-width:52rem; font-family:Georgia, serif;
+    font-size:0.88rem; line-height:1.5; color:var(--text-soft); }
+  .mt-notes li { margin:0 0 0.35rem; scroll-margin-top:5rem; }
+  .mt-notes li p { display:inline; margin:0; }
+  .mt-notes-unanchored { list-style:none; padding-left:0.2rem; }
+  .mt-notes-unanchored li::before { content:"Note: "; font-family:Arial, sans-serif; font-size:0.75rem;
+    text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+  .mt-back { text-decoration:none; color:var(--accent-text); margin-left:0.25rem; }
+  .mt-root [id] { scroll-margin-top:5rem; }
+  .mt-footnote { font-family:Georgia, serif; font-size:0.92rem; border-top:1px solid var(--border,#ddd);
+    padding-top:0.3rem; margin:0 0 1rem; max-width:20rem; display:flex; gap:0.35rem; }
+  .mt-footnote p { margin:0; }
+
+  .mt-scan { font-family:Arial, sans-serif; font-size:0.85rem; color:var(--muted); margin:0.5rem 0 1.25rem; }
+  .mt-scan a { color:var(--accent-text); }
+  .mt-out { margin-top:1.75rem; font-size:0.78rem; color:var(--muted); max-width:52rem; }
+  .mt-out a { color:var(--accent-text); }
+</style>
+
+<div class="mt-root mt-lang-both" id="mt-root">
+{% block mt_content %}{% endblock %}
+</div>
+
+{% if mt_controls %}
+<script>
+// Reading controls: language (all three versions are in the HTML; this only shows and hides) and Fraktur.
+(function () {
+  const root = document.getElementById('mt-root');
+  const LKEY = 'lcms_martyrologium_lang';
+  const switches = document.querySelectorAll('.mt-langs');
+  function readLang() {
+    try { const v = localStorage.getItem(LKEY); return (v === 'en' || v === 'de' || v === 'both') ? v : 'both'; }
+    catch (e) { return 'both'; }
+  }
+  function setLang(v, store) {
+    root.classList.remove('mt-lang-en', 'mt-lang-de', 'mt-lang-both');
+    root.classList.add('mt-lang-' + v);
+    document.querySelectorAll('.mt-langs button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === v ? 'true' : 'false');
+    });
+    if (store) { try { localStorage.setItem(LKEY, v); } catch (e) {} }
+  }
+  switches.forEach(function (s) {
+    s.hidden = false;
+    s.addEventListener('click', function (ev) {
+      const b = ev.target.closest('button[data-lang]');
+      if (b) setLang(b.dataset.lang, true);
+    });
+  });
+  setLang(readLang(), false);
+
+  // Back from a note to its marker in whichever version is showing.
+  document.addEventListener('click', function (ev) {
+    const a = ev.target.closest('a.mt-back[data-back]');
+    if (!a) return;
+    const ids = a.dataset.back.split(' ');
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && el.offsetParent !== null) { ev.preventDefault(); location.hash = id; return; }
+    }
+  });
+
+  // Fraktur: show the long-s form (rendered server-side) instead of the plain German.
+  lcmsFraktur({
+    root: root,
+    wrap: document.getElementById('mt-fraktur-wrap'),
+    box: document.getElementById('mt-fraktur'),
+    apply: function (on) {
+      root.querySelectorAll('.mt-de-plain').forEach(function (el) {
+        if (el.nextElementSibling && el.nextElementSibling.classList.contains('mt-de-fraktur')) el.hidden = on;
+      });
+      root.querySelectorAll('.mt-de-fraktur').forEach(function (el) { el.hidden = !on; });
+    },
+  });
+})();
+</script>
+{% endif %}
+{% endblock %}

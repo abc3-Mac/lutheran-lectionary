@@ -1,0 +1,47 @@
+{% extends "martyrologium_base.html" %}
+{% import "_martyrologium.html" as mt %}
+{% set mt_controls = true %}
+{% block title %}List of the calendar names — Löhe's Martyrologium{% endblock %}
+
+{% block mt_content %}
+<style>
+  .mt-list h2 { font-family:Georgia, serif; font-size:1.2rem; color:var(--accent-text); margin:1.75rem 0 0.6rem; }
+  .mt-list h2 .mt-title-de { display:inline; margin-left:0.5rem; }
+  .mt-line { display:grid; grid-template-columns:2.4rem 1fr; gap:0 0.75rem; max-width:76rem;
+    border-bottom:1px solid var(--border,#eee); padding:0.35rem 0 0; }
+  .mt-line .mt-dnum { font-family:Georgia, serif; font-size:1.05rem; text-align:right; line-height:1.65; }
+  .mt-line .mt-dnum a { color:var(--accent-text); text-decoration:none; }
+  .mt-line .mt-pair { margin:0; }
+  .mt-line .mt-text p { margin:0 0 0.35rem; text-align:left !important; }
+  .mt-line .mt-notes { margin:0 0 0.4rem; }
+</style>
+
+<div class="page-header">
+  <h1><span class="mt-kicker">Löhe's Martyrologium</span>{{ heading_en or "List of the Calendar Names" }}
+    <span class="mt-title-de" lang="de">{{ heading_de }}</span></h1>
+</div>
+
+<nav class="mt-nav" aria-label="Book"><a href="/martyrologium/vorwort">← Preface</a>
+  <a href="/martyrologium">Löhe's Martyrologium</a>
+  <a href="/martyrologium/zeittafel">Chronological table →</a></nav>
+
+{{ mt.controls("Löhe's list has no long-s form here: Fraktur changes the typeface only.") }}
+
+<div class="mt-list">
+  {% for L in lines %}
+  {% if L.heading_en is defined or L.heading_de is defined %}
+  <h2 id="m{{ L.month }}">{{ L.heading_en }}<span class="mt-title-de mt-de fk-text" lang="de">{{ L.heading_de }}</span></h2>
+  {% endif %}
+  {% set pfx = "nm" ~ L.month ~ "-" ~ L.day ~ "-" %}
+  <div class="mt-line" id="d{{ L.month }}-{{ L.day }}">
+    <span class="mt-dnum"><a href="/martyrologium/{{ L.month }}/{{ L.day }}" title="{{ L.day }} {{ months_en[L.month] }}: the day's reading">{{ L.day }}</a></span>
+    <div>
+      {{ mt.pair(L, pfx) }}
+      {{ mt.notes(L, pfx) }}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{{ mt.source_box() }}
+{% endblock %}
