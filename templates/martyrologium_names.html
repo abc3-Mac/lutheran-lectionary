@@ -23,9 +23,9 @@
 
 <nav class="mt-nav" aria-label="Book"><a href="/martyrologium/vorwort">← Preface</a>
   <a href="/martyrologium">Löhe's Martyrologium</a>
-  <a href="/martyrologium/zeittafel">Chronological table →</a></nav>
+  <a href="/martyrologium/register">Alphabetical index →</a></nav>
 
-{{ mt.controls("Löhe's list has no long-s form here: Fraktur changes the typeface only.") }}
+{{ mt.controls("" if has_f else "Löhe's list has no long-s form here: Fraktur changes the typeface only.") }}
 
 <div class="mt-list">
   {% for L in lines %}

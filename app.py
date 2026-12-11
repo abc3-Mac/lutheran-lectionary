@@ -4,10 +4,12 @@ Flask web app with calendar view, date lookup, PDF export, and file naming.
 """
 
 import os
+import re
 import sys
 from datetime import date, datetime, timedelta
 from functools import lru_cache
 from flask import Flask, render_template, request, send_file, jsonify, abort, redirect
+from markupsafe import Markup
 import io
 
 # When launched from inside a macOS .app bundle, __file__ is inside Resources/.
@@ -2051,6 +2053,75 @@ def _mt_entry_json(e: dict) -> dict:
     return out
 
 
+# The book as PDF files in static/martyrologium/ (copied in by hand; a missing file is left out).
+MT_PDFS = [
+    ("loehe-martyrologium-1868-german-english.pdf", "German and English side by side, the German in Fraktur"),
+    ("loehe-martyrologium-1868-german-fraktur.pdf", "German, in Fraktur"),
+    ("loehe-martyrologium-1868-german.pdf", "German, in roman type"),
+    ("loehe-martyrologium-1868-english.pdf", "English"),
+]
+MT_ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+
+
+def _mt_pdfs() -> list:
+    """The PDF downloads that exist, with their size in MB (read from the file at render time)."""
+    out = []
+    for fname, label in MT_PDFS:
+        path = os.path.join(app.static_folder, "martyrologium", fname)
+        try:
+            size = os.path.getsize(path)
+        except OSError:
+            continue
+        out.append({"url": f"/static/martyrologium/{fname}", "label": label, "file": fname,
+                    "mb": f"{size / 1_000_000:.1f}"})
+    return out
+
+
+_MT_REF = re.compile(r"[IVX]+,\s*\d+")
+
+
+def _mt_register_refs(r: dict) -> dict:
+    """The date reference of one register entry as safe HTML: German (the printed reference, each
+    part linked to its day; a reference the print lacks but the book supplies is shown in brackets)
+    and English ("16 April", linked); plus the day the book has the name on where the print differs."""
+    days = MT.register_dates(r)
+    link = lambda m, d, text, title: Markup('<a href="/martyrologium/{}/{}" title="{}">{}</a>').format(
+        m, d, title, text)
+    printed = r.get("ref_de") or ""
+    if not days:
+        de = Markup("{}").format(printed)
+    elif not printed:
+        de = Markup('<span title="No date is printed here; see the note">[{}]</span>').format(
+            Markup("; ").join(link(m, d, f"{MT_ROMAN[m]}, {d}", _mt_label(m, d)) for m, d in days))
+    elif len(days) == 1:
+        de = link(days[0][0], days[0][1], printed, _mt_label(*days[0]))
+    else:
+        parts = list(_MT_REF.finditer(printed))
+        if len(parts) == len(days):
+            de, pos = Markup(""), 0
+            for (m, d), mo in zip(days, parts):
+                de += Markup("{}").format(printed[pos:mo.start()]) + link(m, d, mo.group(0), _mt_label(m, d))
+                pos = mo.end()
+            de += Markup("{}").format(printed[pos:])
+        else:
+            de = Markup("{} ").format(printed) + Markup("; ").join(
+                link(m, d, f"{MT_ROMAN[m]}, {d}", _mt_label(m, d)) for m, d in days)
+    en = Markup("; ").join(link(m, d, _mt_label(m, d), f"{MT_ROMAN[m]}, {d}") for m, d in days)
+    bd = r.get("book_date")
+    book = ({"url": f"/martyrologium/{bd[0]}/{bd[1]}", "label": _mt_label(*bd)} if bd else None)
+    return {"ref_de_html": de, "ref_en_html": en, "book": book}
+
+
+def _mt_register_json(r: dict) -> dict:
+    """One register entry as JSON: the stored line plus plain text, the scan link and day links."""
+    out = dict(r)
+    out["scan_url"] = MT.scan_url(r["scan"])
+    out["de_plain"] = MT.plain(r["de"])
+    out["en_plain"] = MT.plain(r["en"])
+    out["urls"] = [f"/martyrologium/{m}/{d}" for m, d in MT.register_dates(r)]
+    return out
+
+
 @app.route("/martyrologium")
 def martyrologium_hub():
     """Löhe's Martyrologium: what the book is, today's reading, the twelve months, the extra pages."""
@@ -2058,7 +2129,7 @@ def martyrologium_hub():
     e = MT.for_date(today)
     return render_template("martyrologium_hub.html", meta=MT.meta(), months=MT.months(),
                            months_en=MT_MONTHS_EN, today_entry=e, today_label=_mt_label(today.month, today.day),
-                           today_url=f"/martyrologium/{today.month}/{today.day}")
+                           today_url=f"/martyrologium/{today.month}/{today.day}", pdfs=_mt_pdfs())
 
 
 @app.route("/martyrologium/today")
@@ -2081,7 +2152,28 @@ def martyrologium_names():
     lines = MT.names()
     return render_template("martyrologium_names.html", meta=MT.meta(), lines=lines,
                            heading_de=lines[0].get("title_de", ""), heading_en=lines[0].get("title_en", ""),
-                           months_en=MT_MONTHS_EN, scan_url=MT.scan_url)
+                           months_en=MT_MONTHS_EN, scan_url=MT.scan_url,
+                           has_f=any(L.get("de_f") for L in lines))
+
+
+@app.route("/martyrologium/register")
+def martyrologium_register():
+    """Löhe's alphabetical index of the calendar names: letter by letter, each entry linking to its day."""
+    rows = MT.register()
+    head = next((r for r in rows if r.get("kind") == "heading"), {})
+    letters = []                     # [{"letter": "A", "page": 235, "scan": 239, "entries": […]}]
+    for r in rows:
+        if r.get("kind") == "heading":
+            continue
+        if not letters or letters[-1]["letter"] != r["letter"]:
+            letters.append({"letter": r["letter"], "page": r["page"], "scan": r["scan"], "entries": []})
+        letters[-1]["entries"].append(dict(r, **_mt_register_refs(r)))
+    pages = [r["page"] for r in rows]
+    return render_template("martyrologium_register.html", meta=MT.meta(), letters=letters,
+                           heading_de=head.get("de", "").rstrip("."), heading_en=head.get("en", "").rstrip("."),
+                           first_page=min(pages), last_page=max(pages),
+                           first_scan=min(r["scan"] for r in rows), scan_url=MT.scan_url,
+                           has_f=any(r.get("de_f") for r in rows))
 
 
 @app.route("/martyrologium/zeittafel")
@@ -2096,7 +2188,8 @@ def martyrologium_table():
             blocks[-1][col].append(row)
         else:
             blocks.append({"kind": "line", "row": row})
-    return render_template("martyrologium_table.html", meta=MT.meta(), blocks=blocks, scan_url=MT.scan_url)
+    return render_template("martyrologium_table.html", meta=MT.meta(), blocks=blocks, scan_url=MT.scan_url,
+                           has_f=any(r.get("de_f") for r in MT.table()))
 
 
 @app.route("/martyrologium/<int:month>")
@@ -2138,7 +2231,18 @@ def api_martyrologium():
                     "days": [{"day": e["day"], "title_de": e["title_de"], "title_en": e["title_en"]}
                              for e in M["entries"]]}
                    for M in MT.months()],
+        "register": {"entries": sum(1 for r in MT.register() if r.get("kind") != "heading"),
+                     "url": "/api/martyrologium/register"},
     })
+
+
+@app.route("/api/martyrologium/register")
+def api_martyrologium_register():
+    """Löhe's alphabetical index as JSON: heading, then every entry with its day link(s) and scan."""
+    rows = MT.register()
+    head = next((r for r in rows if r.get("kind") == "heading"), {})
+    return jsonify({"heading_de": head.get("de", ""), "heading_en": head.get("en", ""),
+                    "entries": [_mt_register_json(r) for r in rows if r.get("kind") != "heading"]})
 
 
 @app.route("/api/martyrologium/<int:month>")

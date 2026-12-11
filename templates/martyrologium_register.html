@@ -1,0 +1,86 @@
+{% extends "martyrologium_base.html" %}
+{% import "_martyrologium.html" as mt %}
+{% set mt_controls = true %}
+{% block title %}Alphabetical index (Alphabetisches Register) — Löhe's Martyrologium{% endblock %}
+
+{% block mt_content %}
+<style>
+  .mt-rg-letters { display:flex; flex-wrap:wrap; gap:0.25rem; margin:0 0 1.25rem; padding:0; list-style:none;
+    font-family:Georgia, serif; font-size:1rem; max-width:72rem; }
+  .mt-rg-letters a { display:inline-block; min-width:2rem; padding:0.2rem 0.35rem; text-align:center;
+    border:1px solid var(--border,#ddd); border-radius:5px; color:var(--accent-text); text-decoration:none; }
+  .mt-rg-letters a:hover, .mt-rg-letters a:focus { background:var(--accent-text,#1A3A5C); color:var(--card-bg,#fff); }
+  .mt-rg h2 { font-family:Georgia, serif; font-size:1.35rem; color:var(--accent-text); margin:1.75rem 0 0.4rem;
+    display:flex; align-items:baseline; gap:0.75rem; max-width:72rem; border-bottom:2px solid var(--border,#ddd); }
+  .mt-rg h2 .mt-rg-scan { font-family:Arial, sans-serif; font-size:0.75rem; font-weight:normal; margin-left:auto; }
+  .mt-rg h2 .mt-rg-scan a, .mt-rg-top a { color:var(--accent-text); }
+  .mt-rg-top { font-family:Arial, sans-serif; font-size:0.78rem; margin:0.4rem 0 0; }
+  .mt-rg-entry { border-bottom:1px solid var(--border,#eee); padding:0.3rem 0 0.15rem; max-width:72rem; }
+  .mt-rg-entry .mt-pair { margin:0; }
+  .mt-rg-entry .mt-text p { display:inline; margin:0; text-align:left !important; line-height:1.5; }
+  .mt-rg-entry .mt-text { line-height:1.5; margin:0 0 0.15rem; }
+  .mt-rg-ref { white-space:nowrap; font-family:Georgia, serif; font-size:0.98rem; margin-left:0.3rem; }
+  .mt-rg-ref a { color:var(--accent-text); }
+  .mt-rg-book { font-family:Arial, sans-serif; font-size:0.8rem; color:var(--muted); margin:0 0 0.2rem; }
+  .mt-rg-book a { color:var(--accent-text); }
+  .mt-rg-entry .mt-notes { margin:0.1rem 0 0.3rem; }
+  .mt-lang-both .mt-rg-entry .mt-en { padding-top:0.15rem; }
+  @media (min-width: 900px) {
+    .mt-lang-both .mt-rg-entry .mt-pair { gap:0 2.25rem; }
+    .mt-lang-both .mt-rg-entry .mt-en { padding-top:0; }
+  }
+</style>
+
+<div class="page-header">
+  <h1><span class="mt-kicker">Löhe's Martyrologium</span>{{ heading_en or "Alphabetical Index of the Calendar Names" }}
+    <span class="mt-title-de" lang="de">{{ heading_de }}</span></h1>
+</div>
+
+<nav class="mt-nav" aria-label="Book"><a href="/martyrologium/namen">← List of names</a>
+  <a href="/martyrologium">Löhe's Martyrologium</a>
+  <a href="/martyrologium/zeittafel">Chronological table →</a></nav>
+
+{{ mt.controls("" if has_f else "Löhe's index has no long-s form here: Fraktur changes the typeface only.") }}
+
+<p class="mt-scan">Printed pages {{ first_page }}–{{ last_page }} —
+  <a href="{{ scan_url(first_scan) }}" target="_blank" rel="noopener">see the scan</a>.
+  Each date leads to that day's reading; where the printed date differs from the day the book gives
+  the name, the note says so.</p>
+
+<ul class="mt-rg-letters" id="rg-letters-top" aria-label="Letters">
+  {% for L in letters %}<li><a href="#rg-{{ L.letter }}">{{ L.letter }}</a></li>{% endfor %}
+</ul>
+
+<div class="mt-rg">
+  {% for L in letters %}
+  <h2 id="rg-{{ L.letter }}">{{ L.letter }}
+    <span class="mt-rg-scan"><a href="{{ scan_url(L.scan) }}" target="_blank" rel="noopener">p. {{ L.page }}, scan</a></span></h2>
+  {% for r in L.entries %}
+  {% set pfx = "rg" ~ r.n ~ "-" %}
+  <div class="mt-rg-entry" id="rg{{ r.n }}">
+    <div class="mt-pair">
+      <div class="mt-de" lang="de">
+        <div class="mt-text mt-de-plain fk-text">{{ mt_render(r.de, lang="de", note_prefix=pfx ~ "d-") }}
+          {%- if r.ref_de_html %} <span class="mt-rg-ref">{{ r.ref_de_html }}</span>{% endif %}</div>
+        {%- if r.de_f %}
+        <div class="mt-text mt-de-fraktur fk-text" hidden>{{ mt_render(r.de_f, lang="de", fraktur=True, note_prefix=pfx ~ "f-") }}
+          {%- if r.ref_de_html %} <span class="mt-rg-ref">{{ r.ref_de_html }}</span>{% endif %}</div>
+        {%- endif %}
+      </div>
+      <div class="mt-en" lang="en">
+        <div class="mt-text">{{ mt_render(r.en, lang="en", note_prefix=pfx ~ "e-") }}
+          {%- if r.ref_en_html %} <span class="mt-rg-ref">{{ r.ref_en_html }}</span>{% endif %}</div>
+      </div>
+    </div>
+    {% if r.book %}<p class="mt-rg-book">The book has this name on <a href="{{ r.book.url }}">{{ r.book.label }}</a>.</p>{% endif %}
+    {{ mt.notes(r, pfx) }}
+  </div>
+  {% endfor %}
+  <p class="mt-rg-top"><a href="#rg-letters-top">↑ Letters</a></p>
+  {% endfor %}
+</div>
+
+{{ mt.source_box() }}
+
+<p class="mt-out">JSON: <a href="/api/martyrologium/register">/api/martyrologium/register</a>.</p>
+{% endblock %}

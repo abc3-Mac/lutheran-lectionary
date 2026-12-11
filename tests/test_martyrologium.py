@@ -299,3 +299,133 @@ def test_entry_points(client):
     assert "Löhe&#39;s Martyrologium (1868)" in _html(client, "/almanac") or \
         "Löhe's Martyrologium (1868)" in _html(client, "/almanac")
     assert 'href="/martyrologium"' in _html(client, "/about")
+
+
+# --- the alphabetical register ------------------------------------------------------
+
+REG = [r for r in MT.register() if r.get("kind") != "heading"]
+
+
+def test_register_page(client):
+    html = _html(client, "/martyrologium/register")
+    _assert_clean(html, "/martyrologium/register")
+    assert "<title>Alphabetical index (Alphabetisches Register)" in html
+    assert "Alphabetisches Register der Kalendernamen" in html
+    assert html.count('class="mt-rg-entry"') == 464
+
+
+def test_register_letter_anchors(client):
+    html = _html(client, "/martyrologium/register")
+    letters = list(dict.fromkeys(r["letter"] for r in REG))
+    for L in letters:
+        assert f'href="#rg-{L}"' in html and f'id="rg-{L}"' in html, L
+    # the jump links come before the first letter heading
+    assert html.index('href="#rg-A"') < html.index('id="rg-A"')
+
+
+def test_register_date_links(client):
+    html = _html(client, "/martyrologium/register")
+    for r in REG:
+        for m, d in MT.register_dates(r):
+            assert f'href="/martyrologium/{m}/{d}"' in html, r["n"]
+    aaron = html.split('id="rg2"')[1].split('class="mt-rg-entry"')[0]
+    assert '<a href="/martyrologium/4/16" title="16 April">IV, 16.</a>' in aaron     # German, as printed
+    assert '<a href="/martyrologium/4/16" title="IV, 16">16 April</a>' in aaron      # English
+    gregory = html.split('id="rg187"')[1].split('class="mt-rg-entry"')[0]          # no date: no link
+    assert "/martyrologium/" not in gregory and "No date is printed" in gregory
+    jairus = html.split('id="rg210"')[1].split('class="mt-rg-entry"')[0]           # print differs from the book
+    assert 'href="/martyrologium/10/31"' in jairus and 'href="/martyrologium/10/3"' in jairus
+    assert "mt-notes-unanchored" in jairus
+
+
+def test_register_several_dates_linked_each():
+    import app as A
+    with A.app.test_request_context():
+        out = A._mt_register_refs({"ref_de": "I, 4. II, 5.", "dates": [[1, 4], [2, 5]], "month": 1, "day": 4})
+    assert str(out["ref_de_html"]) == ('<a href="/martyrologium/1/4" title="4 January">I, 4</a>. '
+                                       '<a href="/martyrologium/2/5" title="5 February">II, 5</a>.')
+    assert 'href="/martyrologium/1/4"' in out["ref_en_html"] and 'href="/martyrologium/2/5"' in out["ref_en_html"]
+    with A.app.test_request_context():
+        out = A._mt_register_refs({"ref_de": "<b>", "month": None, "day": None})
+    assert str(out["ref_de_html"]) == "&lt;b&gt;" and not out["ref_en_html"]
+
+
+def test_register_language_switch_and_fraktur(client):
+    html = _html(client, "/martyrologium/register")
+    assert 'class="mt-root mt-lang-both"' in html
+    assert 'data-lang="en"' in html and 'data-lang="de"' in html and 'data-lang="both"' in html
+    assert "lcms_martyrologium_lang" in html and 'id="mt-fraktur"' in html and "lcmsFraktur(" in html
+    assert html.count('class="mt-de" lang="de"') == 464 and html.count('class="mt-en" lang="en"') == 464
+    assert html.count('class="mt-text mt-de-plain fk-text"') == 464
+    # no register-f.jsonl yet: Fraktur sets the plain German, and the control says so
+    if not any(r.get("de_f") for r in REG):
+        assert 'class="mt-text mt-de-fraktur' not in html and "typeface only" in html
+    else:
+        assert html.count('class="mt-text mt-de-fraktur fk-text" hidden') == sum(1 for r in REG if r.get("de_f"))
+
+
+def test_register_nav_and_hub_links(client):
+    hub = _html(client, "/martyrologium")
+    assert 'href="/martyrologium/register"' in hub
+    assert hub.index('href="/martyrologium/namen"') < hub.index('href="/martyrologium/register"') \
+        < hub.index('href="/martyrologium/zeittafel"')
+    assert "his alphabetical index" in hub
+    assert 'href="/martyrologium/register"' in _html(client, "/martyrologium/namen")
+    assert 'href="/martyrologium/register"' in _html(client, "/martyrologium/zeittafel")
+
+
+def test_api_register(client):
+    r = client.get("/api/martyrologium/register")
+    assert r.status_code == 200
+    d = r.get_json()
+    assert "Register" in d["heading_de"] and len(d["entries"]) == 464
+    e = d["entries"][0]
+    for k in ("n", "page", "scan", "scan_url", "letter", "de", "en", "ref_de", "month", "day", "notes",
+              "de_plain", "en_plain", "urls"):
+        assert k in e, k
+    assert e["urls"] == ["/martyrologium/4/16"] and e["scan_url"].endswith(f"?page={e['scan']}")
+    idx = client.get("/api/martyrologium").get_json()
+    assert idx["register"] == {"entries": 464, "url": "/api/martyrologium/register"}
+
+
+# --- PDF downloads --------------------------------------------------------------------
+
+PDF_DIR = os.path.join(ROOT, "static", "martyrologium")
+PDF_MAIN = "loehe-martyrologium-1868-german-english.pdf"
+
+
+def test_hub_pdf_box(client):
+    import app as A
+    html = _html(client, "/martyrologium")
+    present = [(f, label) for f, label in A.MT_PDFS if os.path.exists(os.path.join(PDF_DIR, f))]
+    if not present:
+        assert "The book as a PDF" not in html
+        return
+    assert "The book as a PDF" in html
+    box = html.split('class="mt-pdf"')[1].split("</section>")[0]
+    assert box.count("<li>") == len(present)
+    for f, label in present:
+        mb = f"{os.path.getsize(os.path.join(PDF_DIR, f)) / 1_000_000:.1f} MB"
+        assert f'href="/static/martyrologium/{f}"' in box and label in box and mb in box
+    assert "!" not in box
+    # the box comes after the month cards
+    assert html.index('href="/martyrologium/12"') < html.index("The book as a PDF")
+
+
+def test_hub_pdf_box_omits_missing(client, monkeypatch):
+    import app as A
+    monkeypatch.setattr(A, "MT_PDFS", [("no-such-file.pdf", "Nothing")])
+    assert "The book as a PDF" not in _html(client, "/martyrologium")
+    monkeypatch.setattr(A, "MT_PDFS", A.MT_PDFS + [(PDF_MAIN, "German and English")])
+    if os.path.exists(os.path.join(PDF_DIR, PDF_MAIN)):
+        html = _html(client, "/martyrologium")
+        assert "no-such-file" not in html and PDF_MAIN in html
+
+
+def test_static_pdf_served(client):
+    if not os.path.exists(os.path.join(PDF_DIR, PDF_MAIN)):
+        pytest.skip("PDF not copied into static/martyrologium/")
+    r = client.get(f"/static/martyrologium/{PDF_MAIN}")
+    assert r.status_code == 200 and r.mimetype == "application/pdf"
+    assert r.data[:5] == b"%PDF-"
+    r.close()

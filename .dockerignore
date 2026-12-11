@@ -5,6 +5,8 @@ __pycache__/
 *.pyc
 *.pyo
 *.pdf
+# …except the Martyrologium downloads, served from static/
+!static/martyrologium/*.pdf
 *.app
 .app_build/
 *.log

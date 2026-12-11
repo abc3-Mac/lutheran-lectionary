@@ -249,3 +249,98 @@ def test_plain_whole_book():
         p = MT.plain(text)
         assert not any(x in p for x in RAW), label
     assert MT.plain("**Abel.** 1. Mos. *4*.[[1]] ‹x›") == "Abel. 1. Mos. 4. x"
+
+
+# --- the alphabetical register ---------------------------------------------------------
+
+REG = [r for r in MT.register() if r.get("kind") != "heading"]
+
+
+def test_register_counts_and_order():
+    rows = MT.register()
+    assert rows[0].get("kind") == "heading" and "Register" in rows[0]["de"]
+    assert len(REG) == 464
+    assert [r["n"] for r in rows] == list(range(1, len(rows) + 1))
+    letters = [r["letter"] for r in REG]
+    groups = [L for i, L in enumerate(letters) if i == 0 or letters[i - 1] != L]
+    assert len(groups) == len(set(groups))                          # each letter one run
+    assert groups[0] == "A" and "Z" in groups
+    for r in rows:
+        assert r["scan"] == r["page"] + 4
+        assert 235 <= r["page"] <= 243
+        assert r["de"] and r["en"] and isinstance(r["notes"], list)
+
+
+def test_register_dates_valid_and_targets_exist():
+    undated = []
+    for r in REG:
+        days = MT.register_dates(r)
+        if not days:
+            undated.append(r["n"])
+        for m, d in days:
+            assert MT.entry(m, d) is not None, (r["n"], m, d)
+        if r.get("book_date"):
+            assert MT.entry(*r["book_date"]) is not None, r["n"]
+    assert undated == [187]                                         # Gregory of Nyssa: no date
+    assert MT.register_dates({"dates": [[1, 2], [3, 4]], "month": 1, "day": 2}) == [(1, 2), (3, 4)]
+    assert MT.register_dates({"month": None, "day": None}) == []
+
+
+def test_register_render_clean():
+    for r in MT.register():
+        for k, lang in (("de", "de"), ("en", "en")):
+            h = str(MT.render_html(r[k], lang=lang))
+            assert not any(x in h for x in ("[[", "‹", "**")), (r["n"], k)
+
+
+def _gen_with_f(tmp_path, files):
+    """Run the generator on a copy of the source with extra *-f.jsonl files; return the JSON."""
+    import shutil
+    src = tmp_path / "sources/german/loehe-martyrologium-1868/text"
+    shutil.copytree(SRC, src)
+    for name, rows in files.items():
+        with open(src / name, "w", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    (tmp_path / "liturgical_calendar/data").mkdir(parents=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools/gen_martyrologium.py"), str(tmp_path)],
+                   check=True, capture_output=True)
+    with open(tmp_path / "liturgical_calendar/data/martyrologium_1868.json", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _longs(de):
+    """A long-s form that reduces to ``de``: every s before a letter becomes ſ, the first word in ‹ ›."""
+    t = re.sub(r"s(?=[a-zäöü])", "ſ", de)
+    return re.sub(r"^(\w+)", r"‹\1›", t, count=1)
+
+
+def test_optional_long_s_companion_files(tmp_path):
+    with open(os.path.join(SRC, "register.jsonl"), encoding="utf-8") as f:
+        reg = [json.loads(l) for l in f if l.strip()]
+    with open(os.path.join(SRC, "list.jsonl"), encoding="utf-8") as f:
+        lst = [json.loads(l) for l in f if l.strip()]
+    with open(os.path.join(SRC, "zeittafel.jsonl"), encoding="utf-8") as f:
+        zt = [json.loads(l) for l in f if l.strip()]
+    data = _gen_with_f(tmp_path, {
+        "register-f.jsonl": [{"n": r["n"], "de": r["de"], "de_f": _longs(r["de"])} for r in reg],
+        "list-f.jsonl": [{"month": r["month"], "day": r["day"], "de_f": _longs(r["de"])} for r in lst],
+        "zeittafel-f.jsonl": [{"n": r["n"], "de_f": _longs(r["de"])} for r in zt],
+    })
+    for part in ("register", "names", "table"):
+        rows = data[part]
+        assert all(r.get("de_f") for r in rows), part
+        assert all(r["de_f"].replace("‹", "").replace("›", "").replace("ſ", "s") == r["de"] for r in rows), part
+    assert data["register"][1]["de_f"].startswith("‹Aaron›")
+    # the shipped data carries the checked long-s forms (companion files present since 11 Dec 2026)
+    for r in MT.register() + MT.names() + MT.table():
+        assert r["de_f"].replace("‹", "").replace("›", "").replace("ſ", "s") == r["de"]
+
+
+def test_long_s_companion_must_match(tmp_path):
+    with open(os.path.join(SRC, "register.jsonl"), encoding="utf-8") as f:
+        reg = [json.loads(l) for l in f if l.strip()]
+    bad = [{"n": r["n"], "de_f": _longs(r["de"])} for r in reg]
+    bad[3]["de_f"] = bad[3]["de_f"] + " x"
+    with pytest.raises(subprocess.CalledProcessError):
+        _gen_with_f(tmp_path, {"register-f.jsonl": bad})

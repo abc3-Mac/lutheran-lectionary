@@ -5,7 +5,12 @@
   sources/german/loehe-martyrologium-1868/text/vorwort.jsonl       (Löhe's preface)
   sources/german/loehe-martyrologium-1868/text/list.jsonl          (his list of calendar names)
   sources/german/loehe-martyrologium-1868/text/zeittafel.jsonl     (chronological table)
+  sources/german/loehe-martyrologium-1868/text/register.jsonl      (alphabetical index, pp. 235–243)
   sources/german/loehe-martyrologium-1868/text/front.jsonl         (title page, imprint, …)
+
+The list, the table and the register have a long-s form (``de_f``) only if a companion file
+``list-f.jsonl`` / ``zeittafel-f.jsonl`` / ``register-f.jsonl`` lies beside them: same lines in the same
+order, each with ``de_f`` (ſ, roman words in ‹ ›). Without it the pages set the plain ``de`` in Fraktur.
 
 Nothing is retyped or normalised here: every text field is copied verbatim, old spelling included
 ("HErr", "Theil", "Martyrer"). The generator validates the source (calendar complete, long-s form
@@ -137,6 +142,30 @@ def read_jsonl(name):
         return [json.loads(l) for l in f if l.strip()]
 
 
+def read_with_f(name, key):
+    """Read ``name`` and, if ``<stem>-f.jsonl`` exists beside it, take each line's ``de_f`` from it.
+    The companion file must have the same lines in the same order (checked on ``key`` and on ``de``
+    where the companion carries them)."""
+    rows = read_jsonl(name)
+    fname = name[:-len(".jsonl")] + "-f.jsonl"
+    if not os.path.exists(os.path.join(SRC, fname)):
+        return rows
+    frows = read_jsonl(fname)
+    assert len(frows) == len(rows), f"{fname}: {len(frows)} lines, {name} has {len(rows)}"
+    for i, (r, f) in enumerate(zip(rows, frows), 1):
+        for k in key + ("de",):
+            if k in f:
+                assert f[k] == r.get(k), f"{fname} line {i}: {k} {f[k]!r} differs from {name} ({r.get(k)!r})"
+        if f.get("de_f"):
+            r["de_f"] = f["de_f"]
+    return rows
+
+
+def valid_day(m, d):
+    """A day the book has an entry for (any day of a non-leap year)."""
+    return isinstance(m, int) and isinstance(d, int) and 1 <= m <= 12 and 1 <= d <= calendar.monthrange(2023, m)[1]
+
+
 def words(texts):
     return sum(len(plain(t).replace(" / ", " ").split()) for t in texts)
 
@@ -195,15 +224,32 @@ def main():
 
     preface = side(read_jsonl("vorwort.jsonl"), "vorwort", "n")
     assert [p["n"] for p in preface] == list(range(1, len(preface) + 1)), "vorwort: n not 1…N"
-    names = read_jsonl("list.jsonl")
+    names = read_with_f("list.jsonl", ("month", "day"))
     assert [(r["month"], r["day"]) for r in names] == [(e["month"], e["day"]) for M in months
                                                        for e in M["entries"]], "list: days differ from calendar"
     names = [dict(r, where=f"{r['month']}/{r['day']}") for r in names]
     names = side(names, "list", "where")
     for r in names:
         del r["where"]
-    table = side(read_jsonl("zeittafel.jsonl"), "zeittafel", "n")
+    table = side(read_with_f("zeittafel.jsonl", ("n",)), "zeittafel", "n")
     assert [r["n"] for r in table] == list(range(1, len(table) + 1)), "zeittafel: n not 1…N"
+    register = side(read_with_f("register.jsonl", ("n",)), "register", "n")
+    assert [r["n"] for r in register] == list(range(1, len(register) + 1)), "register: n not 1…N"
+    letters = []
+    for r in register:
+        if r.get("kind") == "heading":
+            continue
+        where = f"register {r['n']}"
+        assert r.get("letter") and r.get("de") and r.get("en"), f"{where}: letter, de and en required"
+        if not letters or letters[-1] != r["letter"]:
+            assert r["letter"] not in letters, f"{where}: letter {r['letter']} not contiguous"
+            letters.append(r["letter"])
+        if r.get("month") is not None or r.get("day") is not None:
+            assert valid_day(r.get("month"), r.get("day")), f"{where}: no such day {r.get('month')}/{r.get('day')}"
+        for md in r.get("dates") or []:
+            assert valid_day(*md), f"{where}: no such day in dates {md}"
+        if r.get("book_date") is not None:
+            assert valid_day(*r["book_date"]), f"{where}: no such day in book_date {r['book_date']}"
     front_rows = side(read_jsonl("front.jsonl"), "front", "key")
     front = {r.pop("key"): r for r in front_rows}
 
@@ -226,7 +272,7 @@ def main():
     }
     assert "Traditional Calendar Names" in title_en, title_en
     data = {"meta": meta, "months": months, "preface": preface, "names": names, "table": table,
-            "front": front}
+            "register": register, "front": front}
     blob = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(blob)
@@ -236,6 +282,7 @@ def main():
     for line in report:
         print(line)
     print(f"{n_days} days, {len(preface)} preface paragraphs, {len(names)} names, {len(table)} table lines, "
+          f"{sum(1 for r in register if r.get('kind') != 'heading')} register entries, "
           f"{meta['word_count_de']} words de / {meta['word_count_en']} en -> {OUT}")
 
 

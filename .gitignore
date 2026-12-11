@@ -3,6 +3,8 @@ __pycache__/
 *.pyo
 .DS_Store
 *.pdf
+# …except the Martyrologium downloads, served from static/
+!static/martyrologium/*.pdf
 .env
 *.log
 *.app/

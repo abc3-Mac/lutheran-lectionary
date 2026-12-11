@@ -37,11 +37,11 @@
     <span class="mt-title-de" lang="de">Zeit-Tafel</span></h1>
 </div>
 
-<nav class="mt-nav" aria-label="Book"><a href="/martyrologium/namen">← List of names</a>
+<nav class="mt-nav" aria-label="Book"><a href="/martyrologium/register">← Alphabetical index</a>
   <a href="/martyrologium">Löhe's Martyrologium</a>
   <a href="/martyrologium/vorwort">Preface →</a></nav>
 
-{{ mt.controls("Löhe's table has no long-s form here: Fraktur changes the typeface only.") }}
+{{ mt.controls("" if has_f else "Löhe's table has no long-s form here: Fraktur changes the typeface only.") }}
 
 <div class="mt-table">
   {% for b in blocks %}
