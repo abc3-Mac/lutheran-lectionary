@@ -63,6 +63,13 @@
   </div>
 
   <div class="card settings-card">
+    <h2>🎵 Psalms for the Day</h2>
+    <p>Show a morning and an evening portion of the Psalter as a secondary line on the home page and in the date lookup, so that the whole Psalter is read every month, as arranged in <em>The Lutheran Hymnal</em> (1941). It goes by the day of the month, shows under every lectionary, and never changes the appointed psalm or readings. <a href="/psalms">See the whole month →</a></p>
+    <label class="settings-radio"><input type="radio" name="set-psalms" value="1"> Show the psalms for the day</label>
+    <label class="settings-radio"><input type="radio" name="set-psalms" value="0"> Hide the psalms for the day (default)</label>
+  </div>
+
+  <div class="card settings-card">
     <h2>🎡 Wheel Dates</h2>
     <p>How dates appear on the Liturgical Year Wheel (also in its PNG and SVG downloads).</p>
     <label class="settings-radio"><input type="radio" name="set-wheeldates" value="range"> Season date ranges — e.g. <em>Lent · 18 Feb – 28 Mar</em> (default)</label>
@@ -109,6 +116,7 @@
     minor:          { store: 'lcms_minor_feasts',    def: '1' },
     commemorations: { store: 'lcms_commemorations',  def: '0', cookie: true },
     martyrologium:  { store: 'lcms_martyrologium',   def: '0', cookie: true },
+    psalms:         { store: 'lcms_psalms',          def: '0', cookie: true },
     civil:          { store: 'lcms_civil_holidays',  def: '1' },
     translation:    { store: 'lcms_translation',     def: 'ESV' },
     'translation-german': { store: 'lcms_translation_german', def: 'LUT1912' },

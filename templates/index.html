@@ -24,7 +24,8 @@
       <div id="today-date" class="today-date"></div>
       <div id="today-name" class="today-name"></div>{% if show_commemorations %}
       <div id="today-commemoration" class="today-commemoration" style="display:none;"></div>{% endif %}{% if show_martyrologium %}
-      <div id="today-martyrologium" class="today-commemoration today-martyrologium" style="display:none;">Löhe's Martyrologium: <a id="today-martyrologium-link" href="/martyrologium/today"></a></div>{% endif %}
+      <div id="today-martyrologium" class="today-commemoration today-martyrologium" style="display:none;">Löhe's Martyrologium: <a id="today-martyrologium-link" href="/martyrologium/today"></a></div>{% endif %}{% if show_psalms %}
+      <div id="today-psalms" class="today-commemoration today-psalms" style="display:none;"><a href="/psalms">Psalms for the day</a> — Morning: <a id="today-psalms-morning" href="/psalms"></a> · Evening: <a id="today-psalms-evening" href="/psalms"></a></div>{% endif %}
       <div id="today-meta" class="today-meta"></div>
       <div id="today-civil" class="today-civil" style="display:none;">
         <span class="today-civil-label">Civil calendar:</span>
@@ -415,6 +416,24 @@ function loadTodayCard(lect) {
             a.title = e.title_de;
             a.textContent = e.title_en + ' →';
             mtBox.style.display = 'block';
+          })
+          .catch(() => {});
+      }{% endif %}{% if show_psalms %}
+      // Morning and evening psalms (TLH 1941, p. 166): their own endpoint, so /api/today stays unchanged.
+      const psBox = document.getElementById('today-psalms');
+      if (psBox) {
+        psBox.style.display = 'none';
+        fetch('/api/psalms/' + data.date)
+          .then(r => r.ok ? r.json() : null)
+          .then(e => {
+            if (!e || e.error) return;
+            for (const office of ['morning', 'evening']) {
+              const a = document.getElementById('today-psalms-' + office), o = e[office];
+              a.textContent = o.label;
+              a.href = o.url;
+              a.onclick = ev => { showScripture(ev, o.ref, o.url); return false; };
+            }
+            psBox.style.display = 'block';
           })
           .catch(() => {});
       }{% endif %}

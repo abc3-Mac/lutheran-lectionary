@@ -30,6 +30,7 @@ from liturgical_calendar.german import (GERMAN_LECTIONARIES, LECTIONARY_LABELS, 
                                         reihe_for, search_haystack, search_matches, weekday_name)
 from liturgical_calendar.german_names import short_name as short_german_name
 from liturgical_calendar.german_refs import to_english
+from liturgical_calendar import daily_psalms as DP
 from liturgical_calendar import martyrologium as MT
 
 app = Flask(__name__, template_folder=os.path.join(_HERE, "templates"),
@@ -201,6 +202,23 @@ def _martyrologium_line(d) -> dict | None:
             "url": f"/martyrologium/{e['month']}/{e['day']}"}
 
 
+def _show_psalms() -> bool:
+    """Whether the day's morning and evening psalms (TLH 1941, p. 166) are displayed (default off).
+
+    Explicit ?psalms=1|0 wins; otherwise honors the browser preference cookie set by the Settings page.
+    """
+    vals = request.args.getlist("psalms")
+    if vals:
+        return "1" in vals
+    return request.cookies.get("lcms_psalms") == "1"
+
+
+def _psalms_line(d) -> dict | None:
+    """Morning and evening psalms for a day view, or None. Informational only: never changes the
+    day's name, colour, appointed psalm or readings."""
+    return DP.for_date(d) if d is not None and _show_psalms() else None
+
+
 def _day_season_and_color(cal: LiturgicalCalendar, d: date, lectionary: str,
                           sunday_by_date: dict[date, dict]) -> tuple[str, str]:
     """Seasonal name and liturgical colour for a weekday (no feast colour bleed)."""
@@ -280,6 +298,7 @@ def index():
         series_choices=ALL_SERIES_CHOICES,
         show_commemorations=_show_commemorations(),
         show_martyrologium=_show_martyrologium(),
+        show_psalms=_show_psalms(),
     )
 
 
@@ -550,6 +569,7 @@ def lookup():
         today=date.today().strftime("%Y-%m-%d"),
         show_commemorations=_show_commemorations(),
         martyrologium_line=_martyrologium_line(d if result else None),
+        psalms_line=_psalms_line(d if result else None),
     )
 
 
@@ -577,6 +597,7 @@ def day_permalink(date_str):
         permalink=True,
         show_commemorations=_show_commemorations(),
         martyrologium_line=_martyrologium_line(d),
+        psalms_line=_psalms_line(d),
         og_title=f"{result['name']} — {result['date_str']}",
         og_description=f"Appointed readings and liturgical information for {result['date_str']} ({result['season']}).",
     )
@@ -2264,6 +2285,25 @@ def api_martyrologium_day(month, day):
             return jsonify({"error": "The 1868 Martyrologium has no entry for 29 February."}), 404
         return jsonify({"error": "No such date."}), 404
     return jsonify(_mt_entry_json(e))
+
+
+@app.route("/psalms")
+def psalms_page():
+    """The Psalter over the days of the month (The Lutheran Hymnal, 1941, p. 166)."""
+    return render_template("psalms.html", rows=DP.table(), short_rows=DP.short_month_rows(), source=DP.SOURCE)
+
+
+@app.route("/api/psalms/<date_str>")
+def api_psalms_day(date_str):
+    """The morning and evening psalms for one date as JSON."""
+    try:
+        d = datetime.strptime(date_str, "%Y-%m-%d").date()
+    except ValueError:
+        return jsonify({"error": "Invalid date format. Use YYYY-MM-DD."}), 400
+    spans = DP.spans_for_date(d)
+    row = {DP.FEBRUARY_28: "psalms-short-feb28",
+           DP.THIRTIETH_OF_SHORT_MONTH: "psalms-short-30"}.get(spans, f"psalms-day-{d.day}")
+    return jsonify(dict(DP.for_date(d), date=d.isoformat(), source=DP.SOURCE, row=row))
 
 
 def _event_to_json(ev: dict) -> dict:

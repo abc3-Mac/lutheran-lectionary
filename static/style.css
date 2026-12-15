@@ -1224,3 +1224,10 @@ html[data-font="serif"] main button,
 html[data-font="serif"] main .btn {
   font-family: Arial, sans-serif;
 }
+
+/* ---- Psalms for the day (opt-in line; /psalms) ---- */
+.today-psalms a { color: inherit; text-decoration: underline; }
+.psalms-today { margin-bottom: 1.5rem; }
+.psalms-today h2 { margin-top: 0; }
+.psalms-today p { margin: 0.3rem 0; }
+.daily-table tr.psalms-now td { font-weight: 700; box-shadow: inset 0 2px 0 var(--accent-text), inset 0 -2px 0 var(--accent-text); }

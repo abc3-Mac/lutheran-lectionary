@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Psalms for Every Day of the Month{% endblock %}
+
+{% macro psalm(o) -%}
+<a href="{{ o.url }}" class="reading-ref scripture-link" onclick="showScripture(event, '{{ o.ref|e }}', '{{ o.url|e }}'); return false;">{{ o.label }}</a>
+{%- endmacro %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Psalms for Every Day of the Month</h1>
+  <p class="page-sub">The whole Psalter, morning and evening, as arranged in <em>The Lutheran Hymnal</em> (1941)</p>
+</div>
+
+<div class="card psalms-today" id="psalms-today" hidden>
+  <h2 id="psalms-today-date"></h2>
+  <p><strong>Morning:</strong> <a id="psalms-today-morning" class="reading-ref scripture-link" href="#"></a></p>
+  <p><strong>Evening:</strong> <a id="psalms-today-evening" class="reading-ref scripture-link" href="#"></a></p>
+</div>
+
+<div class="daily-page psalms-page">
+  <section class="daily-month">
+    <table class="daily-table">
+      <thead><tr><th>Day</th><th>Morning</th><th>Evening</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr id="psalms-day-{{ r.day }}"><td>{{ r.day }}</td><td>{{ psalm(r.morning) }}</td><td>{{ psalm(r.evening) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="daily-month">
+    <h2 class="daily-month-head">Short months</h2>
+    <table class="daily-table">
+      <thead><tr><th>Day</th><th>Morning</th><th>Evening</th></tr></thead>
+      <tbody>
+        {% for r in short_rows %}
+        <tr id="psalms-short-{{ r.key }}"><td>{{ r.label }}</td><td>{{ psalm(r.morning) }}</td><td>{{ psalm(r.evening) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p>These days take the psalms that would otherwise be missed, as the hymnal directs. It gives no rule for
+      29 February, so in leap years that day has the psalms listed for the 29th, which repeats them.</p>
+    <p>Psalm 119 has 22 parts of eight verses each, spread over the 24th and 25th.</p>
+  </section>
+
+  <p class="propers-page-source">
+    Source: {{ source }}. To see each day's psalms on the home page and in the date lookup, turn them on in
+    <a href="/settings">Settings</a>.
+  </p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // The reader's own date, not the server's: in the evening the server may already be on tomorrow.
+  const n = new Date(), p = x => String(x).padStart(2, '0');
+  const iso = n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate());
+  fetch('/api/psalms/' + iso).then(r => r.ok ? r.json() : null).then(e => {
+    if (!e) return;
+    document.getElementById('psalms-today-date').textContent = 'Today, ' +
+      n.toLocaleDateString('en-US', {month: 'long', day: 'numeric'});
+    for (const office of ['morning', 'evening']) {
+      const a = document.getElementById('psalms-today-' + office), o = e[office];
+      a.textContent = o.label; a.href = o.url;
+      a.onclick = ev => { showScripture(ev, o.ref, o.url); return false; };
+    }
+    document.getElementById('psalms-today').hidden = false;
+    const row = document.getElementById(e.row);
+    if (row) { row.classList.add('psalms-now'); row.setAttribute('aria-current', 'date'); }
+  }).catch(() => {});
+});
+</script>
+{% endblock %}

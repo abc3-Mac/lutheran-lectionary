@@ -37,7 +37,8 @@
     <div class="result-name">{{ result.name }}</div>{% if result.title %}
     <div class="result-week-note result-title"><em>{{ result.title }}</em></div>{% endif %}{% if show_commemorations and result.commemoration %}
     <div class="result-commemoration">Commemoration: {{ format_commemoration(result.commemoration) }}</div>{% endif %}{% if martyrologium_line %}
-    <div class="result-commemoration result-martyrologium">Löhe's Martyrologium: <a href="{{ martyrologium_line.url }}" title="{{ martyrologium_line.title_de }}" lang="en" style="color:inherit;text-decoration:underline;">{{ martyrologium_line.title_en }} →</a></div>{% endif %}
+    <div class="result-commemoration result-martyrologium">Löhe's Martyrologium: <a href="{{ martyrologium_line.url }}" title="{{ martyrologium_line.title_de }}" lang="en" style="color:inherit;text-decoration:underline;">{{ martyrologium_line.title_en }} →</a></div>{% endif %}{% if psalms_line %}
+    <div class="result-commemoration result-psalms"><a href="/psalms" style="color:inherit;text-decoration:underline;">Psalms for the day</a> — {% for name, o in [('Morning', psalms_line.morning), ('Evening', psalms_line.evening)] %}{{ name }}: <a href="{{ o.url }}" onclick="showScripture(event, '{{ o.ref|e }}', '{{ o.url|e }}'); return false;" style="color:inherit;text-decoration:underline;">{{ o.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
     {% if result.is_weekday %}
     <div class="result-week-note">Readings appointed for {{ result.governing_date.strftime('%A, %B %-d') }}</div>
     {% endif %}

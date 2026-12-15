@@ -92,6 +92,19 @@ function showScripture(event, ref, bgUrl, apiRef) {
 
   if (trans === 'KJV' || trans === 'ASV') {
     // Public-domain translations — bible-api.com serves them without a key
+    // It refuses a run of whole psalms ("Psalm 1-4", from the psalms for the day): ask for each one.
+    const run = /^Psalm (\d+)-(\d+)$/.exec(apiRef);
+    if (run) {
+      const nums = [];
+      for (let n = +run[1]; n <= +run[2]; n++) nums.push(n);
+      Promise.all(nums.map(n =>
+        fetch('https://bible-api.com/' + encodeURIComponent('Psalm ' + n) + '?translation=' + trans.toLowerCase())
+          .then(r => { if (!r.ok) throw new Error('unavailable'); return r.json(); })
+          .then(data => { if (!data.text) throw new Error('empty'); return 'Psalm ' + n + '\n\n' + data.text.trim(); })))
+        .then(parts => { bodyEl.textContent = parts.join('\n\n\n'); })
+        .catch(() => showFallback(bodyEl, ref, bgUrl));
+      return;
+    }
     fetch('https://bible-api.com/' + encodeURIComponent(apiRef) + '?translation=' + trans.toLowerCase())
       .then(r => { if (!r.ok) throw new Error('unavailable'); return r.json(); })
       .then(data => {
