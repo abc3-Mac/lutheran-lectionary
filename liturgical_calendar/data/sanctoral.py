@@ -26,7 +26,7 @@ SANCTORAL_SLOTS = {
         "color": 'Red',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Ezekiel 3:16-21', ps='Psalm 19:1-6', ep='Romans 10:10-18', go='John 1:35-42a'),
+        "readings": _r(ot='Ezekiel 3:16-21', ps='Psalm 139:1-12 (antiphon: v. 17)', ep='Romans 10:8b-18', go='John 1:35-42a'),
         "collect": (
             'O ALMIGHTY God, Whom to know is everlasting life: Grant us perfectly to know Thy Son '
             'Jesus Christ to be the Way, the Truth, and the Life; that following His steps we may '
@@ -58,7 +58,7 @@ SANCTORAL_SLOTS = {
         "color": 'Red',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Judges 6:36-40', ps='Psalm 136:1-4,23-26', ep='Ephesians 4:7-16', go='John 20:24-29'),
+        "readings": _r(ot='Judges 6:36-40', ps='Psalm 136:1-4 (antiphon: v. 26)', ep='Ephesians 4:7, 11-16', go='John 20:24-29'),
         "collect": (
             'O ALMIGHTY God, Whom to know is everlasting life: Grant us perfectly to know Thy Son '
             'Jesus Christ to be the Way, the Truth, and the Life; that following His steps we may '
@@ -140,7 +140,7 @@ SANCTORAL_SLOTS = {
         "color": 'White',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Numbers 8:5-22', ps='Psalm 84', ep='Hebrews 2:14-18', go='Luke 2:22-40'),
+        "readings": _r(ot='1 Samuel 1:21-28', ps='Psalm 84 (antiphon: v. 4)', ep='Hebrews 2:14-18', go='Luke 2:22-32 (33-40)'),
         "collect": (
             'ALMIGHTY and Everliving God, we humbly beseech Thy Majesty, that as Thine '
             'Only-begotten Son was this day presented in the Temple in substance of our flesh, so '
@@ -166,7 +166,7 @@ SANCTORAL_SLOTS = {
         "color": 'Red',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Isaiah 66:1-2', ps='Psalm 56', ep='Acts 1:15-26', go='Matthew 11:25-30'),
+        "readings": _r(ot='Isaiah 66:1-2', ps='Psalm 134 (antiphon: Ps. 133:1)', ep='Acts 1:15-26', go='Matthew 11:25-30'),
         "collect": (
             'O ALMIGHTY God, Whom to know is everlasting life: Grant us perfectly to know Thy Son '
             'Jesus Christ to be the Way, the Truth, and the Life; that following His steps we may '
@@ -198,7 +198,7 @@ SANCTORAL_SLOTS = {
         "color": 'White',
         "feast": True,
         "minor": False,
-        "readings": _r(ot='Isaiah 7:10-14', ps='Psalm 45:7-15', ep='Hebrews 10:4-10', go='Luke 1:26-38'),
+        "readings": _r(ot='Isaiah 7:10-14', ps='Psalm 45:7-17 (antiphon: v. 6)', ep='Hebrews 10:4-10', go='Luke 1:26-38'),
         "collect": (
             'WE beseech Thee, O Lord, pour Thy grace into our hearts; that as we have known the '
             'Incarnation of Thy Son Jesus Christ by the message of an angel, so by His Cross and '
@@ -224,7 +224,7 @@ SANCTORAL_SLOTS = {
         "color": 'Red',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Isaiah 52:7-10', ps='Psalm 57', ep='Ephesians 4:7-16', go='Mark 16:14-20'),
+        "readings": _r(ot='Isaiah 52:7-10', ps='Psalm 146 (antiphon: v. 5)', ep='2 Timothy 4:5-18', go='Mark 16:14-20'),
         "collect": (
             'O ALMIGHTY God, Who hast instructed Thy holy church with the heavenly doctrine of Thy '
             'Evangelists: Give us grace, that being not like children carried away with every blast'
@@ -255,7 +255,7 @@ SANCTORAL_SLOTS = {
         "color": 'Red',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Isaiah 30:18-21', ps='Psalm 49:1-10', ep='James 1:1-12', go='John 14:1-14'),
+        "readings": _r(ot='Isaiah 30:18-21', ps='Psalm 36:5-12 (antiphon: v. 8)', ep='Ephesians 2:19-22', go='John 14:1-14'),
         "collect": (
             'O ALMIGHTY God, Whom to know is everlasting life: Grant us perfectly to know Thy Son '
             'Jesus Christ to be the Way, the Truth, and the Life; that following His steps we may '
@@ -287,7 +287,7 @@ SANCTORAL_SLOTS = {
         "color": 'Red',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Isaiah 42:5-12', ps='Psalm 112', ep='Acts 11:19-30', go='Mark 6:7-13'),
+        "readings": _r(ot='Isaiah 42:5-12', ps='Psalm 112 (antiphon: v. 1)', ep='Acts 11:19-30; 13:1-3', go='Mark 6:7-13'),
     },
     "nativity_of_john_baptist": {
         "name": 'The Nativity of St. John the Baptist',
@@ -296,7 +296,7 @@ SANCTORAL_SLOTS = {
         "color": 'White',
         "feast": True,
         "minor": False,
-        "readings": _r(ot='Isaiah 40:1-5', ps='Psalm 85:7-13', ep='Acts 13:13-26', go='Luke 1:57-67,80'),
+        "readings": _r(ot='Isaiah 40:1-5', ps='Psalm 85:(1-6) 7-13 (antiphon: v. 9)', ep='Acts 13:13-26', go='Luke 1:57-80'),
         "collect": (
             'O LORD God, Heavenly Father, Who, through Thy servant John the Baptist, didst bear '
             'witness that Jesus Christ is the Lamb of God Which taketh away the sin of the world '
@@ -331,7 +331,7 @@ SANCTORAL_SLOTS = {
         "color": 'Red',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Ezekiel 34:11-16', ps='Psalm 87', ep='Acts 15:1-12', go='Mark 8:27-35'),
+        "readings": _r(ot='Acts 15:1-12 (13-21)', ps='Psalm 46 (antiphon: v. 11)', ep='Galatians 2:1-10', go='Matthew 16:13-19'),
         "collect": (
             'O ALMIGHTY God, Who by Thy Son Jesus Christ, didst give to Thy holy Apostles many '
             'excellent gifts, and commandedst them earnestly to feed Thy flock: Make, we beseech '
@@ -364,7 +364,7 @@ SANCTORAL_SLOTS = {
         "color": 'White',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Proverbs 31:10-31', ps='Psalm 73:23-28', ep='Acts 13:26-33a', go='John 20:11-18'),
+        "readings": _r(ot='Proverbs 31:10-31', ps='Psalm 73:23-28 (antiphon: v. 1)', ep='Acts 13:26-31', go='John 20:1-2, 10-18'),
     },
     "st_james": {
         "name": 'St. James the Elder, Apostle',
@@ -373,7 +373,7 @@ SANCTORAL_SLOTS = {
         "color": 'Red',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='1 Kings 19:9-18', ps='Psalm 67', ep='Acts 11:27–12:3', go='Mark 10:35-45'),
+        "readings": _r(ot='Acts 11:27-12:5', ps='Psalm 56 (antiphon: v. 4)', ep='Romans 8:28-39', go='Mark 10:35-45'),
         "collect": (
             'O ALMIGHTY God, Whom to know is everlasting life: Grant us perfectly to know Thy Son '
             'Jesus Christ to be the Way, the Truth, and the Life; that following His steps we may '
@@ -405,7 +405,7 @@ SANCTORAL_SLOTS = {
         "color": 'Red',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Proverbs 3:1-7', ps='Psalm 12', ep='2 Corinthians 4:7-10', go='John 1:43-51'),
+        "readings": _r(ot='Proverbs 3:1-8', ps='Psalm 121 (antiphon: v. 8)', ep='2 Corinthians 4:7-10', go='Luke 22:24-30 | John 1:43-51'),
         "collect": (
             'O ALMIGHTY God, Whom to know is everlasting life: Grant us perfectly to know Thy Son '
             'Jesus Christ to be the Way, the Truth, and the Life; that following His steps we may '
@@ -533,7 +533,7 @@ SANCTORAL_SLOTS = {
         "color": 'Red',
         "feast": True,
         "minor": True,
-        "readings": _r(ot='Jeremiah 26:1-16', ps='Psalm 11', ep='1 John 4:1-6', go='John 15:17-21'),
+        "readings": _r(ot='Jeremiah 26:1-16', ps='Psalm 43 (antiphon: v. 5b)', ep='1 Peter 1:3-9', go='John 15:(12-16) 17-21'),
         "collect": (
             'O ALMIGHTY God, Who hast built Thy Church upon the foundation of the Apostles and '
             'Prophets, Jesus Christ Himself being the Head Corner-Stone: Grant us so to be joined '

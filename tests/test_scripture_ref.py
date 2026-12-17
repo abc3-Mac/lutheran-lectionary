@@ -101,6 +101,8 @@ def test_bible_api_parts():
         "Jude 20-25": [{"query": "Jude 1:20-25"}],
         "Philemon 1-21": [{"query": "Philemon 1:1-21"}],
         "Isaiah 52:13-54:10": [{"query": "Isaiah 52", "from": 13}, {"query": "Isaiah 53"}, {"query": "Isaiah 54", "to": 10}],
+        "Acts 11:19-30; 13:1-3": [{"query": "Acts 11:19-30"}, {"query": "Acts 13:1-3"}],
+        "1 Peter 4:12-19; 5:6-11": [{"query": "1 Peter 4:12-19"}, {"query": "1 Peter 5:6-11"}],
         # left as they are
         "Isaiah 30:27-31:9": [{"query": "Isaiah 30:27-31:9"}],
         "Psalm 77": [{"query": "Psalm 77"}],

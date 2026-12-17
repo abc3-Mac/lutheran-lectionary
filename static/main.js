@@ -53,12 +53,18 @@ function normalizeRef(ref) {
   return ref.replace(/(\d)[a-z]\b/g, '$1');
 }
 
-// bible-api.com (KJV, ASV) answers "too many chapters" to three kinds of reference. This gives the
+// bible-api.com (KJV, ASV) refuses some kinds of reference. This gives the
 // request or requests to make instead; every other reference is asked for as it stands.
 //   "Psalm 1-4"              each psalm by itself, under its own heading
 //   "Jude 1-25"              "Jude 1:1-25": a book of one chapter needs the chapter
 //   "Isaiah 52:13-54:10"     three chapters or more: whole chapters, the first and last cut to their verses
+//   "Acts 11:19-30; 13:1-3"  two chapters of one book: each by itself
 function bibleApiParts(ref) {
+  const pieces = ref.split(/;\s*/);
+  const book = /^((?:[123] )?[A-Za-z ]+) \d/.exec(ref);
+  if (pieces.length > 1 && book && pieces.slice(1).every(p => /^\d+:/.test(p))) {
+    return pieces.flatMap((p, i) => bibleApiParts(i ? book[1] + ' ' + p : p));
+  }
   let m = /^Psalm (\d+)-(\d+)$/.exec(ref);
   if (m) {
     const parts = [];
