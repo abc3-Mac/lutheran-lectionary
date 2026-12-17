@@ -135,13 +135,6 @@ def _events_for_display(cal: LiturgicalCalendar, lectionary: str, include_minor:
             ev["hymn"] = ev.get("wochenlied")
             continue
 
-        # One-Year series: readings come from one_year data
-        if lectionary == "one_year":
-            from liturgical_calendar.data.one_year import ONE_YEAR_SLOTS
-            slot_data = ONE_YEAR_SLOTS.get(ev["slot"])
-            if slot_data:
-                readings_raw = slot_data.get("readings")
-
         ev["readings_parsed"] = parse_readings(readings_raw)
         ev["hymn"] = hymn_of_the_day(ev["slot"], lectionary, ev.get("series"))
     return events
@@ -999,11 +992,7 @@ def _propers_sections(advent_year: int):
     for ev in entries:
         ev["color_class"] = season_color_class(ev.get("color", "Green"))
         ev["date_str"]    = ev["date"].strftime("%A, %B %-d, %Y")
-        # all_events()/slot_info() return THREE-year readings for slots shared by
-        # both series; use the One-Year pericopes here (as the calendar/lookup do).
-        slot_data = ONE_YEAR_SLOTS.get(ev["slot"])
-        readings_raw = slot_data.get("readings") if slot_data else ev.get("readings")
-        ev["readings_parsed"] = parse_readings(readings_raw)
+        ev["readings_parsed"] = parse_readings(ev.get("readings"))
     sections = _group_by_season(entries)
 
     # Principal fixed-date festivals carry their own One-Year propers but aren't

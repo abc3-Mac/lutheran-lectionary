@@ -220,8 +220,9 @@ def test_ical_minor_switch(client, lect):
 
 def test_ical_lsb_unchanged(client, monkeypatch):
     """The LSB .ics ignores the German-only switch and, apart from the saints' days added in
-    December 2026, keeps its exact pre-German bytes."""
+    December 2026 and the corrected one-year readings, keeps its exact pre-German bytes."""
     import icalendar
+    from liturgical_calendar import calculator
     from liturgical_calendar.calculator import LiturgicalCalendar
     expected = {"three_year": "6fac51d10f59ad59bc01070d9eb9331104017c75b2e1fe04626dc0fac2f091df",
                 "one_year": "a2691c449bb2539ff7af7579b86514b14e7de7e4258aad6d2be52604ac832031"}
@@ -235,6 +236,9 @@ def test_ical_lsb_unchanged(client, monkeypatch):
         if icalendar.__version__ == "7.1.2":       # the version the hashes were taken with
             with monkeypatch.context() as m:
                 m.setattr(LiturgicalCalendar, "sanctoral_events", lambda *a, **k: [])
+                # the old one-year file wrongly carried the three-year readings
+                m.setattr(calculator, "slot_readings",
+                          lambda slot, series, d, lectionary: calculator.slot_info(slot, series, d).get("readings"))
                 body = client.get(f"/export/ical?year=2026&lectionary={lect}").data
             assert hashlib.sha256(body).hexdigest() == sha, lect
 

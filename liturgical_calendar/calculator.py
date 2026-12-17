@@ -405,7 +405,8 @@ class LiturgicalCalendar:
                 "series":    self.series,
                 "is_sunday": d.isoweekday() == 7,
                 "is_feast":  info.get("feast", False),
-                "readings":  info.get("readings"),
+                # slots shared by both series: each series has its own readings
+                "readings":  slot_readings(slot, self.series, d, lectionary),
                 "proper":    info.get("proper"),
                 "ordinal":   info.get("ordinal"),
                 "minor":     info.get("minor", False),
