@@ -471,6 +471,7 @@ def test_apple_app_site_association(client):
     assert details["appIDs"] == ["FXCB8996U3.biz.collver.liturgicalcalendar"]
     paths = [c["/"] for c in details["components"]]
     assert "/day/*" in paths
+    assert {"/martyrologium", "/martyrologium/*"} <= set(paths)
     # PDFs, iCal, the API and wheel images stay on the web.
     excluded = {c["/"] for c in details["components"] if c.get("exclude")}
     assert {"/api/*", "/export/*", "*/pdf", "/wheel.png", "/wheel.svg"} <= excluded

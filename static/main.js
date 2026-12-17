@@ -53,17 +53,60 @@ function normalizeRef(ref) {
   return ref.replace(/(\d)[a-z]\b/g, '$1');
 }
 
+// bible-api.com (KJV, ASV) refuses brackets, antiphons and titles. Same rules as
+// clean_passage_for_bible_gateway() in liturgical_calendar/utils.py; tests hold the two together.
+//   "Luke 2:22-32 (33-40)"         "Luke 2:22-32, 33-40"
+//   "Psalm 122 (antiphon: v. 6)"   "Psalm 122"
+function cleanPassage(ref) {
+  const canticles = { 'the song of moses and israel': 'Exodus 15:1-18', 'the song of moses': 'Exodus 15:1-18' };
+  const canticle = canticles[ref.trim().toLowerCase()];
+  if (canticle) return canticle;
+  return ref
+    .replace(/\s*\(\s*antiphon:[^)]*\)/gi, '')
+    .replace(/\s*\(([^)]+)\)/g, (all, inside) => (/[e-uw-z]{2,}/i.test(inside) || /[a-z]{4,}/i.test(inside)) ? '' : all)
+    .replace(/:\s*\(\s*([^)]+)\)\s*/g, ':$1, ')
+    .replace(/\s+\(\s*([^)]+)\)/g, ', $1')
+    .replace(/\(([^)]+)\)/g, ', $1')
+    .replace(/ \| /g, '; ')
+    .replace(/\s+or\s+/gi, '; ')
+    .replace(/[–—]/g, '-')
+    .replace(/(\d+)[a-z]\b/gi, '$1')
+    .replace(/\s+/g, ' ')
+    .replace(/,\s*,/g, ',')
+    .replace(/:\s*,/g, ':')
+    .replace(/;\s*;/g, ';')
+    .trim().replace(/^,+|,+$/g, '').replace(/^;+|;+$/g, '').trim();
+}
+
 // bible-api.com (KJV, ASV) refuses some kinds of reference. This gives the
 // request or requests to make instead; every other reference is asked for as it stands.
 //   "Psalm 1-4"              each psalm by itself, under its own heading
 //   "Jude 1-25"              "Jude 1:1-25": a book of one chapter needs the chapter
 //   "Isaiah 52:13-54:10"     three chapters or more: whole chapters, the first and last cut to their verses
 //   "Acts 11:19-30; 13:1-3"  two chapters of one book: each by itself
+//   "Isaiah 45:8; Psalm 19:1" two places, as in an introit: each by itself
+//   "Genesis 16:1-9, 15-17:22"  verses that run on into another chapter: each piece by itself
 function bibleApiParts(ref) {
+  // "1:1-5, 6-10 11-12" and "Leviticus, 18:1-5 19:9-18": what is left when brackets are taken out
+  ref = ref.replace(/^((?:[123] )?[A-Za-z ]+), (?=\d)/, '$1 ').replace(/(\d) (?=\d)/g, '$1, ');
+  const run = ref.includes(';') ? null : /^((?:[123] )?[A-Za-z ]+) (\d+:.+)$/.exec(ref);
+  if (run) {
+    const segments = run[2].split(', ');
+    const crosses = segments[0].split(':').length > 2;
+    if (segments.length > 1 && (crosses || segments.slice(1).some(s => s.includes(':')))) {
+      let chapter = '';
+      return segments.flatMap(s => {
+        const verses = /^\d+:/.test(s) ? s : chapter + ':' + s;
+        const last = /^.*?(\d+):[^:]*$/.exec(verses);
+        if (last) chapter = last[1];
+        return bibleApiParts(run[1] + ' ' + verses);
+      });
+    }
+  }
   const pieces = ref.split(/;\s*/);
   const book = /^((?:[123] )?[A-Za-z ]+) \d/.exec(ref);
-  if (pieces.length > 1 && book && pieces.slice(1).every(p => /^\d+:/.test(p))) {
-    return pieces.flatMap((p, i) => bibleApiParts(i ? book[1] + ' ' + p : p));
+  if (pieces.length > 1 && book && pieces.slice(1).every(p => /^(?:(?:[123] )?[A-Za-z ]+ )?\d+:/.test(p))) {
+    return pieces.flatMap((p, i) => bibleApiParts(i && /^\d+:/.test(p) ? book[1] + ' ' + p : p));
   }
   let m = /^Psalm (\d+)-(\d+)$/.exec(ref);
   if (m) {
@@ -126,7 +169,7 @@ function showScripture(event, ref, bgUrl, apiRef) {
 
   if (trans === 'KJV' || trans === 'ASV') {
     // Public-domain translations — bible-api.com serves them without a key
-    Promise.all(bibleApiParts(apiRef).map(p =>
+    Promise.all(bibleApiParts(cleanPassage(apiRef)).map(p =>
       fetch('https://bible-api.com/' + encodeURIComponent(p.query) + '?translation=' + trans.toLowerCase())
         .then(r => { if (!r.ok) throw new Error('unavailable'); return r.json(); })
         .then(data => {

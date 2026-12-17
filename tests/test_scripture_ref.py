@@ -103,6 +103,13 @@ def test_bible_api_parts():
         "Isaiah 52:13-54:10": [{"query": "Isaiah 52", "from": 13}, {"query": "Isaiah 53"}, {"query": "Isaiah 54", "to": 10}],
         "Acts 11:19-30; 13:1-3": [{"query": "Acts 11:19-30"}, {"query": "Acts 13:1-3"}],
         "1 Peter 4:12-19; 5:6-11": [{"query": "1 Peter 4:12-19"}, {"query": "1 Peter 5:6-11"}],
+        "Isaiah 45:8; Psalm 19:1": [{"query": "Isaiah 45:8"}, {"query": "Psalm 19:1"}],
+        "Psalm 25:6-7; Psalm 25:1-2": [{"query": "Psalm 25:6-7"}, {"query": "Psalm 25:1-2"}],
+        "Genesis 16:1-9, 15-17:22": [{"query": "Genesis 16:1-9"}, {"query": "Genesis 16:15-17:22"}],
+        "1 Kings 12:20-13:5, 33-34": [{"query": "1 Kings 12:20-13:5"}, {"query": "1 Kings 13:33-34"}],
+        "Isaiah 49:22-26; 50:4-51:8, 12-16": [{"query": "Isaiah 49:22-26"}, {"query": "Isaiah 50:4-51:8"},
+                                              {"query": "Isaiah 51:12-16"}],
+        "Leviticus, 18:1-5 19:9-18": [{"query": "Leviticus 18:1-5"}, {"query": "Leviticus 19:9-18"}],
         # left as they are
         "Isaiah 30:27-31:9": [{"query": "Isaiah 30:27-31:9"}],
         "Psalm 77": [{"query": "Psalm 77"}],
@@ -113,3 +120,39 @@ def test_bible_api_parts():
     out = subprocess.run([node, "-e", fn + f"console.log(JSON.stringify({json.dumps(list(want))}.map(bibleApiParts)))"],
                          capture_output=True, text=True, check=True).stdout
     assert json.loads(out) == list(want.values())
+
+
+# --- cleanPassage: the same bracket rules as clean_passage_for_bible_gateway() ---
+
+def _js_function(name):
+    src = read_main_js()
+    start = src.index(f"function {name}(")
+    return src[start:src.index("\n}\n", start) + 3]
+
+
+def test_js_clean_passage_matches_python():
+    import json
+    import shutil
+    import subprocess
+    import pytest
+    from liturgical_calendar.utils import clean_passage_for_bible_gateway
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    want = {
+        "Luke 2:22-32 (33-40)": "Luke 2:22-32, 33-40",
+        "Psalm 122 (antiphon: v. 6)": "Psalm 122",
+        "Psalm 85:(1-6) 7-13 (antiphon: v. 9)": "Psalm 85:1-6, 7-13",
+        "Galatians 2:2-10 (11-21)": "Galatians 2:2-10, 11-21",
+        "Psalm 25:6\u20137; Psalm 25:1\u20132": "Psalm 25:6-7; Psalm 25:1-2",
+        "The Song of Moses and Israel": "Exodus 15:1-18",
+        "Matthew 21:1-11 (Palm Sunday Procession)": "Matthew 21:1-11",
+        "John 20:24-29": "John 20:24-29",
+    }
+    for ref, cleaned in want.items():
+        assert clean_passage_for_bible_gateway(ref) == cleaned
+    out = subprocess.run([node, "-e", _js_function("cleanPassage")
+                          + f"console.log(JSON.stringify({json.dumps(list(want))}.map(cleanPassage)))"],
+                         capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == list(want.values())
+    assert "bibleApiParts(cleanPassage(apiRef))" in read_main_js()
