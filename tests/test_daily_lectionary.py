@@ -56,3 +56,21 @@ def test_movable_overrides_fixed():
     assert "day" in daily_readings(date(2026, 2, 20))
     # Feb 17 2026 (day before Ash Wednesday) uses the fixed table.
     assert "day" not in daily_readings(date(2026, 2, 17))
+
+
+def test_stray_note_numbers_before_john():
+    """20 and 21 May read on in the Gospel of John (LSB); a note number had turned them into 1 and 3 John."""
+    from liturgical_calendar.data.daily_lectionary import DAILY_FIXED
+    assert [DAILY_FIXED[f"05-{d}"]["nt"] for d in (19, 20, 21, 22)] == [
+        "John 5:19-29", "John 5:30-47", "John 6:1-21", "John 6:22-40"]
+
+
+def test_letters_of_john_stay_within_their_chapters():
+    import re
+    from liturgical_calendar.data.daily_lectionary import DAILY_FIXED, DAILY_MOVABLE
+    last = {"1": [10, 29, 24, 21, 21], "2": [13], "3": [15]}
+    movable = DAILY_MOVABLE.values() if isinstance(DAILY_MOVABLE, dict) else DAILY_MOVABLE
+    for entry in list(DAILY_FIXED.values()) + list(movable):
+        m = re.match(r"([123]) John (.+)", entry["nt"])
+        for c, v in re.findall(r"(\d+):(?:\d+-)?(\d+)", m[2]) if m else []:
+            assert int(c) <= len(last[m[1]]) and int(v) <= last[m[1]][int(c) - 1], entry["nt"]

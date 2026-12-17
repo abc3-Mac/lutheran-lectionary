@@ -53,6 +53,34 @@ function normalizeRef(ref) {
   return ref.replace(/(\d)[a-z]\b/g, '$1');
 }
 
+// bible-api.com (KJV, ASV) answers "too many chapters" to three kinds of reference. This gives the
+// request or requests to make instead; every other reference is asked for as it stands.
+//   "Psalm 1-4"              each psalm by itself, under its own heading
+//   "Jude 1-25"              "Jude 1:1-25": a book of one chapter needs the chapter
+//   "Isaiah 52:13-54:10"     three chapters or more: whole chapters, the first and last cut to their verses
+function bibleApiParts(ref) {
+  let m = /^Psalm (\d+)-(\d+)$/.exec(ref);
+  if (m) {
+    const parts = [];
+    for (let n = +m[1]; n <= +m[2]; n++) parts.push({ query: 'Psalm ' + n, heading: 'Psalm ' + n });
+    return parts;
+  }
+  m = /^(Obadiah|Philemon|2 John|3 John|Jude) (\d+(?:-\d+)?)$/.exec(ref);
+  if (m) return [{ query: m[1] + ' 1:' + m[2] }];
+  m = /^(.+) (\d+):(\d+)-(\d+):(\d+)$/.exec(ref);
+  if (m && +m[4] - +m[2] > 1) {
+    const parts = [];
+    for (let c = +m[2]; c <= +m[4]; c++) {
+      const p = { query: m[1] + ' ' + c };
+      if (c === +m[2]) p.from = +m[3];
+      if (c === +m[4]) p.to = +m[5];
+      parts.push(p);
+    }
+    return parts;
+  }
+  return [{ query: ref }];
+}
+
 // apiRef: the English form of a German reference ("Jes 63,15–64,3" -> "Isaiah 63:15-64:3"),
 // passed for the German orders; the popup still shows the German reference.
 function showScripture(event, ref, bgUrl, apiRef) {
@@ -92,25 +120,17 @@ function showScripture(event, ref, bgUrl, apiRef) {
 
   if (trans === 'KJV' || trans === 'ASV') {
     // Public-domain translations — bible-api.com serves them without a key
-    // It refuses a run of whole psalms ("Psalm 1-4", from the psalms for the day): ask for each one.
-    const run = /^Psalm (\d+)-(\d+)$/.exec(apiRef);
-    if (run) {
-      const nums = [];
-      for (let n = +run[1]; n <= +run[2]; n++) nums.push(n);
-      Promise.all(nums.map(n =>
-        fetch('https://bible-api.com/' + encodeURIComponent('Psalm ' + n) + '?translation=' + trans.toLowerCase())
-          .then(r => { if (!r.ok) throw new Error('unavailable'); return r.json(); })
-          .then(data => { if (!data.text) throw new Error('empty'); return 'Psalm ' + n + '\n\n' + data.text.trim(); })))
-        .then(parts => { bodyEl.textContent = parts.join('\n\n\n'); })
-        .catch(() => showFallback(bodyEl, ref, bgUrl));
-      return;
-    }
-    fetch('https://bible-api.com/' + encodeURIComponent(apiRef) + '?translation=' + trans.toLowerCase())
-      .then(r => { if (!r.ok) throw new Error('unavailable'); return r.json(); })
-      .then(data => {
-        if (data.text) bodyEl.textContent = data.text.trim();
-        else showFallback(bodyEl, ref, bgUrl);
-      })
+    Promise.all(bibleApiParts(apiRef).map(p =>
+      fetch('https://bible-api.com/' + encodeURIComponent(p.query) + '?translation=' + trans.toLowerCase())
+        .then(r => { if (!r.ok) throw new Error('unavailable'); return r.json(); })
+        .then(data => {
+          const text = (p.from || p.to)
+            ? (data.verses || []).filter(v => v.verse >= (p.from || 1) && v.verse <= (p.to || Infinity)).map(v => v.text).join('')
+            : data.text;
+          if (!text) throw new Error('empty');
+          return (p.heading ? p.heading + '\n\n' : '') + text.trim();
+        })))
+      .then(texts => { bodyEl.textContent = texts.join('\n\n'); })
       .catch(() => showFallback(bodyEl, ref, bgUrl));
     return;
   }

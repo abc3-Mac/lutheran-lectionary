@@ -80,3 +80,34 @@ def test_js_normalizes_before_fetching():
     assert "function normalizeRef" in src
     # Both fetch paths must use the normalized ref, not the raw display ref.
     assert "normalizeRef(ref)" in src
+
+
+# --- bibleApiParts: references bible-api.com refuses as "too many chapters" ---
+
+def test_bible_api_parts():
+    import json
+    import shutil
+    import subprocess
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    src = read_main_js()
+    start = src.index("function bibleApiParts(")
+    fn = src[start:src.index("\n}\n", start) + 3]
+    want = {
+        "Psalm 31-32": [{"query": "Psalm 31", "heading": "Psalm 31"}, {"query": "Psalm 32", "heading": "Psalm 32"}],
+        "Jude 1-25": [{"query": "Jude 1:1-25"}],
+        "Jude 20-25": [{"query": "Jude 1:20-25"}],
+        "Philemon 1-21": [{"query": "Philemon 1:1-21"}],
+        "Isaiah 52:13-54:10": [{"query": "Isaiah 52", "from": 13}, {"query": "Isaiah 53"}, {"query": "Isaiah 54", "to": 10}],
+        # left as they are
+        "Isaiah 30:27-31:9": [{"query": "Isaiah 30:27-31:9"}],
+        "Psalm 77": [{"query": "Psalm 77"}],
+        "Psalm 119:1-40": [{"query": "Psalm 119:1-40"}],
+        "Matthew 10:5, 21-33": [{"query": "Matthew 10:5, 21-33"}],
+        "1 John 1:1-2:14": [{"query": "1 John 1:1-2:14"}],
+    }
+    out = subprocess.run([node, "-e", fn + f"console.log(JSON.stringify({json.dumps(list(want))}.map(bibleApiParts)))"],
+                         capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == list(want.values())
