@@ -20,7 +20,8 @@ os.chdir(_HERE)
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-from liturgical_calendar.calculator import LiturgicalCalendar, advent1_for_year, daily_readings
+from liturgical_calendar.calculator import (LiturgicalCalendar, advent1_for_year, daily_readings, slot_readings,
+                                             _sanctoral_feast_for_date as sanctoral_feast_for_date)
 from liturgical_calendar.data.hymn_of_the_day import hymn_of_the_day
 from liturgical_calendar.data.civil_holidays import civil_holidays_for
 from liturgical_calendar.data.commemorations import commemoration_for_date, format_commemoration
@@ -147,6 +148,72 @@ def _events_for_display(cal: LiturgicalCalendar, lectionary: str, include_minor:
     return events
 
 
+def _sanctoral_rows(cal: LiturgicalCalendar, events: list[dict], lectionary: str,
+                    include_minor: bool) -> list[dict]:
+    """Rows for the saints' days and fixed feasts that all_events() leaves out (St. Stephen,
+    St. John, ...), for the calendar list, its PDF and the search. LSB series only.
+
+    Taken from lookup(), so that the list agrees with the day page. A feast already shown on its
+    date, as a row or as the "or ..." name, is not repeated; one that is not minor stays when
+    minor feasts are off. Same rules as ``includeSanctoral`` in the apps.
+    """
+    if lectionary in GERMAN_LECTIONARIES:
+        return []
+    by_date: dict[date, list[dict]] = {}
+    for ev in events:
+        by_date.setdefault(ev["date"], []).append(ev)
+
+    rows = []
+    d = cal.advent_1 - timedelta(days=1)
+    while (d := d + timedelta(days=1)) < cal.next_advent_1:
+        feast = sanctoral_feast_for_date(d.month, d.day, lectionary)
+        if not feast or (feast.get("minor") and not include_minor):
+            continue
+        info = cal.lookup(d, lectionary=lectionary)
+        if not info or not (info.get("minor_feast") or info["slot"] == feast["slot"]):
+            continue
+        same_day = by_date.get(d, [])
+        if any(ev["slot"] == feast["slot"] or feast["name"] in (ev["name"], ev.get("alt_name"))
+               for ev in same_day):
+            continue
+        if same_day:
+            season = same_day[0]["season"]
+        elif d >= cal.holy_trinity and info["season"] == "Pentecost":
+            season = "Trinity" if lectionary == "one_year" else "Ordinary Time"
+        else:
+            season = info["season"]
+        # as on the day page: All Saints' and St. Michael's, when they are the day itself, take the
+        # one-year series' own readings
+        readings = (feast.get("readings") if info.get("minor_feast")
+                    else slot_readings(feast["slot"], cal.series, d, lectionary))
+        rows.append({
+            "date":            d,
+            "slot":            feast["slot"],
+            "name":            feast["name"],
+            "season":          season,
+            "color":           feast["color"],
+            "color_class":     season_color_class(feast["color"]),
+            "series":          cal.series,
+            "is_sunday":       False,
+            "is_feast":        bool(feast.get("feast")),
+            "minor":           bool(feast.get("minor")),
+            "is_sanctoral":    True,
+            "readings":        readings,
+            "readings_parsed": parse_readings(readings),
+            "hymn":            hymn_of_the_day(feast["slot"], lectionary, cal.series),
+            "date_str":        d.strftime("%b %-d, %Y"),
+            "day_of_week":     d.strftime("%A"),
+        })
+    return rows
+
+
+def _with_sanctoral(cal: LiturgicalCalendar, events: list[dict], lectionary: str,
+                    include_minor: bool) -> list[dict]:
+    """The events and the saints' days in date order, the Sunday first when both fall on one day."""
+    return sorted(events + _sanctoral_rows(cal, events, lectionary, include_minor),
+                  key=lambda ev: (ev["date"], 1 if ev.get("is_sanctoral") else 0))
+
+
 def _group_by_season(events):
     """Group a flat event list into season sections for display."""
     sections = []
@@ -254,6 +321,9 @@ def _merge_calendar_commemorations(cal: LiturgicalCalendar, events: list[dict], 
         if comm:
             if d in by_date:
                 for ev in by_date[d]:
+                    # once a day: not beside a saint's day sharing the date, nor under its own name
+                    if ev.get("is_sanctoral") and (len(by_date[d]) > 1 or ev["name"] == comm["name"]):
+                        continue
                     ev["commemoration"] = comm
             else:
                 season, color = _day_season_and_color(cal, d, lectionary, base_sundays)
@@ -317,6 +387,7 @@ def calendar_view():
 
     cal    = get_calendar(advent_year)
     events = _events_for_display(cal, lectionary, include_minor)
+    events = _with_sanctoral(cal, events, lectionary, include_minor)
     if show_comm:
         events = _merge_calendar_commemorations(cal, events, lectionary)
     sections = _group_by_season(events)
@@ -654,7 +725,8 @@ def search():
         cal = get_calendar(advent_year)
         seen = set()
         for lectionary, lect_label in SERIES_CHOICES:
-            for ev in cal.all_events(include_minor=True, lectionary=lectionary):
+            events = cal.all_events(include_minor=True, lectionary=lectionary)
+            for ev in _with_sanctoral(cal, events, lectionary, include_minor=True):
                 hay = [ev.get("name", ""), ev.get("slot", ""), ev.get("alt_name") or ""]
                 intro = ev.get("introit")
                 if intro:
@@ -687,7 +759,8 @@ def search():
             d = cal.advent_1
             while d < cal.next_advent_1:
                 comm = commemoration_for_date(d)
-                if comm and (needle in comm["name"].lower() or needle in comm["title"].lower()):
+                if (comm and (needle in comm["name"].lower() or needle in comm["title"].lower())
+                        and not any(r["date"] == d and r["name"] == comm["name"] for r in results)):
                     season, color = _day_season_and_color(cal, d, "three_year", base_sundays)
                     results.append({
                         "date":             d,
@@ -755,6 +828,7 @@ def generate_pdf():
     from pdf_gen import build_pdf
     cal    = get_calendar(advent_year)
     events = _events_for_display(cal, lectionary, include_minor)
+    events = _with_sanctoral(cal, events, lectionary, include_minor)
 
     buf = build_pdf(cal, events, lectionary)
     filename = f"Liturgical_Calendar_{advent_year}-{advent_year+1}.pdf"
