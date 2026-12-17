@@ -218,9 +218,11 @@ def test_ical_minor_switch(client, lect):
     assert b"Tag des Apostels Andreas" in client.get(f"/export/ical/subscribe?lectionary={lect}").data
 
 
-def test_ical_lsb_unchanged(client):
-    """The LSB .ics ignores the German-only switch and keeps its exact pre-German bytes."""
+def test_ical_lsb_unchanged(client, monkeypatch):
+    """The LSB .ics ignores the German-only switch and, apart from the saints' days added in
+    December 2026, keeps its exact pre-German bytes."""
     import icalendar
+    from liturgical_calendar.calculator import LiturgicalCalendar
     expected = {"three_year": "6fac51d10f59ad59bc01070d9eb9331104017c75b2e1fe04626dc0fac2f091df",
                 "one_year": "a2691c449bb2539ff7af7579b86514b14e7de7e4258aad6d2be52604ac832031"}
     for lect, sha in expected.items():
@@ -231,6 +233,9 @@ def test_ical_lsb_unchanged(client):
         assert f"LCMS_Lectionary_2026-2027_{tag}.ics" in \
             client.get(f"/export/ical?year=2026&lectionary={lect}").headers["Content-Disposition"]
         if icalendar.__version__ == "7.1.2":       # the version the hashes were taken with
+            with monkeypatch.context() as m:
+                m.setattr(LiturgicalCalendar, "sanctoral_events", lambda *a, **k: [])
+                body = client.get(f"/export/ical?year=2026&lectionary={lect}").data
             assert hashlib.sha256(body).hexdigest() == sha, lect
 
 

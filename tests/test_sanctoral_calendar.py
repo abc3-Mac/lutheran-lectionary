@@ -100,3 +100,31 @@ def test_wheel_and_data_feed_are_unchanged(client):
 def test_all_saints_has_the_readings_of_its_series():
     psalm = {l: next(e for e in rows(2026, l) if e["slot"] == "all_saints")["readings_parsed"][1]["ref"] for l in LSB}
     assert psalm["one_year"] == "Psalm 149 (antiphon: v. 4)" and psalm["three_year"] == "Psalm 149"
+
+
+def _ics(client, url):
+    from icalendar import Calendar
+    r = client.get(url)
+    assert r.status_code == 200
+    return list(Calendar.from_ical(r.data).walk("VEVENT"))
+
+
+@pytest.mark.parametrize("lectionary", LSB)
+@pytest.mark.parametrize("path", ("/export/ical?year=2026&", "/export/ical/subscribe?"))
+def test_ical_has_the_saints_days(client, lectionary, path):
+    evs = _ics(client, f"{path}lectionary={lectionary}")
+    uids = [str(e["UID"]) for e in evs]
+    assert len(uids) == len(set(uids))
+    names = [str(e["SUMMARY"]) for e in evs]
+    for name in ("St. Stephen, Martyr", "St. John, Apostle and Evangelist", "The Visitation", "The Holy Innocents, Martyrs"):
+        assert names.count(name) == (1 if "year=" in path else 2), name
+
+
+def test_ical_saints_day_entry(client):
+    e = next(e for e in _ics(client, "/export/ical?year=2026") if str(e["SUMMARY"]) == "St. Stephen, Martyr")
+    assert e["DTSTART"].dt == date(2026, 12, 26) and str(e["COLOR"]) == "red"
+    assert "Matthew 23:34-39" in str(e["DESCRIPTION"]) and "Collect:" in str(e["DESCRIPTION"])
+
+
+def test_ical_german_orders_have_no_lsb_saints_days(client):
+    assert not [e for e in _ics(client, "/export/ical?year=2026&lectionary=ogtl") if "st_stephen-" in str(e["UID"])]

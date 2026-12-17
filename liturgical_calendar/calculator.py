@@ -554,6 +554,59 @@ class LiturgicalCalendar:
         events.sort(key=lambda e: e["date"])
         return events
 
+    def sanctoral_events(self, events: list[dict], lectionary: str = 'three_year',
+                         include_minor: bool = True) -> list[dict]:
+        """The saints' days and fixed feasts missing from ``events`` (all_events() leaves out
+        St. Stephen, St. John, ...), as event dicts marked ``is_sanctoral``. LSB series only.
+
+        Taken from lookup(), so that a list agrees with the day page. A feast already shown on its
+        date, as an event or as the "or ..." name, is not repeated; one that is not minor stays
+        when minor feasts are off. Same rules as ``includeSanctoral`` in the apps.
+        """
+        if lectionary in _GERMAN:
+            return []
+        by_date: dict[date, list[dict]] = {}
+        for ev in events:
+            by_date.setdefault(ev["date"], []).append(ev)
+
+        found = []
+        for d in _daterange(self.advent_1, self.next_advent_1):
+            feast = _sanctoral_feast_for_date(d.month, d.day, lectionary)
+            if not feast or (feast.get("minor") and not include_minor):
+                continue
+            info = self.lookup(d, lectionary=lectionary)
+            if not info or not (info.get("minor_feast") or info["slot"] == feast["slot"]):
+                continue
+            same_day = by_date.get(d, [])
+            if any(ev["slot"] == feast["slot"] or feast["name"] in (ev["name"], ev.get("alt_name"))
+                   for ev in same_day):
+                continue
+            if same_day:
+                season = same_day[0]["season"]
+            elif d >= self.holy_trinity and info["season"] == "Pentecost":
+                season = "Trinity" if lectionary == "one_year" else "Ordinary Time"
+            else:
+                season = info["season"]
+            # as on the day page: All Saints' and St. Michael's, when they are the day itself, take
+            # the one-year series' own readings
+            readings = (feast.get("readings") if info.get("minor_feast")
+                        else slot_readings(feast["slot"], self.series, d, lectionary))
+            found.append({
+                "date":         d,
+                "slot":         feast["slot"],
+                "name":         feast["name"],
+                "season":       season,
+                "color":        feast["color"],
+                "series":       self.series,
+                "is_sunday":    False,
+                "is_feast":     bool(feast.get("feast")),
+                "minor":        bool(feast.get("minor")),
+                "is_sanctoral": True,
+                "readings":     readings,
+                "collect":      feast.get("collect"),
+            })
+        return found
+
     def lookup(self, d: date, lectionary: str = 'three_year') -> dict | None:
         """Return liturgical info for any date, or None if outside valid range.
 

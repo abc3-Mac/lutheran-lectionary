@@ -20,8 +20,7 @@ os.chdir(_HERE)
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-from liturgical_calendar.calculator import (LiturgicalCalendar, advent1_for_year, daily_readings, slot_readings,
-                                             _sanctoral_feast_for_date as sanctoral_feast_for_date)
+from liturgical_calendar.calculator import LiturgicalCalendar, advent1_for_year, daily_readings
 from liturgical_calendar.data.hymn_of_the_day import hymn_of_the_day
 from liturgical_calendar.data.civil_holidays import civil_holidays_for
 from liturgical_calendar.data.commemorations import commemoration_for_date, format_commemoration
@@ -150,60 +149,15 @@ def _events_for_display(cal: LiturgicalCalendar, lectionary: str, include_minor:
 
 def _sanctoral_rows(cal: LiturgicalCalendar, events: list[dict], lectionary: str,
                     include_minor: bool) -> list[dict]:
-    """Rows for the saints' days and fixed feasts that all_events() leaves out (St. Stephen,
-    St. John, ...), for the calendar list, its PDF and the search. LSB series only.
-
-    Taken from lookup(), so that the list agrees with the day page. A feast already shown on its
-    date, as a row or as the "or ..." name, is not repeated; one that is not minor stays when
-    minor feasts are off. Same rules as ``includeSanctoral`` in the apps.
-    """
-    if lectionary in GERMAN_LECTIONARIES:
-        return []
-    by_date: dict[date, list[dict]] = {}
-    for ev in events:
-        by_date.setdefault(ev["date"], []).append(ev)
-
-    rows = []
-    d = cal.advent_1 - timedelta(days=1)
-    while (d := d + timedelta(days=1)) < cal.next_advent_1:
-        feast = sanctoral_feast_for_date(d.month, d.day, lectionary)
-        if not feast or (feast.get("minor") and not include_minor):
-            continue
-        info = cal.lookup(d, lectionary=lectionary)
-        if not info or not (info.get("minor_feast") or info["slot"] == feast["slot"]):
-            continue
-        same_day = by_date.get(d, [])
-        if any(ev["slot"] == feast["slot"] or feast["name"] in (ev["name"], ev.get("alt_name"))
-               for ev in same_day):
-            continue
-        if same_day:
-            season = same_day[0]["season"]
-        elif d >= cal.holy_trinity and info["season"] == "Pentecost":
-            season = "Trinity" if lectionary == "one_year" else "Ordinary Time"
-        else:
-            season = info["season"]
-        # as on the day page: All Saints' and St. Michael's, when they are the day itself, take the
-        # one-year series' own readings
-        readings = (feast.get("readings") if info.get("minor_feast")
-                    else slot_readings(feast["slot"], cal.series, d, lectionary))
-        rows.append({
-            "date":            d,
-            "slot":            feast["slot"],
-            "name":            feast["name"],
-            "season":          season,
-            "color":           feast["color"],
-            "color_class":     season_color_class(feast["color"]),
-            "series":          cal.series,
-            "is_sunday":       False,
-            "is_feast":        bool(feast.get("feast")),
-            "minor":           bool(feast.get("minor")),
-            "is_sanctoral":    True,
-            "readings":        readings,
-            "readings_parsed": parse_readings(readings),
-            "hymn":            hymn_of_the_day(feast["slot"], lectionary, cal.series),
-            "date_str":        d.strftime("%b %-d, %Y"),
-            "day_of_week":     d.strftime("%A"),
-        })
+    """The saints' days all_events() leaves out, with display data, for the calendar list, its PDF
+    and the search. See LiturgicalCalendar.sanctoral_events()."""
+    rows = cal.sanctoral_events(events, lectionary, include_minor)
+    for ev in rows:
+        ev["color_class"] = season_color_class(ev["color"])
+        ev["readings_parsed"] = parse_readings(ev["readings"])
+        ev["hymn"] = hymn_of_the_day(ev["slot"], lectionary, cal.series)
+        ev["date_str"] = ev["date"].strftime("%b %-d, %Y")
+        ev["day_of_week"] = ev["date"].strftime("%A")
     return rows
 
 

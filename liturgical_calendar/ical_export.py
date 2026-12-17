@@ -262,6 +262,9 @@ def _add_events(cal: Calendar, advent_year: int, lectionary: str,
 
     lc = LiturgicalCalendar(advent_year)
     events = lc.all_events(include_minor=True, lectionary=lectionary)
+    # the saints' days (St. Stephen, St. John, ...); on a shared date the Sunday stays first
+    events = sorted(events + lc.sanctoral_events(events, lectionary),
+                    key=lambda ev: (ev["date"], 1 if ev.get("is_sanctoral") else 0))
 
     # Track UIDs to avoid duplicates when building multi-year feeds
     for ev in events:
